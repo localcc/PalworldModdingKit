@@ -1,5 +1,7 @@
 #include "PalUtility.h"
 #include "Templates/SubclassOf.h"
+#include "PalGameInstance.h"
+#include "PalGameSetting.h"
 
 UPalUtility::UPalUtility() {
 }
@@ -1642,7 +1644,13 @@ UPalGlobalPalStorageSubsystem* UPalUtility::GetGlobalPalStorageSubsystem(const U
 }
 
 UPalGameSetting* UPalUtility::GetGameSetting(const UObject* WorldContextObject) {
-    return NULL;
+    UPalGameInstance* GameInstance = UPalGameInstance::GetInstance(WorldContextObject);
+    if (GameInstance && GameInstance->GameSetting)
+    {
+        return GameInstance->GameSetting;
+    }
+
+    return GetMutableDefault<UPalGameSetting>();
 }
 
 UPalGamepadButtonImageDatabase* UPalUtility::GetGamepadButtonImageDatabase(const UObject* WorldContextObject) {

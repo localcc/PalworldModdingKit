@@ -41,6 +41,8 @@
 #include "PalWorkProgressManager.h"
 #include "PalWorldSecuritySystem.h"
 
+#include "Kismet/GameplayStatics.h"
+
 UPalGameInstance::UPalGameInstance() {
     this->bNetworkError = false;
     this->bSaveError = false;
@@ -254,6 +256,11 @@ void UPalGameInstance::ApplicationHasReactivated() {
 }
 
 void UPalGameInstance::ApplicationHasEnteredForeground() {
+}
+
+UPalGameInstance* UPalGameInstance::GetInstance(const UObject* WorldContextObject)
+{
+    return Cast<UPalGameInstance>(UGameplayStatics::GetGameInstance(WorldContextObject));
 }
 
 

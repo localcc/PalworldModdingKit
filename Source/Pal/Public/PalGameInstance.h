@@ -539,5 +539,6 @@ public:
     UFUNCTION(BlueprintCallable)
     void ApplicationHasEnteredForeground();
     
+    static UPalGameInstance* GetInstance(const UObject* WorldContextObject);
 };
 
