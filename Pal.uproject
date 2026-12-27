@@ -239,10 +239,6 @@
 			"Enabled": true
 		},
 		{
-			"Name": "Interchange",
-			"Enabled": true
-		},
-		{
 			"Name": "SignificanceManager",
 			"Enabled": true
 		},
