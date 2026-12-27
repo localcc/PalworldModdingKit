@@ -3,6 +3,7 @@
 
 UPalFoliageType_InstancedStaticMesh::UPalFoliageType_InstancedStaticMesh() {
     this->PresetType = EPalFoliagePresetType::None;
+    this->bOverrideRuntimeCollisionProfile = false;
 }
 
 

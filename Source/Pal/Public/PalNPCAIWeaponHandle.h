@@ -7,6 +7,7 @@
 #include "PalNPCAIWeaponHandle.generated.h"
 
 class AActor;
+class APalAIController;
 class APalWeaponBase;
 class UPalAIActionBase;
 class UPalStateMachineStateBase;
@@ -15,10 +16,14 @@ UCLASS(Blueprintable)
 class PAL_API UPalNPCAIWeaponHandle : public UObject {
     GENERATED_BODY()
 public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInitializeEndWithController, APalAIController*, Controller);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnInitializeEnd);
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnInitializeEnd OnInitializeEnd;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnInitializeEndWithController OnInitializeEndWithController;
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))

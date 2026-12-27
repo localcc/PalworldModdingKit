@@ -1,9 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "GameFramework/PlayerState.h"
 #include "Engine/EngineTypes.h"
 #include "EPalChatCategory.h"
@@ -18,13 +15,13 @@
 #include "PalBuildResultParameter.h"
 #include "PalBuildingCountRepInfo.h"
 #include "PalCachedPlayerPlatformInfo.h"
-#include "PalDebugOtomoPalInfo.h"
 #include "PalGuildLabCompleteLogDisplayData.h"
 #include "PalGuildPlayerInfo.h"
 #include "PalInstanceID.h"
 #include "PalLogInfo_DropPal.h"
 #include "PalMealLogDisplayData.h"
 #include "PalOptionCommonSettings.h"
+#include "PalOtomoPalSpawnInfo.h"
 #include "PalPlayerAccountInitData.h"
 #include "PalPlayerDataCharacterMakeInfo.h"
 #include "PalPlayerInfoForMap.h"
@@ -195,6 +192,9 @@ protected:
     bool bIsSelectedInitMapPoint;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    bool bHasUnfinishedOpening;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     TArray<FPalBuildingCountRepInfo> BaseCampBuildingNum;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -238,6 +238,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid LoginTryingPlayerUId_InServer;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FGuid WorkingWorkId_InServer;
     
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -371,7 +374,7 @@ public:
     void RegisterForPalDex_ToClient(const FPalUIPalCaptureInfo& CaptureInfo, bool bDisplayHUD);
     
     UFUNCTION(BlueprintCallable)
-    void RegisterForPalDex_ServerInternal(FPalInstanceID IndividualId, bool bDisplayHUD);
+    void RegisterForPalDex_ServerInternal(FPalInstanceID IndividualId, bool bDisplayHUD, bool bAddCaptureCountIfHuman);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void ReceiveNotifyLoginComplete();
@@ -484,6 +487,14 @@ public:
     
 private:
     UFUNCTION(BlueprintCallable, Reliable, Server)
+    void NotifyOpeningFinished_ToServer();
+    
+public:
+    UFUNCTION(BlueprintCallable)
+    void NotifyOpeningFinished();
+    
+private:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void NotifyOnCompleteLoadInitWorldPartition_ToServer();
     
 public:
@@ -523,6 +534,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsPlayerCompletelyDead() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsOpeningFinished() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsInStateByStageType(EPalStageType StageType) const;
@@ -673,7 +687,7 @@ public:
     void Debug_DeleteWorldAndShutdownRemoteServer();
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void Debug_CaptureNewMonsterByDebugOtomoInfo_ToServer(const FPalDebugOtomoPalInfo& Info, bool bRandomPassiveSkill);
+    void Debug_CaptureNewMonsterByDebugOtomoInfo_ToServer(const FPalOtomoPalSpawnInfo& Info, bool bRandomPassiveSkill);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Debug_CaptureNewMonster_ToServer(FName CharacterID);

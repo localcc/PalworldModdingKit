@@ -20,7 +20,7 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TMap<int32, UPalActiveSkill*> SkillMap;
     
-    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalWazaID, UPalActiveSkill*> StoredSkillMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -41,7 +41,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetTransient(int32 SlotId, bool NewIsTransient);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     void SetSkill(int32 SlotId, EPalWazaID WazaType);
     
     UFUNCTION(BlueprintCallable)
@@ -50,7 +50,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void ResumeCoolTime(int32 SlotId);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     void RestartCoolTime_ByWazaID(EPalWazaID WazaID);
     
     UFUNCTION(BlueprintCallable)
@@ -85,7 +85,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsFarMinRange(int32 SlotId, AActor* TargetActor) const;
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
     bool IsCoolTimeFinish_ByWazaID(const EPalWazaID WazaID) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -97,11 +97,17 @@ public:
     UFUNCTION(BlueprintCallable)
     void InitObject(AActor* ActorSelf);
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
     EPalWazaID GetWazaType(int32 SlotId) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TMap<int32, UPalActiveSkill*> GetSkillMap() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UPalActiveSkill* GetRideAmingOverrideSkill() const;
+    
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
+    EPalWazaID GetRideAimingWazaID() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetMinRange(int32 SlotId) const;
@@ -127,10 +133,10 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetBackstepRange(int32 SlotId, AActor* TargetActor) const;
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
     int32 FindSlotIndexByWazaID(EPalWazaID WazaID);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     int32 FindSlotIDForWildPal(AActor* TargetActor, const TArray<EPalWazaID> TempIgnoreWazaId);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -139,7 +145,7 @@ public:
     UFUNCTION(BlueprintCallable)
     int32 FindFarthestSlotID_IgnoreSlotID(int32 IgnoreID);
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
     int32 ChoiceEnableSlotIDByRandom(AActor* TargetActor, const TArray<EPalWazaID> TempIgnoreWazaId) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

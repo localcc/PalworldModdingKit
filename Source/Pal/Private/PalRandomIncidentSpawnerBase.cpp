@@ -3,6 +3,7 @@
 APalRandomIncidentSpawnerBase::APalRandomIncidentSpawnerBase(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
     this->LotteryClass = NULL;
     this->CoolDownTimeMinute = 0.00f;
+    this->WorldLoadWaitTimeoutSeconds = 60.00f;
     this->CoolDownTimeSecRemain = 0.00f;
     this->PlayerId = 0;
     this->ExecIncident = NULL;
@@ -34,6 +35,10 @@ void APalRandomIncidentSpawnerBase::SetAreaRadius(EPalRandomIncidentSpawnerAreaT
 
 
 bool APalRandomIncidentSpawnerBase::IsInsideArea(EPalRandomIncidentSpawnerAreaType Area, const ACharacter* pPlayer) const {
+    return false;
+}
+
+bool APalRandomIncidentSpawnerBase::IsAroundWorldLoadCompleted() {
     return false;
 }
 

@@ -2,15 +2,10 @@
 #include "Components/BillboardComponent.h"
 #include "Components/SceneComponent.h"
 
-void APlacementToolBase::RandomizeSeed() {
-}
-
-void APlacementToolBase::Generate() {
-}
-
-APlacementToolBase::APlacementToolBase() {
+APlacementToolBase::APlacementToolBase(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
     this->isInEditor = true;
-    this->SceneComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
+    this->SceneComponent = (USceneComponent*)RootComponent;
     this->EasySelectBillboard = CreateDefaultSubobject<UBillboardComponent>(TEXT("Icon"));
     this->PlacementMode = Free;
     this->PlacementStyle = Fade;
@@ -24,5 +19,13 @@ APlacementToolBase::APlacementToolBase() {
     this->bAvoidOverlapBounds = false;
     this->bDeleteChildrenWhenDeleted = true;
     this->bHideBrush = false;
+    this->EasySelectBillboard->SetupAttachment(RootComponent);
 }
+
+void APlacementToolBase::RandomizeSeed() {
+}
+
+void APlacementToolBase::Generate() {
+}
+
 

@@ -9,7 +9,7 @@ class UPalItemContainerMultiHelper;
 class UPalMapObjectConcreteModelBase;
 class UPalUIProductSettingModel;
 
-UCLASS(Blueprintable)
+UCLASS(Blueprintable, MinimalAPI)
 class UPalUIProductSettingModel : public UObject {
     GENERATED_BODY()
 public:
@@ -89,6 +89,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void DecreaseProductNum();
+    
+    UFUNCTION(BlueprintPure)
+    double CalcWorkAmountManMonth() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float CalcWorkAmount() const;

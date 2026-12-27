@@ -8,6 +8,7 @@
 #include "PalFunnelCharacter.generated.h"
 
 class APalPlayerCharacter;
+class UAnimMontage;
 class UPalAIActionFunnelSkillBase;
 class UPalActionComponent;
 class UPalFunnelSkillModule;
@@ -40,7 +41,13 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void SetLocationNearTrainer();
     
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void PlayPickupMontageOnClients(UAnimMontage* Montage);
+    
 private:
+    UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
+    void PlayPickupMontage_ToAll(UAnimMontage* Montage);
+    
     UFUNCTION(BlueprintCallable)
     void OnTrainerMoveToRespawnLocation(APalPlayerCharacter* Player, FVector Location);
     
@@ -70,6 +77,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void OnActive(bool NoEffect);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsOwnerPartnerSkillSealed() const;
     
 private:
     UFUNCTION(BlueprintCallable)

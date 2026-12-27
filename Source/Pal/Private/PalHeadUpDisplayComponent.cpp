@@ -16,6 +16,9 @@ void UPalHeadUpDisplayComponent::OnUpdatePossessItem(UPalCharacterParameterCompo
 void UPalHeadUpDisplayComponent::OnUpdateOwnerCharacterGroupId(const FGuid& GroupId) {
 }
 
+void UPalHeadUpDisplayComponent::OnOwnerDead(FPalDeadInfo DeadInfo) {
+}
+
 void UPalHeadUpDisplayComponent::OnInitializedCharacter(APalCharacter* OwnerCharacter) {
 }
 

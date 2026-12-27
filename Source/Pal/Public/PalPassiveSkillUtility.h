@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
+#include "EPalPassiveSkillEffectType.h"
 #include "PalPassiveSkillUtility.generated.h"
 
 class APalPlayerCharacter;
@@ -14,6 +15,9 @@ public:
 
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void TrySphereRecovery(const UObject* WorldContextObject, APalPlayerCharacter* PlayerCharacter, FName SphereItemId, int32 Count);
+    
+    UFUNCTION(BlueprintPure)
+    static EPalPassiveSkillEffectType ConvertUIDisplayParameterToPassiveEffectType(uint8 DisplayParameter);
     
 };
 

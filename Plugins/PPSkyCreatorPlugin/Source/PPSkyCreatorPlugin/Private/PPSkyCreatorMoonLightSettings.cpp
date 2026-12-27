@@ -1,11 +1,11 @@
 #include "PPSkyCreatorMoonLightSettings.h"
 
 FPPSkyCreatorMoonLightSettings::FPPSkyCreatorMoonLightSettings() {
-    this->Intensity = 0.00f;
-    this->Temperature = 0.00f;
-    this->VolumetricScatteringIntensity = 0.00f;
-    this->CloudShadowStrength = 0.00f;
-    this->CloudShadowOnAtmosphereStrength = 0.00f;
-    this->CloudShadowOnSurfaceStrength = 0.00f;
+    this->Intensity = 0.04f;
+    this->Temperature = 8500.00f;
+    this->VolumetricScatteringIntensity = 1.00f;
+    this->CloudShadowStrength = 1.00f;
+    this->CloudShadowOnAtmosphereStrength = 0.50f;
+    this->CloudShadowOnSurfaceStrength = 0.90f;
 }
 

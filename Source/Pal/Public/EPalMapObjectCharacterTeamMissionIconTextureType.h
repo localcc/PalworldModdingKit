@@ -14,5 +14,6 @@ enum class EPalMapObjectCharacterTeamMissionIconTextureType : uint8 {
     DarkIsland,
     SkyIsland,
     WorldTree,
+    Training,
 };
 

@@ -4,6 +4,7 @@
 #include "SceneUtils.h"
 #include "GameFramework/GameUserSettings.h"
 #include "EPalDLSSGMode.h"
+#include "EPalFSRFrameGenerationMode.h"
 #include "EPalOptionGraphicsLevel.h"
 #include "EPalOptionMapObjectDrawDistanceType.h"
 #include "EPalOptionUpscalingLevel.h"
@@ -94,6 +95,12 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalReflexMode ReflexMode;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalOptionUpscalingLevel FSRMode;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalFSRFrameGenerationMode FSRFrameGenerationMode;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float MaxFPS;

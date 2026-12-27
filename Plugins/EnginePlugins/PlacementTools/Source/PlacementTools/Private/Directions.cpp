@@ -1,11 +1,11 @@
 #include "Directions.h"
 
 FDirections::FDirections() {
-    this->xDown = false;
-    this->xUp = false;
-    this->yDown = false;
-    this->yUp = false;
-    this->zDown = false;
-    this->zUp = false;
+    this->xDown = true;
+    this->xUp = true;
+    this->yDown = true;
+    this->yUp = true;
+    this->zDown = true;
+    this->zUp = true;
 }
 

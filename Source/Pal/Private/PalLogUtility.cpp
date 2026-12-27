@@ -60,7 +60,10 @@ FGuid UPalLogUtility::AddStartRaidAnyBaseCampLog(const UObject* WorldContextObje
     return FGuid{};
 }
 
-void UPalLogUtility::AddSkillLog(const UObject* WorldContextObject, EPalLogType LogType, const FPalLogInfo_Skill& Info) {
+void UPalLogUtility::AddSkillLog(const UObject* WorldContextObject, EPalLogType logType, const FPalLogInfo_Skill& Info) {
+}
+
+void UPalLogUtility::AddOtomoTargetDefeatLog(const UObject* WorldContextObject, AActor* AttackerOtomo, AActor* DefeatedTarget) {
 }
 
 void UPalLogUtility::AddMealLog(const UObject* WorldContextObject, const FPalMealLogDisplayData& DisplayData) {

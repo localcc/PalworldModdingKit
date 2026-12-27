@@ -16,6 +16,7 @@ APalPlayerState::APalPlayerState(const FObjectInitializer& ObjectInitializer) : 
     this->PlayerSkinData = NULL;
     this->TreasureMapPointData = NULL;
     this->bIsSelectedInitMapPoint = false;
+    this->bHasUnfinishedOpening = false;
     this->bDetectedInValidPlayer = false;
     this->LocalRecordData = NULL;
     this->WorldMapData = NULL;
@@ -108,7 +109,7 @@ void APalPlayerState::RequestAccountInitData_ForClient_Implementation() {
 void APalPlayerState::RegisterForPalDex_ToClient_Implementation(const FPalUIPalCaptureInfo& CaptureInfo, bool bDisplayHUD) {
 }
 
-void APalPlayerState::RegisterForPalDex_ServerInternal(FPalInstanceID IndividualId, bool bDisplayHUD) {
+void APalPlayerState::RegisterForPalDex_ServerInternal(FPalInstanceID IndividualId, bool bDisplayHUD, bool bAddCaptureCountIfHuman) {
 }
 
 void APalPlayerState::ReceiveNotifyLoginComplete_Implementation() {
@@ -210,6 +211,12 @@ void APalPlayerState::NotifyOperatingPassiveComplete_ToClient_Implementation(boo
 void APalPlayerState::NotifyOperatingGenderComplete_ToClient_Implementation(bool IsSuccess) {
 }
 
+void APalPlayerState::NotifyOpeningFinished_ToServer_Implementation() {
+}
+
+void APalPlayerState::NotifyOpeningFinished() {
+}
+
 void APalPlayerState::NotifyOnCompleteLoadInitWorldPartition_ToServer_Implementation() {
 }
 
@@ -245,6 +252,10 @@ bool APalPlayerState::IsPlayerDead() const {
 }
 
 bool APalPlayerState::IsPlayerCompletelyDead() const {
+    return false;
+}
+
+bool APalPlayerState::IsOpeningFinished() const {
     return false;
 }
 
@@ -404,7 +415,7 @@ void APalPlayerState::Debug_DeleteWorldAndShutdownRemoteServer_ToServer_Implemen
 void APalPlayerState::Debug_DeleteWorldAndShutdownRemoteServer() {
 }
 
-void APalPlayerState::Debug_CaptureNewMonsterByDebugOtomoInfo_ToServer_Implementation(const FPalDebugOtomoPalInfo& Info, bool bRandomPassiveSkill) {
+void APalPlayerState::Debug_CaptureNewMonsterByDebugOtomoInfo_ToServer_Implementation(const FPalOtomoPalSpawnInfo& Info, bool bRandomPassiveSkill) {
 }
 
 void APalPlayerState::Debug_CaptureNewMonster_ToServer_Implementation(FName CharacterID) {
@@ -462,6 +473,7 @@ void APalPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
     DOREPLIFETIME(APalPlayerState, PlayerSkinData);
     DOREPLIFETIME(APalPlayerState, TreasureMapPointData);
     DOREPLIFETIME(APalPlayerState, bIsSelectedInitMapPoint);
+    DOREPLIFETIME(APalPlayerState, bHasUnfinishedOpening);
     DOREPLIFETIME(APalPlayerState, BaseCampBuildingNum);
     DOREPLIFETIME(APalPlayerState, QuestManager);
     DOREPLIFETIME(APalPlayerState, GuildBelongTo);

@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
 #include "EPalPlayerInventoryType.h"
 #include "EPalTribeID.h"
 #include "PalArenaRule.h"
@@ -17,10 +18,10 @@ USTRUCT(BlueprintType)
 struct FPalLocalSaveData {
     GENERATED_BODY()
 public:
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta = (AllowPrivateAccess = true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, int32> Local_ActivateOtomoCount;
-    
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, bool> Local_PalEncountFlag;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -72,6 +73,9 @@ public:
     TMap<FName, bool> Local_NpcPalCaptureRewardCount;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool Local_ImportedWorldTreeDragonOtomoFromGPS;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<uint8> worldMapMaskTexture;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -100,6 +104,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FPalOtomoLoadoutData> Local_OtomoLoadoutSaveData;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalOtomoLoadoutData> Local_BaseCampLoadoutSaveData;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName TrackingQuestId;
@@ -133,6 +140,18 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FName> Local_IgnoreMaskBossSpawnerNames;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool Local_RecyclerIncludeBaseCampRelics;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool Local_IncubatorIncludeBaseCampEgg;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<FGuid, bool> Local_CraneGameBGMMuteFlag;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool Local_bCheckedGameClearRecord;
     
     PAL_API FPalLocalSaveData();
 };

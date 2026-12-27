@@ -7,5 +7,6 @@ enum class EPalWazaExecuteConditionType : uint8 {
     None,
     HPBelow,
     GroundHeightDiff,
+    CharacterImpState,
 };
 

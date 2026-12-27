@@ -1,6 +1,8 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "EPalBossBattleDifficulty.h"
 #include "EPalBossBattleHardUnlockCondition.h"
+#include "EPalBossType.h"
 #include "PalBossBattleSuccessItemInfo.h"
 #include "PalDataTableRowName_PalMonsterData.h"
 #include "PalBossBattleDifficultyParameter.generated.h"
@@ -31,6 +33,15 @@ public:
     EPalBossBattleHardUnlockCondition HardUnlockCondition;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalBossType UnlockTriggerBossType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalBossBattleDifficulty UnlockTriggerDifficulty;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FName UnlockNoticeTextID;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 BattleTimeLimit;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -44,6 +55,21 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 ReadyPhaseTimeLimit;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float PalBoxAreaRange;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bSkipPreEntryCutscene;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bSkipIntroCutscene;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bOverrideMultiPlayerBossHPMap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<int32, float> MultiPlayerBossHPMapOverride;
     
     PAL_API FPalBossBattleDifficultyParameter();
 };

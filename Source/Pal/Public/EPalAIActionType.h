@@ -10,5 +10,6 @@ enum class EPalAIActionType : uint8 {
     Cooperation,
     Warning,
     SideMove,
+    SubCooperation,
 };
 

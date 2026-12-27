@@ -2,12 +2,13 @@
 #include "Net/UnrealNetwork.h"
 
 UPalMapObjectBaseCampPoint::UPalMapObjectBaseCampPoint() {
-    this->PalBoxWiget = NULL;
-    this->CampTaskWiget = NULL;
     this->bForRaidBossArea = false;
 }
 
 void UPalMapObjectBaseCampPoint::OnReceiveConfirmSurrenderRaidBossAreaResult(const bool bResult) {
+}
+
+void UPalMapObjectBaseCampPoint::OnReceiveConfirmSurrenderBossBattleResult(const bool bResult) {
 }
 
 void UPalMapObjectBaseCampPoint::OnReceiveConfirmExitRaidBossAreaResult(const bool bResult) {

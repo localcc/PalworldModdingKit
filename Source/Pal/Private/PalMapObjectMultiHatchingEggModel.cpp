@@ -3,6 +3,9 @@
 UPalMapObjectMultiHatchingEggModel::UPalMapObjectMultiHatchingEggModel() {
 }
 
+void UPalMapObjectMultiHatchingEggModel::TryFillIncubator_ServerInternal(const int32 RequestPlayerId, const bool bIncludeBaseCamp) {
+}
+
 void UPalMapObjectMultiHatchingEggModel::TryFillIncubator() {
 }
 

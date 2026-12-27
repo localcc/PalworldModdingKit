@@ -21,7 +21,7 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     float HitAngleThreshold;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_Enabled, meta=(AllowPrivateAccess=true))
     bool bEnabled;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
@@ -38,6 +38,9 @@ public:
 private:
     UFUNCTION(BlueprintCallable)
     void OnRep_WeakPointDirection();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_Enabled();
     
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure)

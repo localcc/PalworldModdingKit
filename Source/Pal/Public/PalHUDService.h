@@ -2,10 +2,10 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
-#include "UObject/NoExportTypes.h"
 #include "GameplayTagContainer.h"
 #include "EPalFadeWidgetLayerType.h"
 #include "EPalHUDWidgetPriority.h"
+#include "EPalWazaCustomKeyGuideType.h"
 #include "EPalWidgetBlueprintType.h"
 #include "PalStaticItemIdAndNum.h"
 #include "PalUICommonExpRewardData.h"
@@ -14,6 +14,7 @@
 #include "PalUICommonRewardDisplayData.h"
 #include "PalUICommonWarningDisplayData.h"
 #include "PalUIPalCaptureInfo.h"
+#include "PalUIWarningNoticeRequest.h"
 #include "PalWorldHUDParameter.h"
 #include "Templates/SubclassOf.h"
 #include "UITransientData.h"
@@ -37,6 +38,7 @@ UCLASS(Blueprintable)
 class PAL_API UPalHUDService : public UObject {
     GENERATED_BODY()
 public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnWarningNotice, const FPalUIWarningNoticeRequest&, Request);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnSuccessedCapturePal, const FPalUIPalCaptureInfo&, CaptureInfo);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnStartAnyFadeOut, EPalFadeWidgetLayerType, FadeWidgetLayerType);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRequestOpenChat);
@@ -49,12 +51,16 @@ public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDisplayCharacterHPGauge, UPalIndividualCharacterParameter*, Parameter);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDeleteCharacterHPGauge, UPalIndividualCharacterParameter*, Parameter);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCompleteChat);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnClosedStackableUI, const FGuid&, closedWidgetID);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChestQuickStackDelegate, const TArray<FPalStaticItemIdAndNum>&, StackItems);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnApplicationActivationStateChangedDelegate, bool, bIsFocused);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FInvalidatePlayerInputGuard);
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnPushedStackableUI OnPushedStackableUI;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnClosedStackableUI OnClosedStackableUI;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnSuccessedCapturePal OnSuccessedCapturePal;
@@ -83,6 +89,9 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnFadeInAnimationCompleted OnFadeInAnimationCompleted;
     
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnWarningNotice OnWarningNoticeDelegate;
+    
     UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnRequestOpenChat OnRequestOpenChat;
     
@@ -106,6 +115,12 @@ private:
     TScriptInterface<IPalHUDServiceProviderInterface> ServiceProvider;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FPalUIWarningNoticeRequest PendingWarningNotice;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float WarningNoticePendingLimitSeconds;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UPalHUDDispatchParameter_FadeWidget* FadeWidget;
     
 public:
@@ -118,10 +133,16 @@ public:
     void StartFadeIn(EPalFadeWidgetLayerType LayerType);
     
     UFUNCTION(BlueprintCallable)
+    void ShowWazaCustomKeyGuide(EPalWazaCustomKeyGuideType KeyGuideType);
+    
+    UFUNCTION(BlueprintCallable)
     bool ShowUseItemUI(UPalItemSlot* TargetSlot, UPalHUDDispatchParameter_UseItem* Parameter);
     
     UFUNCTION(BlueprintCallable)
     void ShowElementMatchUI(UWidget* RelativeWidget, const FVector2D& AnchorPosition);
+    
+    UFUNCTION(BlueprintCallable)
+    FGuid ShowCutsceneOverlayUI(const EPalWidgetBlueprintType WBPType, UPalHUDDispatchParameterBase* Parameter);
     
     UFUNCTION(BlueprintCallable)
     void ShowCommonWarning(const FPalUICommonWarningDisplayData& WarningDisplayData);
@@ -151,6 +172,12 @@ public:
     void RestoreIgnoreMaskFromLocalRecord();
     
     UFUNCTION(BlueprintCallable)
+    void ResetAllLayerHideFlags();
+    
+    UFUNCTION(BlueprintCallable)
+    void RequestWarningNotice(const FPalUIWarningNoticeRequest& Request);
+    
+    UFUNCTION(BlueprintCallable)
     void RemoveWorldHUDFromWidgetId(const FGuid& ID);
     
     UFUNCTION(BlueprintCallable)
@@ -160,11 +187,19 @@ public:
     void RemoveHUD(const FGuid& ID);
     
     UFUNCTION(BlueprintCallable)
+    FGuid PushCutsceneOverlayUI(TSubclassOf<UPalUserWidgetStackableUI> WidgetClass, UPalHUDDispatchParameterBase* Parameter);
+    
+    UFUNCTION(BlueprintCallable)
     FGuid Push(TSubclassOf<UPalUserWidgetStackableUI> WidgetClass, UPalHUDDispatchParameterBase* Parameter);
     
     UFUNCTION(BlueprintCallable)
     void PlayAkSound(UAkAudioEvent* AkEvent);
     
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnCompletedFadeInAnimationForWarningNotice();
+    
+public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsTopLayerUI(const FGuid& WidgetId);
     
@@ -185,6 +220,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void InvokeFunction(const FName FunctionName);
+    
+    UFUNCTION(BlueprintCallable)
+    void HideWazaCustomKeyGuide();
     
     UFUNCTION(BlueprintCallable)
     void HideElementMatchUI();
@@ -221,6 +259,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void CloseOverlayUIAll();
+    
+    UFUNCTION(BlueprintCallable)
+    void CloseCutsceneOverlayUI();
     
     UFUNCTION(BlueprintCallable)
     void Close(const FGuid& ID);

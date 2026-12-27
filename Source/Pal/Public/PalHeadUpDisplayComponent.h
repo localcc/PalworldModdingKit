@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
+#include "PalDeadInfo.h"
 #include "PalHeadUpDisplayComponent.generated.h"
 
 class APalCharacter;
@@ -32,6 +33,9 @@ private:
     
     UFUNCTION(BlueprintCallable)
     void OnUpdateOwnerCharacterGroupId(const FGuid& GroupId);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnOwnerDead(FPalDeadInfo DeadInfo);
     
     UFUNCTION(BlueprintCallable)
     void OnInitializedCharacter(APalCharacter* OwnerCharacter);

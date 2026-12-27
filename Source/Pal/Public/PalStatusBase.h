@@ -37,6 +37,9 @@ protected:
     float Duration;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 SavedDurationSeconds;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsNerverEnd;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -73,6 +76,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     bool IsEndStatus() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetSavedDurationSeconds() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetRemainingTime() const;

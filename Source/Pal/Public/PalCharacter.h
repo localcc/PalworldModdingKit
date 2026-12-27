@@ -1,11 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "GameFramework/Character.h"
-#include "Engine/EngineTypes.h"
 #include "Engine/EngineTypes.h"
 #include "Engine/NetSerialization.h"
 #include "EPalCharacterCompleteDelegatePriority.h"
@@ -13,7 +9,9 @@
 #include "EPalWazaID.h"
 #include "FlagContainer.h"
 #include "PalDamageRactionInfo.h"
+#include "PalDamageResult.h"
 #include "PalDeadInfo.h"
+#include "PalInflictDamageNotifyInterface.h"
 #include "PalOnCharacterCompleteInitializeParameterDelegate.h"
 #include "PalStageInstanceId.h"
 #include "PalTalkableObjectInterface.h"
@@ -50,7 +48,7 @@ class USkeletalMeshComponent;
 class USphereComponent;
 
 UCLASS(Blueprintable)
-class APalCharacter : public ACharacter, public IPalTalkableObjectInterface {
+class PAL_API APalCharacter : public ACharacter, public IPalTalkableObjectInterface, public IPalInflictDamageNotifyInterface {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FWhistleFinishDelegate);
@@ -59,6 +57,8 @@ public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FPalCharacterRagdollDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnStillInWorldTriggered_Client);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnStillInWorldTriggered);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInflictDamageDelegate, const FPalDamageResult&, DamageResult);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDefeatCharacterDelegate, const FPalDeadInfo&, DeadInfo);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCompleteSyncPlayerFromServer_InClient);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCompleteInitializeParameter, APalCharacter*, InCharacter);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeImportance, EPalCharacterImportanceType, NextType);
@@ -120,6 +120,12 @@ public:
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnChangeActiveActor OnChangeActiveActorDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnInflictDamageDelegate OnInflictDamageDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnDefeatCharacterDelegate OnDefeatCharacterDelegate;
     
     UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FRollingDelegate OnRollingDelegate;
@@ -222,8 +228,14 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FFlagContainer IsDisableChangeTickInterval;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_KeepImportanceByVolume, meta=(AllowPrivateAccess=true))
+    bool bKeepImportanceByVolume;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     EPalCharacterImportanceType ImportanceType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TMap<FName, EPalCharacterImportanceType> ImportanceLowerLimitMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FVector RideMeshTranslationOffset;
@@ -304,6 +316,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void ResetTickInterval();
     
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void ResetFacialOnRevive_ToAll();
+    
     UFUNCTION(BlueprintCallable, Server, Unreliable)
     void RequestPlayCosmeticMontage_ToServer(UAnimMontage* Montage, float PlayRate);
     
@@ -326,6 +341,9 @@ public:
     void RefreshDungeonLightingChannels();
     
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
+    void PlayCosmeticMontageWithRootMotionScale_ToAll(UAnimMontage* Montage, float PlayRate, float ScaleStartTime, float ScaleEndTime, FVector RootMotionScale);
+    
+    UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
     void PlayCosmeticMontage_ToAll(UAnimMontage* Montage, float PlayRate);
     
     UFUNCTION(BlueprintCallable)
@@ -340,6 +358,9 @@ public:
 private:
     UFUNCTION(BlueprintCallable)
     void OnRep_RootCollisionProfileName();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_KeepImportanceByVolume();
     
     UFUNCTION(BlueprintCallable)
     void OnRep_IsPalActiveActor(bool PrevIsActiveActor);
@@ -405,6 +426,9 @@ public:
     bool IsPart() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsNoCollisionForBaseCampSpecialWorker() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsLocalHiddenForCutscene() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -416,7 +440,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsAllActiveSkillCooldownFinished() const;
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     bool IsActiveSkillCooldownFinished(const EPalWazaID WazaID) const;
     
 protected:
@@ -424,6 +448,9 @@ protected:
     void GetVisual_ExceptMainMesh_SyncAnyway(TArray<USceneComponent*>& OutComponent);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent, BlueprintPure)
+    FName GetUICaptureCharacterIDOverride() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetTalkMode() const;
     
@@ -453,6 +480,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalCharacterParameterComponent* GetCharacterParameterComponent() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+    bool GetCharacterCustomState(const int32 CustomQueryIndex) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetBattleMode() const;
@@ -485,6 +515,9 @@ private:
 public:
     UFUNCTION(BlueprintCallable)
     void ChangeBattleModeFlag(bool IsBattle);
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    bool CancelDeathActionOnRevive();
     
     UFUNCTION(BlueprintCallable)
     void BroadcastOnCompleteInitializeParameter();

@@ -3,9 +3,6 @@
 UDLSSLibrary::UDLSSLibrary() {
 }
 
-void UDLSSLibrary::SetDLSSSharpness(float Sharpness) {
-}
-
 void UDLSSLibrary::SetDLSSMode(UObject* WorldContextObject, UDLSSMode DLSSMode) {
 }
 
@@ -15,6 +12,10 @@ UDLSSSupport UDLSSLibrary::QueryDLSSSupport() {
 
 UDLSSSupport UDLSSLibrary::QueryDLSSRRSupport() {
     return UDLSSSupport::Supported;
+}
+
+bool UDLSSLibrary::IsRayTracingAvailable() {
+    return false;
 }
 
 bool UDLSSLibrary::IsDLSSSupported() {
@@ -43,10 +44,6 @@ bool UDLSSLibrary::IsDLAAEnabled() {
 
 TArray<UDLSSMode> UDLSSLibrary::GetSupportedDLSSModes() {
     return TArray<UDLSSMode>();
-}
-
-float UDLSSLibrary::GetDLSSSharpness() {
-    return 0.0f;
 }
 
 void UDLSSLibrary::GetDLSSScreenPercentageRange(float& MinScreenPercentage, float& MaxScreenPercentage) {

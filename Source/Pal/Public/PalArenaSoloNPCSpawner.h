@@ -48,7 +48,7 @@ protected:
     bool GetInitializedNPCSaveParameter(FPalIndividualCharacterSaveParameter& outParameter);
     
 public:
-    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    UFUNCTION(meta=(WorldContext="WorldContextObject", EnableBPCallableIfPalUE))
     bool GetInitializedCharacterSaveParemter(const UObject* WorldContextObject, const FName CharacterID, const FName UniqueNPCID, const int32 Level, const FGuid& OwnerPlayerUId, FPalIndividualCharacterSaveParameter& outParameter, int32 TalentLevel, const TArray<EPalWazaID>& WazaList, const TArray<FPalDataTableRowName_PassiveSkillData>& PassiveSkillList, int32 Rank, const TArray<FPalCharacterStatusRank>& ArenaStatusRank, int32 FriendshipRank);
     
 };

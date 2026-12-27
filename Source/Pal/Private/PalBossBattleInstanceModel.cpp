@@ -17,6 +17,7 @@ UPalBossBattleInstanceModel::UPalBossBattleInstanceModel() {
     this->ReservedDataLayerAsset = NULL;
     this->bSpawnPalBox = false;
     this->ReadyPhaseTimeLimit = 180;
+    this->PalBoxAreaRange = 0.00f;
     this->CapturePhaseTimeLimit = 60;
 }
 
@@ -52,6 +53,9 @@ void UPalBossBattleInstanceModel::OnRep_BossBattleState() {
 }
 
 void UPalBossBattleInstanceModel::OnRep_BossBattleInstanceRoot() {
+}
+
+void UPalBossBattleInstanceModel::OnRep_BossBattleBaseCampId() {
 }
 
 bool UPalBossBattleInstanceModel::IsUseDefaultBattleBGM() const {

@@ -3,6 +3,7 @@
 UPalPassiveSkillManager::UPalPassiveSkillManager() {
     this->PassiveSkillDataTable = NULL;
     this->PassiveSkillConditionDataTable = NULL;
+    this->DefeatEnemyDropMoneyNum = 1000;
 }
 
 void UPalPassiveSkillManager::OnCreatedDynamicItemDataInServer(UPalDynamicItemDataBase* CreatedItemData, const FPalItemCreateParameter& CreateParameter) {
@@ -40,6 +41,10 @@ TArray<FName> UPalPassiveSkillManager::GetPassiveSkillNamesRowName(const TArray<
     return TArray<FName>();
 }
 
+TArray<FName> UPalPassiveSkillManager::GetPassiveSkillNamesByGroupId(const FName& GroupPassiveId) const {
+    return TArray<FName>();
+}
+
 TArray<FPalPassiveSkillEffect> UPalPassiveSkillManager::GetPassiveSkillEffect(FPalPassiveSkillConditionInfo& ConditionInfo) {
     return TArray<FPalPassiveSkillEffect>();
 }
@@ -49,6 +54,14 @@ void UPalPassiveSkillManager::GetPalAssignablePassiveIDs(TArray<FName>& List) {
 
 FName UPalPassiveSkillManager::GetNameTextId(FName SkillName) {
     return NAME_None;
+}
+
+TArray<FName> UPalPassiveSkillManager::GetGroupPassiveSkillNames(const FName& SkillName) const {
+    return TArray<FName>();
+}
+
+TArray<FName> UPalPassiveSkillManager::ExpandGroupPassiveSkillNames(const TArray<FName>& skillList) const {
+    return TArray<FName>();
 }
 
 

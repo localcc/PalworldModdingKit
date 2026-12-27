@@ -1,14 +1,11 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Engine/EngineTypes.h"
 #include "BuildingSurfaceMaterialSet.h"
 #include "EPalMapObjectChangeMeshFXType.h"
 #include "EPalMapObjectDestroyFXType.h"
+#include "EPalMapObjectSEKey.h"
 #include "EPalMapObjectTreasureSpecialType.h"
 #include "PalBuildObjectSpawningStateInfo.h"
 #include "PalDataTableRowName_ItemData.h"
@@ -189,6 +186,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UAkAudioEvent* BuildCompleteSE;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<EPalMapObjectSEKey, UAkAudioEvent*> MapObjectSEMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UNiagaraSystem* RepairEffect;

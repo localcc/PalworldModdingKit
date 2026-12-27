@@ -1,9 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "GameFramework/Actor.h"
 #include "Directions.h"
 #include "EPlacementMode.h"
@@ -93,7 +90,8 @@ protected:
     bool bHideBrush;
     
 public:
-    APlacementToolBase();
+    APlacementToolBase(const FObjectInitializer& ObjectInitializer);
+
 protected:
     UFUNCTION(BlueprintCallable)
     void RandomizeSeed();

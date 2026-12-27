@@ -39,6 +39,9 @@ void UPalNetworkArenaComponent::RequestArenaRule_PreEnter_ToServer_Implementatio
 void UPalNetworkArenaComponent::RemovePlayerFromArena_ToClient_Implementation(UPalIndividualCharacterParameter* RemovePlayeParameter, bool bIsComplete) {
 }
 
+void UPalNetworkArenaComponent::RematchSoloMode_ToServer_Implementation(const FGuid& ArenaInstanceId) {
+}
+
 void UPalNetworkArenaComponent::ReceiveMyWorldArenaRank_Implementation(FPalArenaWorldRankingRecord RankInfo) {
 }
 

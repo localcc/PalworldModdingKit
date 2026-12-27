@@ -1,13 +1,13 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "GameFramework/Actor.h"
 #include "EPalHUDDisplayType.h"
 #include "EPalMapObjectChangeMeshFXType.h"
 #include "EPalMapObjectDamagableType.h"
 #include "EPalMapObjectDestroyFXType.h"
 #include "EPalMapObjectGetModelOutPinType.h"
+#include "EPalMapObjectSEKey.h"
 #include "PalDamageInfo.h"
 #include "PalInteractiveObjectIndicatorInterface.h"
 #include "PalMapObjectComponentInfo.h"
@@ -53,6 +53,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVector SpawnLocationOffset;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float VeryNearReplicationDistance;
+    
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UPalMapObjectConcreteModelBase> ConcreteModelClass;
@@ -74,6 +77,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bLevelSpawnObject;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bUseStaticMobilityAfterInitialize;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FName> AllowOverlapCollisionPresetNames;
@@ -108,11 +114,20 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bBaseObject;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FVector HPHUDDisplayOffset;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid HPHUDId;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid MultiplayModifierHUDId;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FGuid LabelHUDId;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    int32 LocalInteractTargetedCount;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalMapObjectDamagableType DamagableType;
@@ -193,6 +208,9 @@ protected:
     
 private:
     UFUNCTION(BlueprintCallable)
+    void OnCustomNameChangedByModel(UPalMapObjectModel* Model);
+    
+    UFUNCTION(BlueprintCallable)
     void OnCloseParameter(UPalHUDDispatchParameterBase* Parameter);
     
 public:
@@ -232,6 +250,9 @@ protected:
     
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void BroadcastPlayRespawnFX();
+    
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void BroadcastPlayMapObjectSE(EPalMapObjectSEKey SEKey);
     
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void BroadcastDestroyPoolableObjectWithDestroyFX();

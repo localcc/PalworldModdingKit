@@ -10,5 +10,6 @@ enum class EPalPassiveAddTriggerType : uint8 {
     NonBattle = 4,
     AllOtomoTribeDifferent = 8,
     Sprint = 16,
+    ActiveOtomoBattle = 32,
 };
 

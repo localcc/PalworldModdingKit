@@ -48,7 +48,7 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_LockPlayerUId, meta=(AllowPrivateAccess=true))
     FGuid LockPlayerUId;
     
-    UPROPERTY(EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     EPalTribeID PermissionTribeID;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))

@@ -439,6 +439,9 @@ public:
     void SetIsNewGame();
     
     UFUNCTION(BlueprintCallable)
+    void SetAlreadyShowSaveWarningDialog();
+    
+    UFUNCTION(BlueprintCallable)
     void SetAlreadyShowModDetectionDialog();
     
     UFUNCTION(BlueprintCallable)
@@ -489,6 +492,9 @@ public:
     bool IsLoggedin();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsAlreadyShowSaveWarningDialog() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsAlreadyShowModDetectionDialog() const;
     
     UFUNCTION(BlueprintCallable)
@@ -533,5 +539,6 @@ public:
     UFUNCTION(BlueprintCallable)
     void ApplicationHasEnteredForeground();
     
+    static UPalGameInstance* GetInstance(const UObject* WorldContextObject);
 };
 

@@ -1,8 +1,8 @@
 #include "PPSkyCreatorSkyLightSettings.h"
 
 FPPSkyCreatorSkyLightSettings::FPPSkyCreatorSkyLightSettings() {
-    this->Intensity = 0.00f;
-    this->NightIntensity = 0.00f;
-    this->CloudAmbientOcclusionStrength = 0.00f;
+    this->Intensity = 1.00f;
+    this->NightIntensity = 4.00f;
+    this->CloudAmbientOcclusionStrength = 0.25f;
 }
 

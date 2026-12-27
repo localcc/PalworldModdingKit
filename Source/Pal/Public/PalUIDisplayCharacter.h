@@ -24,6 +24,11 @@ protected:
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void OverrideEquipMaterial(UPalSkeletalMeshComponent* TargetSkeletalMesh);
     
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsApplyingMakeInfo() const;
+    
+protected:
     UFUNCTION(BlueprintCallable)
     void GetHairBaseColor(UPalSkeletalMeshComponent* TargetSkeletalMesh, FLinearColor& OutColor);
     

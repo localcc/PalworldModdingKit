@@ -21,13 +21,13 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 RestoreSanity;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     EPalWazaID WazaID;
     
 public:
     UPalStaticConsumeItemData();
 
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     EPalWazaID GetWazaID() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

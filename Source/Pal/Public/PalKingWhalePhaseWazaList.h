@@ -7,7 +7,7 @@ USTRUCT(BlueprintType)
 struct FPalKingWhalePhaseWazaList {
     GENERATED_BODY()
 public:
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TArray<EPalWazaID> WazaList;
     
     PAL_API FPalKingWhalePhaseWazaList();

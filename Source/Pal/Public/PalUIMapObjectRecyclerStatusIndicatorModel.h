@@ -44,6 +44,9 @@ public:
     UPalMapObjectRecyclerModel* GetRecyclerModel() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    void GetOutputContainerStackStatus(int32& ExistsContentSlotNum, int32& DisplayMaxSlotNum) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetCurrentSpeedMultiplier() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

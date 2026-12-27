@@ -11,6 +11,9 @@ public:
     FName CharacterID;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FName SkinName;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVector SkeletalMeshScale;
     
     PAL_API FPalBuildObjectCharacterTeamMissionPerformanceWaitData();

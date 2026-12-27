@@ -56,6 +56,9 @@ protected:
     
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    UPalTalkWindowWidgetBase* GetTalkWidget() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalNPCTalkDynamicParameter* GetDynamicParameters(const FName& ParameterName);
     
     UFUNCTION(BlueprintCallable)

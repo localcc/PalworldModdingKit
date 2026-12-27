@@ -50,6 +50,7 @@ UPalDebugSetting::UPalDebugSetting() {
     this->bIsWazaCoolTimeFast = false;
     this->bIsShowUseRootMotion = false;
     this->bIsEnableClimbing = true;
+    this->bIsDisableClimbStartNoInputGuard = false;
     this->bIsDisableFallDamage = false;
     this->bIsShowPlayerFallHeight = false;
     this->bIsShowGroundObjectName = false;
@@ -152,6 +153,8 @@ UPalDebugSetting::UPalDebugSetting() {
     this->bPartnerSkill_RocketLauncherPVMode = false;
     this->bOtomoFixedStatus_Attack = false;
     this->OtomoFixedStatus_Attack = 100;
+    this->bIgnoreWazaTargetSocket = false;
+    this->bDisableApproachWaterPlaneTrace = false;
     this->bNotConsumeMaterialsInCraft = false;
     this->bResearchNotRequireMaterials = false;
     this->bSelectableRecipeWhenNothingMaterials = false;
@@ -196,10 +199,13 @@ UPalDebugSetting::UPalDebugSetting() {
     this->bGrantPassiveSkillAlways = false;
     this->bPassiveSkill_CollectItem_10Sec = false;
     this->bPassiveSkill_LifeSteal_DisplayRecoverHp = false;
+    this->bPrintLogEquipPassiveAssignFailed = false;
     this->bLogMapObjectFailedSpawn = false;
     this->bShowMapObjectDebugDistanceInfinity = false;
     this->bShowMapObjectStatus = false;
+    this->bShowWeakPointDebug = false;
     this->bShowMapObjectFoliageStatus = false;
+    this->bDrawDebugMapObjectFoliageAutoDecayCapsule = false;
     this->ShowMapObjectStatusRange = 1000.00f;
     this->bDisablePalFoliageComponentBeginPlay = false;
     this->bShowMapObjectSpawnerStatus = false;
@@ -228,6 +234,7 @@ UPalDebugSetting::UPalDebugSetting() {
     this->bForceShowHPGauge = false;
     this->bForceWordFilter_ACE = false;
     this->ForceWordFilterAPIType_ACE = EPalACEWordFilterAPIType::Unknown;
+    this->bForceShowWindowsHandheldVirtualKeyboard = false;
     this->bUseDebugUI_GuildLab = false;
     this->bShowMsgID = false;
     this->bUnlockHiddenLocationOnWorldMap = false;
@@ -335,6 +342,7 @@ UPalDebugSetting::UPalDebugSetting() {
     this->bShowInteractPoints = false;
     this->bEnableArenaTest = false;
     this->EnableBossBattleHard = false;
+    this->EnableBossBattleUltra = false;
     this->bLoadWorldOptionInTestLevel = false;
     this->bOilrigGoalShow = false;
     this->bDisableOilrigCannon = false;
@@ -369,6 +377,7 @@ UPalDebugSetting::UPalDebugSetting() {
     this->bAllReleaseArenaSoloRank = false;
     this->bEnableArenaRule = false;
     this->bEnableABPLean = false;
+    this->LocalControllerIDRemap = -1;
 }
 
 TArray<FString> UPalDebugSetting::GetInitialStartPointNames() const {

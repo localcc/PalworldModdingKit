@@ -14,9 +14,12 @@ public:
 
 protected:
     UFUNCTION(BlueprintCallable)
-    void ToggleFavoritePal(UPalIndividualCharacterHandle* targetHandle);
+    void TogglePartnerSkillSealed(UPalIndividualCharacterHandle* TargetHandle);
     
     UFUNCTION(BlueprintCallable)
+    void ToggleFavoritePal(UPalIndividualCharacterHandle* targetHandle);
+    
+    UFUNCTION(meta=(EnableBPCallableIfPalUE))
     void RemoveActiveSkill(UPalIndividualCharacterHandle* targetHandle, EPalWazaID targetWazaID);
     
     UFUNCTION(BlueprintCallable)
@@ -25,10 +28,10 @@ protected:
     UFUNCTION(BlueprintCallable)
     void ChangeNickname(UPalIndividualCharacterHandle* targetHandle, const FText& NewNickName);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta=(EnableBPCallableIfPalUE))
     void ChangeActiveSkill(UPalIndividualCharacterHandle* targetHandle, EPalWazaID changeWazaID, EPalWazaID newWazaID);
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta=(EnableBPCallableIfPalUE))
     void AddActiveSkill(UPalIndividualCharacterHandle* targetHandle, EPalWazaID newWazaID);
     
 };

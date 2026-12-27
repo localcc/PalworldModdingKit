@@ -15,6 +15,9 @@ void UPalBossBattleManager::UnlockAchievement(EPalBossType BossType) {
 void UPalBossBattleManager::UnloadBossBattle_ServerInternal(EPalBossType BossType) {
 }
 
+void UPalBossBattleManager::SetCutsceneSkipOverride(const FPalBossBattleCutsceneSkip& InOverride) {
+}
+
 void UPalBossBattleManager::OnBossCharacterSpawned(APalCharacter* SpawnedCharacter) {
 }
 
@@ -24,8 +27,19 @@ void UPalBossBattleManager::OnBossBattleCombatStart(EPalBossType BossType) {
 void UPalBossBattleManager::LoadAsyncBossBattle_ServerInternal(EPalBossType BossType) {
 }
 
+void UPalBossBattleManager::KillPartnerSkillRevivingPlayersForUnrevivableAttack_ServerInternal(const AActor* BossActor) {
+}
+
+bool UPalBossBattleManager::IsLocalPlayerJoinedBossBattle(EPalBossType BossType) const {
+    return false;
+}
+
 bool UPalBossBattleManager::IsFieldBossType(EPalBossType BossType) const {
     return false;
+}
+
+EPalDeadType UPalBossBattleManager::GetUnrevivableAttackDeadType(const AActor* BossActor, const AActor* Victim) const {
+    return EPalDeadType::Undefined;
 }
 
 FTransform UPalBossBattleManager::GetTopWarpPointTransform(EPalBossType BossType) const {
@@ -56,7 +70,7 @@ EPalBossType UPalBossBattleManager::GetHardUnlockTiggerBoss() const {
     return EPalBossType::None;
 }
 
-float UPalBossBattleManager::GetBossHPMultiPlayerRate(int32 JoinedPlayerNum) {
+float UPalBossBattleManager::GetBossHPMultiPlayerRate(int32 JoinedPlayerNum, EPalBossType BossType, EPalBossBattleDifficulty Difficulty) {
     return 0.0f;
 }
 
@@ -84,7 +98,7 @@ bool UPalBossBattleManager::CanStartBossBattle(EPalBossType BossType) {
     return false;
 }
 
-bool UPalBossBattleManager::CanEntryHard(EPalBossType BossType, const APalPlayerCharacter* Player) const {
+bool UPalBossBattleManager::CanEntryDifficulty(EPalBossType BossType, EPalBossBattleDifficulty Difficulty, const APalPlayerCharacter* Player) const {
     return false;
 }
 

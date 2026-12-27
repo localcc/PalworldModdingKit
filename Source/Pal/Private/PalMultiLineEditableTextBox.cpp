@@ -4,6 +4,8 @@ UPalMultiLineEditableTextBox::UPalMultiLineEditableTextBox() {
     this->AutoWrapText = true;
     this->bIsReadOnly = false;
     this->AllowContextMenu = true;
+    this->bPassDPadToNavigation = false;
+    this->VirtualKeyboardTrigger = EVirtualKeyboardTrigger::OnFocusByPointer;
     this->VirtualKeyboardDismissAction = EVirtualKeyboardDismissAction::TextChangeOnDismiss;
 }
 
@@ -11,6 +13,9 @@ void UPalMultiLineEditableTextBox::SetTextStyle(const FTextBlockStyle& InTextSty
 }
 
 void UPalMultiLineEditableTextBox::SetText(FText InText) {
+}
+
+void UPalMultiLineEditableTextBox::SetPassDPadToNavigation(bool bInPassDPadToNavigation) {
 }
 
 void UPalMultiLineEditableTextBox::SetIsReadOnly(bool bReadOnly) {

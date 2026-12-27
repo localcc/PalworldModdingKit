@@ -19,7 +19,7 @@ void UPalUserWidget::UnregisterActionBinding(FPalUIActionBindData& BindingData) 
 void UPalUserWidget::RequestInventorySync(bool bOpen) const {
 }
 
-FPalUIActionBindData UPalUserWidget::RegisterActionBindingPersistent(const FName& ActionName, bool IsDisplayActionBar, TEnumAsByte<EInputEvent> InputType, FOnInputAction Callback) {
+FPalUIActionBindData UPalUserWidget::RegisterActionBindingPersistent(const FName& ActionName, bool IsDisplayActionBar, TEnumAsByte<EInputEvent> InputType, FOnInputAction Callback, bool bForceRegisterToPersistent) {
     return FPalUIActionBindData{};
 }
 

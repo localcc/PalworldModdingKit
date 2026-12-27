@@ -49,7 +49,7 @@ public:
     void RequestChangeExcludeTeamMissionFlag(const FPalInstanceID& InstanceId, bool bNewFlag);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void RequestApplyPalLoadoutData_ToServer(const FGuid PlayerUId, const TArray<FPalInstanceID>& LoadoutPalIds);
+    void RequestApplyPalLoadoutData_ToServer(const FGuid PlayerUId, const TArray<FPalInstanceID>& LoadoutPalIds, const FString& PresetName);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void ReflectAction_ToClient(APalCharacter* Character, FActionDynamicParameter Param, TSubclassOf<UPalActionBase> actionClass);
@@ -64,7 +64,7 @@ public:
     void NotifySurgiResult_ToClient(UPalIndividualCharacterParameter* TargetPal, FName GetPassive, FName LostPassive, int32 TalentValue, bool IsPositive);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
-    void NotifyPalLoadoutApplyResult_ToClient(const EPalPalLoadoutApplyResult Result);
+    void NotifyPalLoadoutApplyResult_ToClient(const EPalPalLoadoutApplyResult Result, const FString& PresetName);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void NotifyInvokeNetworkNPCTalkRequest(const FPalNetworkNPCTalkResponseData& NPCTalkResponseData);

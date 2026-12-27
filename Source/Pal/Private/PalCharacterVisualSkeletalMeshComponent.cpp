@@ -3,7 +3,7 @@
 UPalCharacterVisualSkeletalMeshComponent::UPalCharacterVisualSkeletalMeshComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
 }
 
-void UPalCharacterVisualSkeletalMeshComponent::UpdateCharacterWithPlayWalk(const FName InCharacterId, const float MaxMoveSpeed) {
+void UPalCharacterVisualSkeletalMeshComponent::UpdateCharacterWithPlayWalk(const FName InCharacterId, const float MaxMoveSpeed, const FName InSkinName) {
 }
 
 void UPalCharacterVisualSkeletalMeshComponent::UpdateCharacterWithPlayGeneralMontage(const FName InCharacterId, const EPalGeneralMontageType GeneralMontageType, const bool bImmediately) {

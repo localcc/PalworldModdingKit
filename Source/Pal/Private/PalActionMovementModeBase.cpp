@@ -4,6 +4,7 @@ UPalActionMovementModeBase::UPalActionMovementModeBase() {
     this->MovementMode = EPalCharacterMovementCustomMode::None;
     this->MovementBaseType = EPalActionMovementBaseType::Custom;
     this->bEndActionOnMovementModeChange = true;
+    this->bKeepMovementModeOnCorrectionBeforeActionStart = false;
     this->EndReplicationType = EPalActionMovementEndReplicationType::None;
     this->bApplyFinishVelocityOnEndAction = false;
     this->BrakingDeceleration = 0.00f;
@@ -61,6 +62,14 @@ bool UPalActionMovementModeBase::IsAsyncBegun() const {
 
 bool UPalActionMovementModeBase::IsApplyFinishVelocityOnEndAction_Implementation() const {
     return false;
+}
+
+float UPalActionMovementModeBase::GetPreviousActionTimer() const {
+    return 0.0f;
+}
+
+float UPalActionMovementModeBase::GetMoveWindowCurveAverage(const UCurveFloat* Curve, float Duration) const {
+    return 0.0f;
 }
 
 EPalActionMovementBaseType UPalActionMovementModeBase::GetMovementType_Implementation() const {

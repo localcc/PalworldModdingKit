@@ -30,6 +30,10 @@ UPalCutsceneComponent* UPalCutsceneUtility::GetLocalCutsceneComponent(const UObj
     return NULL;
 }
 
+float UPalCutsceneUtility::GetEndingPlacementRadius(const APalCharacter* Character, FName CharacterID) {
+    return 0.0f;
+}
+
 APalCutsceneActor* UPalCutsceneUtility::GetCutsceneActorFromPlayer(ULevelSequencePlayer* Player) {
     return NULL;
 }

@@ -14,6 +14,12 @@ UPalBaseCampManager::UPalBaseCampManager() {
     this->RestoreIgnoredWorkDistanceFromPlayer = 0.00f;
     this->ClearUnreachableDistanceFromPlayer = 0.00f;
     this->BaseCampTickInvokeMaxNumInOneTick = 5;
+    this->ProductionSupplyMaxDirtyContainersPerFrame = 16;
+    this->ProductionSupplyMaxDemandWakeupsPerFrame = 32;
+    this->ProductionSupplyMaxRetryFacilitiesPerFrame = 16;
+    this->ProductionSupplyMaxRetryQueueScansPerFrame = 64;
+    this->ProductionSupplyMaxAtomicMovesPerFrame = 8;
+    this->ProductionSupplyMaxImmediateRetriesBeforeNormal = 8;
 }
 
 bool UPalBaseCampManager::TryGetModel(const FGuid& BaseCampId, UPalBaseCampModel*& OutModel) const {
@@ -33,6 +39,10 @@ void UPalBaseCampManager::OnRegisteredNewWork_ServerInternal(UPalWorkBase* Work)
 }
 
 void UPalBaseCampManager::OnCreateMapObjectModelInServer(UPalMapObjectModel* CreatedModel, const FVector& Location) {
+}
+
+bool UPalBaseCampManager::IsBaseCampSpecialWorker(const APalCharacter* Character) const {
+    return false;
 }
 
 UPalBaseCampModel* UPalBaseCampManager::GetNearestBaseCamp(const FVector& Location) const {

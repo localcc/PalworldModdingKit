@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
 #include "EPalElementType.h"
 #include "EPalMapObjectCharacterTeamMissionState.h"
@@ -16,6 +15,7 @@ class UPalMapObjectCharacterTeamMissionAssignedInfo;
 class UPalMapObjectCharacterTeamMissionFunctionsBase;
 class UPalMapObjectCharacterTeamMissionModel;
 class UPalUIMapObjectCharacterTeamMissionModel;
+class UPalWordFilterWaiter;
 
 UCLASS(Blueprintable)
 class PAL_API UPalUIMapObjectCharacterTeamMissionModel : public UObject {
@@ -45,6 +45,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TArray<FPalUIMapObjectCharacterTeamMissionIndividual> AssignedIndividualInfos;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TMap<UPalWordFilterWaiter*, FString> NickNameFilterWaiterMap;
     
 public:
     UPalUIMapObjectCharacterTeamMissionModel();
@@ -90,10 +93,16 @@ protected:
     void OnPreReplicatedRemoveAssignedInfo(const FPalMapObjectCharacterTeamMissionIndividualRepInfo& RepInfo);
     
     UFUNCTION(BlueprintCallable)
+    void OnPostReplicatedReceiveAssignedInfo(UPalMapObjectCharacterTeamMissionAssignedInfo* AssignedInfo);
+    
+    UFUNCTION(BlueprintCallable)
     void OnPostReplicatedChangeAssignedInfo(const FPalMapObjectCharacterTeamMissionIndividualRepInfo& RepInfo);
     
     UFUNCTION(BlueprintCallable)
     void OnPostReplicatedAddAssignedInfo(const FPalMapObjectCharacterTeamMissionIndividualRepInfo& RepInfo);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnCompletedNickNameFilter(UPalWordFilterWaiter* Waiter, const FString& FilteredString);
     
     UFUNCTION(BlueprintCallable)
     void OnChangedTargetMission(UPalMapObjectCharacterTeamMissionModel* OwnerConcreteModel);

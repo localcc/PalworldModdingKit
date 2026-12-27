@@ -5,8 +5,7 @@ UPalMapObjectRecyclerParameterComponent::UPalMapObjectRecyclerParameterComponent
     this->RecycleBoostSpeedMultiplier = 2.00f;
     this->BoostItemSlotCount = 6;
     this->RelicItemSlotCount = 12;
-    this->OutputSlotCount = 40;
-    this->OutputSlotCountDisplayCount = 36;
+    this->OutputSlotCount = 162;
 }
 
 bool UPalMapObjectRecyclerParameterComponent::IsValidRelicItem(const FPalDataTableRowName_ItemData& ItemId) const {

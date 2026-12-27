@@ -14,6 +14,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FPalMapObjectCharacterTeamMissionIndividual Info;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bWaitingNickNameFilter;
+    
     PAL_API FPalUIMapObjectCharacterTeamMissionIndividual();
 };
 

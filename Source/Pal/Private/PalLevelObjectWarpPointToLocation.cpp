@@ -4,6 +4,7 @@ APalLevelObjectWarpPointToLocation::APalLevelObjectWarpPointToLocation(const FOb
     this->bReplicates = true;
     const FProperty* p_RemoteRole = GetClass()->FindPropertyByName("RemoteRole");
     (*p_RemoteRole->ContainerPtrToValuePtr<TEnumAsByte<ENetRole>>(this)) = ROLE_SimulatedProxy;
+    this->WarpStartSE = NULL;
     this->Performance = NULL;
     this->ActivateCondition = NULL;
 }

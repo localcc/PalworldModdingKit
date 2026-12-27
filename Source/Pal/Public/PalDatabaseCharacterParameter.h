@@ -2,7 +2,6 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
-#include "UObject/NoExportTypes.h"
 #include "EPalBattleBGMType.h"
 #include "EPalElementType.h"
 #include "EPalGenusCategoryType.h"
@@ -64,6 +63,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UDataTable* CharacterIconDataTable;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FString> CharacterIconVariantPrefixes;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UDataTable* CharacterSkinIconDataTable;
@@ -165,7 +167,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetUseBossHPGauge(FName RowName);
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     EPalTribeID GetTribe(FName RowName);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -290,6 +292,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetCraftSpeed(const UPalIndividualCharacterParameter* IndividualParameter) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TSoftObjectPtr<UTexture2D> GetCharacterIconTextureWithSkin(const FName CharacterID, const FName SkinName) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FSoftObjectPath GetCharacterIconTexturePath(const FName CharacterID) const;

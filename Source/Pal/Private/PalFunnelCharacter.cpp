@@ -10,6 +10,12 @@ void APalFunnelCharacter::SetOwnerCharacterId(const FPalInstanceID NewOwnerChara
 }
 
 
+void APalFunnelCharacter::PlayPickupMontageOnClients(UAnimMontage* Montage) {
+}
+
+void APalFunnelCharacter::PlayPickupMontage_ToAll_Implementation(UAnimMontage* Montage) {
+}
+
 void APalFunnelCharacter::OnTrainerMoveToRespawnLocation(APalPlayerCharacter* Player, FVector Location) {
 }
 
@@ -35,6 +41,10 @@ void APalFunnelCharacter::OnAssistActionEnded(const UPalActionComponent* ActionC
 }
 
 void APalFunnelCharacter::OnActive_Implementation(bool NoEffect) {
+}
+
+bool APalFunnelCharacter::IsOwnerPartnerSkillSealed() const {
+    return false;
 }
 
 void APalFunnelCharacter::InactivateSelf() {

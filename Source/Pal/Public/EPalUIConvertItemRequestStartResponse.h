@@ -10,5 +10,8 @@ enum class EPalUIConvertItemRequestStartResponse : uint8 {
     FailedNotExistEnergyModule,
     FailedNotEnoughItems,
     FailedNotEnoughEnergy,
+    FailedProductionReservationDisabled,
+    FailedInvalidProductionReservationNum,
+    FailedInvalidProductionMode,
 };
 

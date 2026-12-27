@@ -2,6 +2,9 @@
 
 APalLevelObject_Talkable::APalLevelObject_Talkable(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
     this->TalkFlowComponent = NULL;
+    this->bAvoidBuildObject = false;
+    this->AvoidBuildObjectCheckInterval = 60.00f;
+    this->AvoidBuildObjectTraceTopMargin = 10000.00f;
 }
 
 void APalLevelObject_Talkable::OnTriggerInteract(AActor* Other, EPalInteractiveObjectIndicatorType IndicatorType) {

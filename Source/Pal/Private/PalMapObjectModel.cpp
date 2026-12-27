@@ -9,6 +9,7 @@ UPalMapObjectModel::UPalMapObjectModel() {
     this->Connector = NULL;
     this->Effect = NULL;
     this->Paint = NULL;
+    this->Repair = NULL;
     this->bInDoor = false;
     this->InteractRestrictType = EPalMapObjectInteractRestrictType::Anyone;
     this->SignificanceValue = 0.00f;

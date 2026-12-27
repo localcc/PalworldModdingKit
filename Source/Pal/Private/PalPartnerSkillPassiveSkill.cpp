@@ -27,6 +27,9 @@ void UPalPartnerSkillPassiveSkill::OnUpdateCurrentGround(TEnumAsByte<EPhysicalSu
 void UPalPartnerSkillPassiveSkill::OnUpdateBaseCampId(const FGuid& BaseCampId) {
 }
 
+void UPalPartnerSkillPassiveSkill::OnStartRide(AActor* RideActor) {
+}
+
 void UPalPartnerSkillPassiveSkill::OnStartPassiveSkillEffect(EPalPassiveSkillEffectType EffectType, float Value) {
 }
 
@@ -64,6 +67,9 @@ void UPalPartnerSkillPassiveSkill::OnChangeSprint(UPalCharacterMovementComponent
 }
 
 void UPalPartnerSkillPassiveSkill::OnChangeOtomoActive(APalCharacter* Otomo, bool IsActive) {
+}
+
+void UPalPartnerSkillPassiveSkill::OnChangeFlyDash(UPalCharacterMovementComponent* Component, bool IsInFlyDash) {
 }
 
 void UPalPartnerSkillPassiveSkill::OnChangeDisablePassiveSkill(bool isDisable, bool IsAllReset) {
@@ -113,6 +119,9 @@ APalCharacter* UPalPartnerSkillPassiveSkill::GetOwner() const {
 
 int32 UPalPartnerSkillPassiveSkill::GetOtomoRank() const {
     return 0;
+}
+
+void UPalPartnerSkillPassiveSkill::ExecuteScheduledAllResetPassiveSkill() {
 }
 
 void UPalPartnerSkillPassiveSkill::AllResetPassiveSkill() {

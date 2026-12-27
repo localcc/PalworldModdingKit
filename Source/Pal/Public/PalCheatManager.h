@@ -1,8 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "GameFramework/CheatManager.h"
 #include "EPalActionType.h"
 #include "EPalArenaRank.h"
@@ -23,6 +21,7 @@
 #include "EPalSkinType.h"
 #include "EPalStatusID.h"
 #include "EPalUserPrivilege.h"
+#include "EPalWazaID.h"
 #include "EPalWildlifeSanctuaryAlertState.h"
 #include "PalInstanceID.h"
 #include "Templates/SubclassOf.h"
@@ -169,6 +168,9 @@ public:
     void ToggleRevision();
     
     UFUNCTION(BlueprintCallable, Exec)
+    void TogglePrintLogEquipPassiveAssignFailed();
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void TogglePartnerSkillNoDecrease();
     
     UFUNCTION(BlueprintCallable, Exec)
@@ -312,13 +314,28 @@ public:
     void StringToPlayerUID(const FString& Str);
     
     UFUNCTION(BlueprintCallable, Exec)
+    void StopWPStreamingStress();
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void StopTimerDropItem();
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void StopTargetPalAI();
     
     UFUNCTION(BlueprintCallable, Exec)
     void StopOtomoMovement() const;
     
     UFUNCTION(BlueprintCallable, Exec)
     void StopOtomoAI() const;
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void StartWPStreamingStressWithParameter(int32 SourceCount, float Speed, float Z, float Radius);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void StartWPStreamingStressInRect(int32 SourceCount, float Speed, float Z, float Radius, float MinX, float MaxX, float MinY, float MaxY);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void StartWPStreamingStress();
     
 protected:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
@@ -391,6 +408,9 @@ public:
     
     UFUNCTION(BlueprintCallable, Exec)
     void ShutdownRemoteServer();
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void ShowWPStreamingStress();
     
     UFUNCTION(BlueprintCallable, Exec)
     void ShowTargetLocalPlayerEnemyList();
@@ -528,6 +548,9 @@ public:
     void ShowActionAndStatus();
     
     UFUNCTION(BlueprintCallable, Exec)
+    void ShallowSwimJitterLog(bool bEnable);
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void SetVoiceID(int32 VoiceID);
     
     UFUNCTION(BlueprintCallable, Exec)
@@ -636,10 +659,16 @@ public:
     void SetLoadingSceneVisible(bool IsVisible);
     
     UFUNCTION(BlueprintCallable, Exec)
+    void SetJumpTrace(bool bEnable);
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void SetInventorySize(int32 NewSize);
     
     UFUNCTION(BlueprintCallable, Exec)
     void SetInventoryItemDurability(const float Percent);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void SetHorseTackleInvestigationLog(bool bEnable);
     
     UFUNCTION(BlueprintCallable, Exec)
     void SetHardTowerBossDebugNo(int32 DebugNo);
@@ -672,10 +701,16 @@ public:
     void SetGameTime_NextDay();
     
     UFUNCTION(BlueprintCallable, Exec)
+    void SetGameClear();
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void SetFullStomachToBaseCampPal(const float Value);
     
     UFUNCTION(BlueprintCallable, Exec)
     void SetFPSForServer(float fps);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void SetForceSpecialMutation(bool bEnable);
     
     UFUNCTION(BlueprintCallable, Exec)
     void SetForceSpawnRandomIncidentName(const FString& IncidentName);
@@ -879,6 +914,18 @@ public:
     void ProgressQuestForce(const FName QuestId);
     
     UFUNCTION(BlueprintCallable, Exec)
+    void ProductionReservationStart(FName RecipeID, int32 ProductNum, bool bCanTransportOut, float TraceDistance);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void ProductionReservationShow(float TraceDistance);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void ProductionReservationCompleteLoop(float TraceDistance);
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void ProductionReservationCancel(float TraceDistance);
+    
+    UFUNCTION(BlueprintCallable, Exec)
     void PrintWorkLog();
     
     UFUNCTION(BlueprintCallable, Exec)
@@ -919,6 +966,9 @@ public:
     
     UFUNCTION(BlueprintCallable, Exec)
     void PrintAllDataLayerIDHash();
+    
+    UFUNCTION(Exec, meta=(EnableBPCallableIfPalUE))
+    void PlayOtomoWaza(EPalWazaID WazaID);
     
 protected:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
@@ -972,6 +1022,9 @@ protected:
 public:
     UFUNCTION(BlueprintCallable, Exec)
     void OpenMultiBattleMap();
+    
+    UFUNCTION(BlueprintCallable, Exec)
+    void OpenHeadFxOffsetWindow();
     
     UFUNCTION(BlueprintCallable, Exec)
     void OpenDefaultMap();
@@ -1878,7 +1931,7 @@ public:
     UFUNCTION(BlueprintCallable, Exec)
     void AddPlayerExp(int32 addExp);
     
-    UFUNCTION(BlueprintCallable, Exec)
+    UFUNCTION(Exec)
     void AddPassiveDebugSkill(EPalPassiveSkillEffectType PassiveType, float Value);
     
     UFUNCTION(BlueprintCallable, Exec)

@@ -101,6 +101,9 @@ public:
     APalCharacter* GetCharacter() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetBodySizeEffectScale(float Divisor) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     void GetAllMesh(TArray<USceneComponent*>& OutComponent) const;
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)

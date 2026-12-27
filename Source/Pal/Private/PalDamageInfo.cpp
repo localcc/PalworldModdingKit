@@ -4,10 +4,10 @@ FPalDamageInfo::FPalDamageInfo() {
     this->NativeDamageValue = 0;
     this->BasePower = 0;
     this->RedirectDamageValue = 0;
-    this->Category = EPalWazaCategory::Melee;
+    this->Category = EPalWazaCategory::Shot;
     this->IsBlowAttack = false;
     this->IsLeanBack = false;
-    this->BodyPartsType = EPalBodyPartsType::Weak;
+    this->BodyPartsType = EPalBodyPartsType::Normal;
     this->AttackerLevel = 0;
     this->AttackElementType = EPalElementType::None;
     this->Attacker = NULL;
@@ -20,13 +20,13 @@ FPalDamageInfo::FPalDamageInfo() {
     this->EffectType2 = EPalAdditionalEffectType::None;
     this->EffectValue2 = 0;
     this->EffectValueEx2 = 0.00f;
-    this->SneakAttackRate = 0.00f;
+    this->SneakAttackRate = 1.00f;
     this->PlaySneakAttackEffect = false;
-    this->DamageRatePerCollision = 0.00f;
-    this->PvPBuildingDamageRate = 0.00f;
-    this->PvPPlayerToGuildPalDamageRate = 0.00f;
-    this->CollectionObjectDamageRate = 0.00f;
-    this->DamageReactionAnimationType = EPalDamageAnimationReactionType::None;
+    this->DamageRatePerCollision = 1.00f;
+    this->PvPBuildingDamageRate = 1.00f;
+    this->PvPPlayerToGuildPalDamageRate = 1.00f;
+    this->CollectionObjectDamageRate = 1.00f;
+    this->DamageReactionAnimationType = EPalDamageAnimationReactionType::Big;
     this->bAttackableToFriend = false;
     this->NoDamage = false;
     this->IgnoreShield = false;
@@ -37,7 +37,7 @@ FPalDamageInfo::FPalDamageInfo() {
     this->IgnorePlayerEquipItemDamage = false;
     this->IgnoreCheckGroupForStun = false;
     this->IsPlayerVsPlayerDamage = false;
-    this->WeaponDamageRatePvP = 0.00f;
+    this->WeaponDamageRatePvP = 1.00f;
     this->statusID = EPalStatusID::None;
     this->bRedirectDamage = false;
     this->IgnoreCanProcessDamage = false;
@@ -46,5 +46,8 @@ FPalDamageInfo::FPalDamageInfo() {
     this->bCannotKill = false;
     this->bIsLastBullet = false;
     this->bIsPartnerSkillAttackBullet = false;
+    this->bIsPassiveSkillAttack = false;
+    this->WeakPointHitDamageUpRate = 1.00f;
+    this->WeaponAttackDamageRate = 1.00f;
 }
 

@@ -55,8 +55,8 @@ void APalArenaTestManager::GetOffAllPlayer() {
 void APalArenaTestManager::DelayRidePlayer() {
 }
 
-TArray<FPalDebugOtomoPalInfo> APalArenaTestManager::CreateRandomParty() const {
-    return TArray<FPalDebugOtomoPalInfo>();
+TArray<FPalOtomoPalSpawnInfo> APalArenaTestManager::CreateRandomParty() const {
+    return TArray<FPalOtomoPalSpawnInfo>();
 }
 
 

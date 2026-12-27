@@ -6,6 +6,18 @@ UPalUIOtomoLoadoutBase::UPalUIOtomoLoadoutBase() {
 void UPalUIOtomoLoadoutBase::RequestApplyLoadoutData(int32 LoadoutIndex) {
 }
 
+
+void UPalUIOtomoLoadoutBase::OnCompletedPresetNameFilter(UPalWordFilterWaiter* Waiter, const FString& FilteredString) {
+}
+
+FText UPalUIOtomoLoadoutBase::GetPresetDisplayName(int32 LoadoutIndex) const {
+    return FText::GetEmpty();
+}
+
+FText UPalUIOtomoLoadoutBase::GetOverwriteConfirmMessage(int32 LoadoutIndex) const {
+    return FText::GetEmpty();
+}
+
 bool UPalUIOtomoLoadoutBase::GetLocalPlayerOtomoLoadout(TArray<FPalOtomoLoadoutData>& OutData) {
     return false;
 }

@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "EPalWazaID.h"
 #include "PalFunnelCharacterManagementInfo.h"
 #include "PalInstanceID.h"
@@ -32,7 +31,7 @@ private:
 public:
     UPalFunnelCharacterManager();
 
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     bool SpawnFunnelAndFire(APalCharacter* ActionPal, APalCharacter* OwnerPal, TSubclassOf<APalFunnelCharacter> FunnelClass, TSubclassOf<AController> FunnelControllerClass, EPalWazaID WazaToFire, FVector SpawnOffset, FVector TargetLocation);
     
 private:

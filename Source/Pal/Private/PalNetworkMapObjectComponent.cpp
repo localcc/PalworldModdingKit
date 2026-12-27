@@ -3,6 +3,12 @@
 UPalNetworkMapObjectComponent::UPalNetworkMapObjectComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
 }
 
+void UPalNetworkMapObjectComponent::RequestRepairStart_ToServer_Implementation(const FGuid& InstanceId) {
+}
+
+void UPalNetworkMapObjectComponent::RequestRepairEnd_ToServer_Implementation(const FGuid& InstanceId) {
+}
+
 void UPalNetworkMapObjectComponent::RequestRepair_ToServer_Implementation(const FGuid& InstanceId) {
 }
 
@@ -66,6 +72,9 @@ void UPalNetworkMapObjectComponent::RequestConcreteModel_FPalNetArchive(const FG
 void UPalNetworkMapObjectComponent::RequestConcreteModel_bool(const FGuid& ConcreteModelInstanceId, const FName FunctionName, bool Value) {
 }
 
+void UPalNetworkMapObjectComponent::RequestChangeCustomNameWithWordFilterByLocalPlayer(const FGuid& InstanceId, const FString& NewCustomName) {
+}
+
 void UPalNetworkMapObjectComponent::RequestChangeCustomNameByLocalPlayer(const FGuid& InstanceId, const FString& NewCustomName) {
 }
 
@@ -85,6 +94,9 @@ void UPalNetworkMapObjectComponent::ReceiveUpdateHp_ToClient_Implementation(cons
 }
 
 void UPalNetworkMapObjectComponent::ReceiveDismantleObjectResult_ToClient_Implementation(const EPalMapObjectOperationResult Result, const FGuid& InstanceId) {
+}
+
+void UPalNetworkMapObjectComponent::OnCustomNameWordFiltered(UPalWordFilterWaiter* Waiter, const FString& FilteredString) {
 }
 
 void UPalNetworkMapObjectComponent::NotifyReceivePickupResultSuccess_ToClient_Implementation(const FPalNetArchive& PickupItemArchive, UPalMapObjectPickableItemModelBase* Model, bool IsAllPickup) {

@@ -13,7 +13,7 @@ void UPalRightStickScrollSubsystem::UnregisterScrollTarget(UWidget* Target) {
 void UPalRightStickScrollSubsystem::SetScrollEnabled(bool bEnabled) {
 }
 
-void UPalRightStickScrollSubsystem::RegisterScrollTarget(UWidget* Target, float SpeedOverride, float NavInputsPerSecondOverride) {
+void UPalRightStickScrollSubsystem::RegisterScrollTarget(UWidget* Target, float SpeedOverride, float NavInputsPerSecondOverride, bool bPriority) {
 }
 
 

@@ -49,6 +49,12 @@ private:
     TArray<FPalDataTableRowName_ItemData> CollectItemDropNaturalObjectExcludedItemIds;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalDataTableRowName_ItemData> MeleeWeaponExcludedItemIds;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 DefeatEnemyDropMoneyNum;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<FName, FPalPassiveSkillDatabaseRow> PalAssignableSkillMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -111,6 +117,9 @@ public:
     TArray<FName> GetPassiveSkillNamesRowName(const TArray<FName>& passiveList);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    TArray<FName> GetPassiveSkillNamesByGroupId(const FName& GroupPassiveId) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<FPalPassiveSkillEffect> GetPassiveSkillEffect(FPalPassiveSkillConditionInfo& ConditionInfo);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -118,6 +127,12 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FName GetNameTextId(FName SkillName);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TArray<FName> GetGroupPassiveSkillNames(const FName& SkillName) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TArray<FName> ExpandGroupPassiveSkillNames(const TArray<FName>& skillList) const;
     
 };
 

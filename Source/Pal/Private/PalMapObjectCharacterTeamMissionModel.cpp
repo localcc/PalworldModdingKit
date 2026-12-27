@@ -4,8 +4,12 @@
 UPalMapObjectCharacterTeamMissionModel::UPalMapObjectCharacterTeamMissionModel() {
     this->AssignedInfo = NULL;
     this->State = EPalMapObjectCharacterTeamMissionState::None;
+    this->AdditionalRewardPercentage = 0;
     this->MissionSelectUI = NULL;
     this->BlueprintFunctionClass = NULL;
+}
+
+void UPalMapObjectCharacterTeamMissionModel::RequestUnselectMyCharacters_ServerInternal(const int32 RequestPlayerId) {
 }
 
 void UPalMapObjectCharacterTeamMissionModel::RequestUnselectAssignedCharacter_ServerInternal(const int32 RequestPlayerId, const FPalNetArchive& Archive) {
@@ -55,6 +59,7 @@ void UPalMapObjectCharacterTeamMissionModel::GetLifetimeReplicatedProps(TArray<F
     DOREPLIFETIME(UPalMapObjectCharacterTeamMissionModel, State);
     DOREPLIFETIME(UPalMapObjectCharacterTeamMissionModel, MissionStartDateTime);
     DOREPLIFETIME(UPalMapObjectCharacterTeamMissionModel, MissionCompleteDateTime);
+    DOREPLIFETIME(UPalMapObjectCharacterTeamMissionModel, AdditionalRewardPercentage);
 }
 
 

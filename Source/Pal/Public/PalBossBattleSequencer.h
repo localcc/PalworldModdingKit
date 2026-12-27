@@ -4,6 +4,7 @@
 #include "EPalBossBattleCombatResult.h"
 #include "EPalBossBattleSequenceType.h"
 #include "EPalBossType.h"
+#include "PalBossBattleCutsceneSkip.h"
 #include "PalDyingEndInfo.h"
 #include "Templates/SubclassOf.h"
 #include "PalBossBattleSequencer.generated.h"
@@ -16,6 +17,7 @@ class UAkAudioEvent;
 class UPalAutoSaveDisabler;
 class UPalBossBattleInstanceModel;
 class UPalBossBattleSequenceBase;
+class UPalBossEndingStreamingProcess;
 class UPalCutsceneSkipHandler;
 
 UCLASS(Blueprintable)
@@ -23,10 +25,14 @@ class PAL_API UPalBossBattleSequencer : public UObject {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnEventCreated, APalBossBattleEventBase*, BossBattleEvent);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnEndingCutscenePrepared, bool, bSuccess);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FBossBattleCombatStart, EPalBossType, BossType);
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FBossBattleCombatStart OnCombatStartDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnEndingCutscenePrepared OnEndingCutscenePrepared;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     float RemainBattleTimer;
@@ -79,6 +85,9 @@ private:
     APalCutsceneActor* EndingCutsceneActor;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UPalBossEndingStreamingProcess* EndingStreamingProcess;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UPalAutoSaveDisabler* AutoSaveDisabler;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -86,6 +95,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool bHasKingWhaleCaptureCountdownStarted;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FPalBossBattleCutsceneSkip CutsceneSkip;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     EPalBossBattleSequenceType CurrentSequenceType;
@@ -100,6 +112,12 @@ protected:
 public:
     UFUNCTION(BlueprintCallable)
     void StopBGM();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool ShouldStreamEndingCutscene() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool ShouldSkipIntroCutscene() const;
     
     UFUNCTION(BlueprintCallable)
     void SetPlayerMoveDisable(APalPlayerCharacter* Player, bool Disable);
@@ -120,10 +138,19 @@ public:
     void SetAllPlayerMoveDisable(bool Disable);
     
     UFUNCTION(BlueprintCallable)
+    void ReviveAllOtomoRevivingPlayers_ServerInternal();
+    
+    UFUNCTION(BlueprintCallable)
     void RemovePlayerFromInRoomList(APalPlayerCharacter* Player);
     
     UFUNCTION(BlueprintCallable)
     void RemoveDyingStatus();
+    
+    UFUNCTION(BlueprintCallable)
+    void ReleaseCombatResourcesForEnding();
+    
+    UFUNCTION(BlueprintCallable)
+    void PrepareEndingCutscene();
     
     UFUNCTION(BlueprintCallable)
     void PlayBGM(UAkAudioEvent* BGMAudioEvent);
@@ -154,6 +181,9 @@ private:
     void OnCompletedEnd(bool Success);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void OnCombatStartedForLocalPlayer();
+    
     UFUNCTION(BlueprintCallable)
     void OnCombatFinish(EPalBossBattleCombatResult InCombatResult);
     
@@ -183,6 +213,9 @@ private:
 public:
     UFUNCTION(BlueprintCallable)
     void KillAllPlayer();
+    
+    UFUNCTION(BlueprintCallable)
+    void KillAllCharactersInStageAreaRevivable();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsClientOnly() const;
@@ -237,6 +270,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     UPalCutsceneSkipHandler* CreateAndSetupSkipHandler();
+    
+    UFUNCTION(BlueprintCallable)
+    void ActivateBossCharacterForBattleStart();
     
 };
 

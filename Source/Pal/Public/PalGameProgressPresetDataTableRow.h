@@ -2,8 +2,8 @@
 #include "CoreMinimal.h"
 #include "Engine/DataTable.h"
 #include "PalDebugItemCreateInfo.h"
-#include "PalDebugOtomoPalInfo.h"
 #include "PalGameProgressPresetCapturedPalInfo.h"
+#include "PalOtomoPalSpawnInfo.h"
 #include "PalGameProgressPresetDataTableRow.generated.h"
 
 USTRUCT(BlueprintType)
@@ -32,7 +32,7 @@ public:
     int32 CaptureLevel;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FPalDebugOtomoPalInfo> OtomoPals;
+    TArray<FPalOtomoPalSpawnInfo> OtomoPals;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FPalGameProgressPresetCapturedPalInfo> CapturedPals;

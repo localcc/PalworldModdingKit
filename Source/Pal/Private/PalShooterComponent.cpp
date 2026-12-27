@@ -25,6 +25,7 @@ UPalShooterComponent::UPalShooterComponent(const FObjectInitializer& ObjectIniti
     this->bIsHoldTrigger = false;
     this->bIsHoldAltTrigger = false;
     this->bBufferedInput = false;
+    this->bPendingMeleeRepullByHold = false;
     this->bIsShootingHold = false;
     this->bIsAttachRequest = false;
     this->bChangeIsShootingPulling = false;
@@ -180,6 +181,13 @@ void UPalShooterComponent::PullCancel_ToALL_Implementation(int32 ID) {
 void UPalShooterComponent::PullAltTrigger() {
 }
 
+void UPalShooterComponent::PlayReloadMotion_ForNPC_ToALL_Implementation() {
+}
+
+float UPalShooterComponent::PlayReloadMotion_ForNPC() {
+    return 0.0f;
+}
+
 void UPalShooterComponent::OnWhistleEnd() {
 }
 
@@ -228,7 +236,13 @@ void UPalShooterComponent::OnCrouch(UPalCharacterMovementComponent* Component, b
 void UPalShooterComponent::OnChangeTargetDirection() {
 }
 
+void UPalShooterComponent::OnChangeSwimming(bool IsInSwimming) {
+}
+
 void UPalShooterComponent::OnChangedBullet(const APalWeaponBase* WeaponActor, const FName& BulletItemId) {
+}
+
+void UPalShooterComponent::OnChangeClimbing(bool IsInClimbing) {
 }
 
 void UPalShooterComponent::OnChangeChangeImportance(EPalCharacterImportanceType Next) {
@@ -266,6 +280,10 @@ bool UPalShooterComponent::IsHiddenAttachWeapon() {
 }
 
 bool UPalShooterComponent::IsForceUseControllerRotationYaw() const {
+    return false;
+}
+
+bool UPalShooterComponent::IsCurrentWeaponMeleeRule() const {
     return false;
 }
 
@@ -368,13 +386,16 @@ EPalShooterFlagContainerPriority UPalShooterComponent::GetAimingPriority() const
 void UPalShooterComponent::EndAim(bool bAllEndAim) {
 }
 
+void UPalShooterComponent::ClearJetpackGliderWeaponChangeShootBlock() {
+}
+
 void UPalShooterComponent::ChangeWeapon(APalWeaponBase* Weapon, bool bSkipLocalControlCheck) {
 }
 
-void UPalShooterComponent::ChangeIsShooting_ToServer_Implementation(int32 ID, bool NewIsShooting, bool bCanShootOnRelease) {
+void UPalShooterComponent::ChangeIsShooting_ToServer_Implementation(int32 ID, bool NewIsShooting, bool bCanShootOnRelease, bool bRequestedThrowObject) {
 }
 
-void UPalShooterComponent::ChangeIsShooting_ToALL_Implementation(int32 ID, bool NewIsShooting, bool bCanShootOnRelease) {
+void UPalShooterComponent::ChangeIsShooting_ToALL_Implementation(int32 ID, bool NewIsShooting, bool bCanShootOnRelease, bool bRequestedThrowObject) {
 }
 
 void UPalShooterComponent::ChangeIsShooting(bool NewIsShooting, bool bCanShootOnRelease) {

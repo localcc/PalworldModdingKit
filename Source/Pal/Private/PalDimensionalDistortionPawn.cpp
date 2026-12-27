@@ -15,6 +15,7 @@ APalDimensionalDistortionPawn::APalDimensionalDistortionPawn(const FObjectInitia
     this->AccelerationRate = 500.00f;
     this->InterpSpeed = 5.00f;
     this->TeleportCooldown = 5.00f;
+    this->TeleportStartSE = NULL;
     this->ReplicatedState = EPalDimensionalDistortionState::Idle;
     this->bWasClientContact = false;
 }

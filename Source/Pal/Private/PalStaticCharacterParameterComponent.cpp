@@ -11,6 +11,7 @@ UPalStaticCharacterParameterComponent::UPalStaticCharacterParameterComponent(con
     this->bFadeSleepOnSide = true;
     this->bIsWazaAdjustPitchDisable = false;
     this->OverrideCommonWazaID = EPalWazaID::None;
+    this->OtomoCommonWazaID = EPalWazaID::None;
     this->bIsMimicablePal = false;
     this->bEnableRideAimWazaMode = false;
     this->MimicEncountType = EPalMimicEncountType::None;
@@ -154,6 +155,10 @@ float UPalStaticCharacterParameterComponent::GetCaptureRate_ByCharacterID() {
 }
 
 UAnimMontage* UPalStaticCharacterParameterComponent::FindMontange(const EPalActionType ActionType, bool& bExist) const {
+    return NULL;
+}
+
+UAnimMontage* UPalStaticCharacterParameterComponent::FindDisabledElectricActionMontage() const {
     return NULL;
 }
 

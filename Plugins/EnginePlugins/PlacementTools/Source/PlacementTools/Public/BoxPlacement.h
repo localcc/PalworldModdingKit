@@ -29,6 +29,7 @@ protected:
     TArray<FName> NotPlaceOnActorTags;
     
 public:
-    ABoxPlacement();
+    ABoxPlacement(const FObjectInitializer& ObjectInitializer);
+
 };
 

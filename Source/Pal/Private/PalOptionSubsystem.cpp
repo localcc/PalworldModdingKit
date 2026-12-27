@@ -6,7 +6,6 @@ UPalOptionSubsystem::UPalOptionSubsystem() {
     this->OptionWorldPresetTable = NULL;
     this->OptionWorldModePresetTable = NULL;
     this->OptionGraphicsPresetTable = NULL;
-    this->PalPlayerCharacterClass = NULL;
 }
 
 bool UPalOptionSubsystem::VerifyWorldSettingThresholds(const FPalOptionWorldSettings& CheckWorldSettings) const {
@@ -61,10 +60,18 @@ void UPalOptionSubsystem::RequestSaveLocalSaveData() {
 void UPalOptionSubsystem::ReleaseTemporaryVolumetricFogForLocalEffect(UObject* Requester) {
 }
 
-void UPalOptionSubsystem::RefreshBanList() {
+void UPalOptionSubsystem::RefreshBanListPeriodic() {
 }
 
 void UPalOptionSubsystem::OnCompletedGetBanlist(const FString& ResponseBody, bool bResponseOK, int32 ResponseCode) {
+}
+
+bool UPalOptionSubsystem::IsFSRSupported() const {
+    return false;
+}
+
+bool UPalOptionSubsystem::IsFSRFrameGenerationSupported() const {
+    return false;
 }
 
 bool UPalOptionSubsystem::IsCrossPlayAllowConnectPlatform() const {

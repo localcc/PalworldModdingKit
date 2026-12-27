@@ -11,13 +11,19 @@ UPalDamageReactionComponent::UPalDamageReactionComponent(const FObjectInitialize
 void UPalDamageReactionComponent::SlipDamageAndBlowWhenDead(int32 Damage, FVector Velocity) {
 }
 
-void UPalDamageReactionComponent::SlipDamage(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, bool ClearShield) {
+void UPalDamageReactionComponent::SlipDamage_ForSelfPlayer(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, AActor* Causer) {
+}
+
+void UPalDamageReactionComponent::SlipDamage(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, bool ClearShield, AActor* Causer) {
 }
 
 void UPalDamageReactionComponent::ShowDeadDebugLog(FPalDeadInfo DeadInfo) {
 }
 
 void UPalDamageReactionComponent::SetDisableLargeDown() {
+}
+
+void UPalDamageReactionComponent::SetAddDamageDisableFlag(FName flagName, bool bIsDisable) {
 }
 
 void UPalDamageReactionComponent::ResetBossEnemyLeanBackCoolTimeFlag() {
@@ -59,10 +65,18 @@ FPalInstanceID UPalDamageReactionComponent::GetLastAttackerInstanceID() {
     return FPalInstanceID{};
 }
 
+bool UPalDamageReactionComponent::GetAddDamageDisableFlag() const {
+    return false;
+}
+
+void UPalDamageReactionComponent::ForceDyingIgnoreProtection(EPalDeadType DeadType) {
+}
+
 void UPalDamageReactionComponent::ForceDamageDelegateForCaptureBall(AActor* Attacker) {
 }
 
-void UPalDamageReactionComponent::DeathDamage_ForSelfDestruct(FVector Velocity, EPalWazaID WazaID) {
+bool UPalDamageReactionComponent::DeathDamage_ForSelfDestruct(FVector Velocity, EPalWazaID WazaID) {
+    return false;
 }
 
 bool UPalDamageReactionComponent::CanStun(const AActor* Attacker, const AActor* Defender, const FPalDamageInfo& Info) const {

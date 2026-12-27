@@ -2,7 +2,6 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
-#include "UObject/NoExportTypes.h"
 #include "EPalBaseCampWorkerDirectionBattleType.h"
 #include "EPalBaseCampWorkerDirectorState.h"
 #include "EPalMapBaseCampWorkerOrderType.h"
@@ -121,6 +120,9 @@ private:
     
     UFUNCTION(BlueprintCallable)
     void OnDeadWorkerInServer(const FPalDeadInfo Info);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnCompleteInitializeParameterSpecialWorkerInServer(APalCharacter* InCharacter);
     
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure)

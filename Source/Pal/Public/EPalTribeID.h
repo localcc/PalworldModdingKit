@@ -2,7 +2,7 @@
 #include "CoreMinimal.h"
 #include "EPalTribeID.generated.h"
 
-UENUM()
+UENUM(meta = (EnableBPTypeIfPalUE))
 enum class EPalTribeID : uint16 {
     None,
     Anubis,

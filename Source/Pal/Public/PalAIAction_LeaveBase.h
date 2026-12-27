@@ -22,6 +22,9 @@ protected:
     UPalCharacterMovementComponent* Movement;
     
 public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool bCanceledByShortBackstep;
+    
     UPalAIAction_LeaveBase();
     UFUNCTION(BlueprintCallable)
     void InitializeObject(AActor* CombatTarget, APalCharacter* SelfCharactor);

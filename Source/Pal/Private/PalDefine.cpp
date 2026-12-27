@@ -51,6 +51,10 @@ FGameplayTag UPalDefine::UILayerTag_Game() {
     return FGameplayTag{};
 }
 
+FGameplayTag UPalDefine::UILayerTag_CutsceneOverlay() {
+    return FGameplayTag{};
+}
+
 FName UPalDefine::UICancelActionName_Tab() {
     return NAME_None;
 }
@@ -61,6 +65,10 @@ FName UPalDefine::UICancelActionName_Esc() {
 
 FName UPalDefine::UICancelActionName_Common() {
     return NAME_None;
+}
+
+TArray<FGameplayTag> UPalDefine::UIAllLayerTags() {
+    return TArray<FGameplayTag>();
 }
 
 FName UPalDefine::TribeIDName_Human() {
@@ -99,6 +107,14 @@ FName UPalDefine::TextId_UICommon_RewardFishPondInfo() {
     return NAME_None;
 }
 
+FName UPalDefine::TextId_UICommon_OtomoLoadout_DialogOverwrite() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_OtomoLoadout_DefaultName() {
+    return NAME_None;
+}
+
 FName UPalDefine::TextId_UICommon_LOG_RaidAlreadyStart() {
     return NAME_None;
 }
@@ -131,7 +147,23 @@ FName UPalDefine::TextId_UICommon_LOG_ElementalTreasureChestFailure_Electricity(
     return NAME_None;
 }
 
+FName UPalDefine::TextId_UICommon_LOG_Decay_WorldTreeWood() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_LOG_Decay_WorldTreeOre() {
+    return NAME_None;
+}
+
 FName UPalDefine::TextId_UICommon_LOG_ConsumeItem() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_InteractLockedByPowerInsufficient() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_InteractLockedByMaterialInsufficient() {
     return NAME_None;
 }
 
@@ -187,6 +219,14 @@ FName UPalDefine::TextId_UICommon_InteractIndicator_InputPassword_CannotTry() {
     return NAME_None;
 }
 
+FName UPalDefine::TextId_UICommon_InteractIndicator_CraneGameBGM_TurnOn() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_InteractIndicator_CraneGameBGM_TurnOff() {
+    return NAME_None;
+}
+
 FName UPalDefine::TextId_UICommon_InteractIndicator_ConsumeAndOpen() {
     return NAME_None;
 }
@@ -228,6 +268,38 @@ FName UPalDefine::TextId_UICommon_CONFIRM_DUNGEON_EXIT() {
 }
 
 FName UPalDefine::TextId_UICommon_CONFIRM_DUNGEON_ENTER() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_CONFIRM_BOSSBATTLE_SURRENDER() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_BossBattle_StormFlightWarning() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_BaseCampLoadout_DialogOverwrite() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_BaseCampLoadout_DialogNoneAvailable() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_BaseCampLoadout_DialogApplySuccess() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_BaseCampLoadout_DialogApplyPartial() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_BaseCampLoadout_DialogApplyFailed() {
+    return NAME_None;
+}
+
+FName UPalDefine::TextId_UICommon_BaseCampLoadout_DefaultName() {
     return NAME_None;
 }
 
@@ -339,6 +411,14 @@ FName UPalDefine::StaticItemID_ButcheringImportedPal() {
     return NAME_None;
 }
 
+FName UPalDefine::StaticItemID_BountyProof() {
+    return NAME_None;
+}
+
+FName UPalDefine::Socket_WazaTarget() {
+    return NAME_None;
+}
+
 FName UPalDefine::Socket_Mouth() {
     return NAME_None;
 }
@@ -447,6 +527,10 @@ FName UPalDefine::MP_ArmNormalMaxIntensityName() {
     return NAME_None;
 }
 
+int32 UPalDefine::MaxDamage() {
+    return 0;
+}
+
 FName UPalDefine::FlagName_OverWeightInventory() {
     return NAME_None;
 }
@@ -456,6 +540,10 @@ FName UPalDefine::FlagName_DebugBotGuildName() {
 }
 
 FName UPalDefine::FlagName_CameraOffsetInLiftup() {
+    return NAME_None;
+}
+
+FName UPalDefine::FlagName_BossBattleFlightRestriction() {
     return NAME_None;
 }
 

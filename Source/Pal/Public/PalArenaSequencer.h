@@ -128,6 +128,14 @@ public:
     
 private:
     UFUNCTION(BlueprintCallable)
+    void OnReturnToFieldFromStage_SoloRematchDialog();
+    
+protected:
+    UFUNCTION(BlueprintCallable)
+    void OnPlayerInfoInitialized_BeginFirstSequence();
+    
+private:
+    UFUNCTION(BlueprintCallable)
     void OnPalSelectUIClose(UPalHUDDispatchParameterBase* Param);
     
 protected:
@@ -135,6 +143,9 @@ protected:
     void OnArenaSequenceEnd(UPalArenaSequenceBase* SequenceBase);
     
 public:
+    UFUNCTION(BlueprintCallable)
+    void MarkSoloRematchRequested();
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsSoloMode() const;
     
@@ -170,6 +181,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalArenaInstanceModel* GetArenaInstanceModel() const;
+    
+    UFUNCTION(BlueprintCallable)
+    void BeginSoloRematchDialogPresentation(const FGuid& DialogId);
     
 };
 

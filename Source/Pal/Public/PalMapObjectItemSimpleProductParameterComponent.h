@@ -23,6 +23,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bShouldSkipIsWorkableForBuild;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bAssignWorldSitLocationAtWorkFacing;
+    
     UPalMapObjectItemSimpleProductParameterComponent(const FObjectInitializer& ObjectInitializer);
 
 };

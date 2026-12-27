@@ -68,6 +68,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FPalQuestSettingPerBossDefeat QuestSettingsOnAnyBossDefeat;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<FName, FName> AutoOrderQuestsByCompletedQuest;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TMap<FName, FPalLocalQuestLocationData> LocalLocationMap;
     

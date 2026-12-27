@@ -3,6 +3,8 @@
 
 UPalQuestData::UPalQuestData() {
     this->QuestBlockIndex = -1;
+    this->bHideRewardDisplay = false;
+    this->bHideDescriptionOnFirstBlock = false;
     this->bPlayOrderEffect = true;
     this->bPlayCompleteEffect = true;
 }
@@ -29,6 +31,14 @@ void UPalQuestData::OnCompletedQuestBlock_ServerInternal(UPalQuestBlock* Complet
 }
 
 void UPalQuestData::LoadQuestBlockForUI(const int32 Index) {
+}
+
+bool UPalQuestData::IsHideRewardDisplay() const {
+    return false;
+}
+
+bool UPalQuestData::IsHideDescriptionDisplay() const {
+    return false;
 }
 
 void UPalQuestData::InitializeForUI(const FGuid& InOwnerPlayerUId, const FName& InQuestName) {
@@ -64,6 +74,10 @@ void UPalQuestData::GetQuestBlocks(TArray<UPalQuestBlock*>& OutBlocks) const {
 
 FGuid UPalQuestData::GetOwnerPlayerUId() const {
     return FGuid{};
+}
+
+TArray<FName> UPalQuestData::GetDisplayRewardCharacterIds_Implementation() const {
+    return TArray<FName>();
 }
 
 FPalCommonQuestRewardData UPalQuestData::GetCustomDisplayRewardData_Implementation() {

@@ -57,6 +57,9 @@ public:
     bool IsExistNewRecord() const;
     
     UFUNCTION(BlueprintCallable)
+    static USpreadSheetImpoter* GetRequestOAuth(const FName sheetId, const FName sheetName, bool bAutoAuthenticate);
+    
+    UFUNCTION(BlueprintCallable)
     static USpreadSheetImpoter* GetRequest(const FName sheetId, const FName sheetName, const FName Key);
     
     UFUNCTION(BlueprintCallable)

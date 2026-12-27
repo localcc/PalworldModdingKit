@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Engine/DataTable.h"
 #include "EPalInteractiveObjectIndicatorType.h"
 #include "EPalWarpPointState.h"
@@ -16,6 +15,7 @@ class AActor;
 class APalPlayerState;
 class IPalInteractiveObjectComponentInterface;
 class UPalInteractiveObjectComponentInterface;
+class UAkAudioEvent;
 class UNiagaraComponent;
 class UNiagaraSystem;
 class UPalLevelObjectWarpPointActivateConditionBase;
@@ -31,6 +31,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSoftObjectPtr<UNiagaraSystem> WarpEffectSystem;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UAkAudioEvent* WarpStartSE;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TScriptInterface<IPalInteractiveObjectComponentInterface> InteractComp;

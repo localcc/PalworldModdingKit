@@ -38,6 +38,9 @@ protected:
     void SelfFinish_ForBP();
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void OnEndingCutscenePrepared(bool bSuccess);
+    
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void OnBeginSequence();
     

@@ -9,6 +9,11 @@ class PAL_API UPalMapObjectMultiHatchingEggModel : public UPalMapObjectHatchingE
 public:
     UPalMapObjectMultiHatchingEggModel();
 
+private:
+    UFUNCTION(BlueprintCallable)
+    void TryFillIncubator_ServerInternal(const int32 RequestPlayerId, const bool bIncludeBaseCamp);
+    
+public:
     UFUNCTION(BlueprintCallable)
     void TryFillIncubator();
     

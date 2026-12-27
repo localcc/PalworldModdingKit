@@ -1,8 +1,9 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
+#include "EPalItemContainerFilterMode.h"
+#include "EPalItemOperationResult.h"
 #include "PalContainerId.h"
 #include "PalItemSlotId.h"
 #include "PalItemSlotIdAndNum.h"
@@ -54,6 +55,18 @@ private:
     void RequestDispose_ToServer(const FGuid& RequestID, const FPalItemSlotIdAndNum& SlotInfo);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestConsumeSphereAndRecover_ToServer(const FName& SphereItemId, int32 ConsumeNum);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestClearIndividualItemFilters_ToServer(const FPalContainerId& ContainerId);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestChangeIndividualItemFilter_ToServer(const FPalContainerId& ContainerId, const FName StaticItemId, const bool bIsOn);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestChangeFilterActivation_ToServer(const FPalContainerId& ContainerId, const EPalItemContainerFilterMode ActiveMode);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestChangeFilter_ToServer(const FPalContainerId& ContainerId, const FName FilterName, const bool bIsOn);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
@@ -61,6 +74,9 @@ private:
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestChangeAllFilterCheck_ToServer(const FPalContainerId& ContainerId);
+    
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void NotifySphereConsumeAndRecoverCompleted_ToClient();
     
 public:
     UFUNCTION(BlueprintCallable, Client, Reliable)
@@ -73,7 +89,7 @@ public:
     void NotifyChestQuickStackResult_ToClient(const TArray<FPalStaticItemIdAndNum>& StackItems);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
-    void NotifyChestQuickStackFailed_ToClient();
+    void NotifyChestQuickStackFailed_ToClient(EPalItemOperationResult Result);
     
 };
 

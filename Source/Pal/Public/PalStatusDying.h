@@ -9,6 +9,9 @@ class PAL_API UPalStatusDying : public UPalStatusBase {
 public:
     UPalStatusDying();
 
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void RestoreDownWidget();
+    
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, BlueprintPure)
     bool IsOtomoRevive() const;
     

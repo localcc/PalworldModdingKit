@@ -1,8 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "EPalOtomoPalOrderType.h"
 #include "EPalPlayerPlatform.h"
 #include "PalContainerId.h"
@@ -68,6 +66,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsSelectedInitMapPoint;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bHasUnfinishedOpening;
     
     UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
     uint64 PsnAccountId;

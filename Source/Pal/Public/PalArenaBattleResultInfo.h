@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "EPalArenaBattleResult.h"
 #include "PalArenaRankPointChangeResult.h"
+#include "PalStaticItemIdAndNum.h"
 #include "PalArenaBattleResultInfo.generated.h"
 
 USTRUCT(BlueprintType)
@@ -16,6 +17,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FPalArenaRankPointChangeResult> RankPointChangeResults;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalStaticItemIdAndNum> SoloRewardItems;
     
     PAL_API FPalArenaBattleResultInfo();
 };

@@ -5,7 +5,7 @@
 
 class UPalItemContainer;
 
-UCLASS(Blueprintable)
+UCLASS(Blueprintable, MinimalAPI)
 class UPalMapObjectItemStorageModel : public UPalMapObjectConcreteModelBase {
     GENERATED_BODY()
 public:

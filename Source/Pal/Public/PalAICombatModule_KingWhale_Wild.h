@@ -29,11 +29,14 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EPalKingWhaleBattlePhase, FPalKingWhalePhaseWazaList> PhaseWazaList;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<float, EPalWazaID> InterruptWazaMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float Phase1_AggroRange;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float NoActionTimeoutSeconds;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EPalKingWhaleBattlePhase, TSubclassOf<AActor>> PhaseVolumeClass;
@@ -46,6 +49,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EPalKingWhaleBattlePhase, EPalStatusID> PhaseStatusMap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bForceInterruptWaza;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     EPalKingWhaleBattlePhase CurrentBattlePhase;
@@ -77,6 +83,12 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName CaptureReplaceTargetCharacterID;
     
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
+    TArray<EPalWazaID> CaptureAdditionalMasteredWaza;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float InAirLargeDownHP;
+    
 public:
     UPalAICombatModule_KingWhale_Wild();
 
@@ -97,8 +109,11 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FVector GetBattleOriginLocation() const;
     
-    UFUNCTION(BlueprintCallable)
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
     bool FindNextWaza(const FVector CenterLocation, TSubclassOf<UPalActionBase>& OutWaza, EPalWazaID& OutWazaID, bool& IsInterrupt);
+    
+    UFUNCTION(BlueprintCallable)
+    AActor* FindNearestValidTargetForNoActionTimeout();
     
 };
 

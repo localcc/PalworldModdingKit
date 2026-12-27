@@ -6,5 +6,6 @@ FPalPassivePartnerSkillItemParameter::FPalPassivePartnerSkillItemParameter() {
     this->bIsContainNoItemId = false;
     this->WeaponType = EPalWeaponType::None;
     this->bMeleeOnly = false;
+    this->bUseMeleeWeaponRule = false;
 }
 

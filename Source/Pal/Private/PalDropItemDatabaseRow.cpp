@@ -32,5 +32,36 @@ FPalDropItemDatabaseRow::FPalDropItemDatabaseRow() {
     this->Rate10 = 0.00f;
     this->min10 = 0;
     this->Max10 = 0;
+    this->AreaType = EPalDropItemAreaType::None;
+    this->AreaRate1 = 0.00f;
+    this->AreaMin1 = 0;
+    this->AreaMax1 = 0;
+    this->AreaRate2 = 0.00f;
+    this->AreaMin2 = 0;
+    this->AreaMax2 = 0;
+    this->AreaRate3 = 0.00f;
+    this->AreaMin3 = 0;
+    this->AreaMax3 = 0;
+    this->AreaRate4 = 0.00f;
+    this->AreaMin4 = 0;
+    this->AreaMax4 = 0;
+    this->AreaRate5 = 0.00f;
+    this->AreaMin5 = 0;
+    this->AreaMax5 = 0;
+    this->AreaRate6 = 0.00f;
+    this->AreaMin6 = 0;
+    this->AreaMax6 = 0;
+    this->AreaRate7 = 0.00f;
+    this->AreaMin7 = 0;
+    this->AreaMax7 = 0;
+    this->AreaRate8 = 0.00f;
+    this->AreaMin8 = 0;
+    this->AreaMax8 = 0;
+    this->AreaRate9 = 0.00f;
+    this->AreaMin9 = 0;
+    this->AreaMax9 = 0;
+    this->AreaRate10 = 0.00f;
+    this->AreaMin10 = 0;
+    this->AreaMax10 = 0;
 }
 

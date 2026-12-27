@@ -8,6 +8,7 @@ APalNPCSpawnerBase::APalNPCSpawnerBase(const FObjectInitializer& ObjectInitializ
     this->Ignore_DistanceLocationReset = false;
     this->Ignore_FarCheck = false;
     this->bDoSpawnedTick = true;
+    this->RequestedAdditionalCellWaitTimeoutSeconds = 60.00f;
     this->SpawnRadiusType = EPalSpawnRadiusType::S;
     this->bUseDirectionalSpawnCheck = true;
     this->MinMoveSpeedForDirectionalSpawn = 200.00f;
@@ -28,6 +29,10 @@ APalNPCSpawnerBase::APalNPCSpawnerBase(const FObjectInitializer& ObjectInitializ
     this->LocationResetHeight_SpawnerToCharacterTooLow = 50000.00f;
     this->NavInvokerComponent = NULL;
     this->IgnoreBaseCampCheck = false;
+    this->bAvoidBuildObject = false;
+    this->bAvoidOverheadBuildObjects = false;
+    this->AvoidBuildObjectCheckInterval = 1.00f;
+    this->AvoidBuildObjectTraceTopMargin = 10000.00f;
     this->OverwriteRayUpOffset = 0.00f;
     this->Squad = NULL;
     this->ImportanceType = EPalSpwnerImportanceType::Undefined;

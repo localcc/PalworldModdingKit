@@ -8,6 +8,17 @@ UPalClimbingComponent::UPalClimbingComponent(const FObjectInitializer& ObjectIni
 
 
 
+bool UPalClimbingComponent::ShouldSkipClimbStartCheck() const {
+    return false;
+}
+
+void UPalClimbingComponent::SetClimbDisableFlag(FName flagName, bool bDisable) {
+}
+
+bool UPalClimbingComponent::IsClimbDisabled() const {
+    return false;
+}
+
 float UPalClimbingComponent::GetClimbStaminaSpeedRateBuff() const {
     return 0.0f;
 }

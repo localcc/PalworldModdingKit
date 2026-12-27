@@ -22,5 +22,6 @@ enum class EPalMapObjectConcreteModelModuleType : uint8 {
     OperationalLoad,
     ColorSetting,
     GuildSecurity,
+    ProductionSupplySource,
 };
 

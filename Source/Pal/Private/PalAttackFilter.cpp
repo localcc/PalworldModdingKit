@@ -9,6 +9,7 @@ UPalAttackFilter::UPalAttackFilter() {
     this->OverrideAdditionalEffectType1 = EPalAdditionalEffectType::None;
     this->OverrideAdditionalEffectType2 = EPalAdditionalEffectType::None;
     this->bCannotKill = false;
+    this->bIsExplosionDamageOverride = false;
     this->Attacker = NULL;
     this->SharedFilter = NULL;
     this->IsSharedFilter = false;

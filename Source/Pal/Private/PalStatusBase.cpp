@@ -5,6 +5,7 @@ UPalStatusBase::UPalStatusBase() {
     this->bIsEndStatus = false;
     this->statusID = EPalStatusID::None;
     this->Duration = -1.00f;
+    this->SavedDurationSeconds = 0;
     this->bIsNerverEnd = false;
     this->bIsIgnoreRemoveAll = false;
     this->DurationTimer = 0.00f;
@@ -30,6 +31,10 @@ void UPalStatusBase::OnBeginSomeStatus_Implementation() {
 
 bool UPalStatusBase::IsEndStatus_Implementation() const {
     return false;
+}
+
+int32 UPalStatusBase::GetSavedDurationSeconds() const {
+    return 0;
 }
 
 float UPalStatusBase::GetRemainingTime() const {

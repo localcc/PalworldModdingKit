@@ -28,6 +28,11 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnConfirmAlert_Login(bool bSuccess);
     
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnConfirmAlert_EpicOwnership(bool bSuccess);
+    
+public:
     UFUNCTION(BlueprintCallable)
     void OnConfirmAlert_EOSLogin(bool bSuccess);
     

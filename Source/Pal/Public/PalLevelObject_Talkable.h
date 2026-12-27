@@ -22,6 +22,15 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     UPalNPCTalkFlowComponent* TalkFlowComponent;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bAvoidBuildObject;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float AvoidBuildObjectCheckInterval;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float AvoidBuildObjectTraceTopMargin;
+    
 public:
     APalLevelObject_Talkable(const FObjectInitializer& ObjectInitializer);
 

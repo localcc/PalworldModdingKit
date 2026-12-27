@@ -5,5 +5,6 @@ FPalPassiveSkillEffect::FPalPassiveSkillEffect() {
     this->Value = 0.00f;
     this->IsPartnerSkill = false;
     this->IsStackablePartnerSkillBySameTribe = false;
+    this->IsNotStackableSameRow = false;
 }
 

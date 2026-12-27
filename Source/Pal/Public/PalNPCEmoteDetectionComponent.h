@@ -6,6 +6,7 @@
 #include "PalDataTableRowName_FieldLotteryNameData.h"
 #include "PalNPCEmoteDetectionComponent.generated.h"
 
+class APalCharacter;
 class UPalActionBase;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
@@ -44,6 +45,11 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void OnLocalPlayerEmoteAct();
     
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnCompletedOwnerCharacterInitialized(APalCharacter* InCharacter);
+    
+public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetLocalPlayerRewardAble();
     

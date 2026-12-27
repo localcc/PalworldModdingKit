@@ -41,6 +41,8 @@
 #include "PalWorkProgressManager.h"
 #include "PalWorldSecuritySystem.h"
 
+#include "Kismet/GameplayStatics.h"
+
 UPalGameInstance::UPalGameInstance() {
     this->bNetworkError = false;
     this->bSaveError = false;
@@ -127,7 +129,7 @@ UPalGameInstance::UPalGameInstance() {
     this->ShopManagerSubsystemClass = UPalShopManager::StaticClass();
     this->ObjectPoolClass = NULL;
     this->FishingSystemClass = NULL;
-    this->revisionNum = 100427;
+    this->revisionNum = 106683;
     this->bUseAsyncMovement = true;
     this->MemoryWarningThresholdMB = 0;
     this->bShowEarlyAccessDialogOnGDK = false;
@@ -148,6 +150,9 @@ void UPalGameInstance::SetNewWorldName(const FString& WorldName) {
 }
 
 void UPalGameInstance::SetIsNewGame() {
+}
+
+void UPalGameInstance::SetAlreadyShowSaveWarningDialog() {
 }
 
 void UPalGameInstance::SetAlreadyShowModDetectionDialog() {
@@ -193,6 +198,10 @@ bool UPalGameInstance::IsNewGame() const {
 }
 
 bool UPalGameInstance::IsLoggedin() {
+    return false;
+}
+
+bool UPalGameInstance::IsAlreadyShowSaveWarningDialog() const {
     return false;
 }
 
@@ -247,6 +256,11 @@ void UPalGameInstance::ApplicationHasReactivated() {
 }
 
 void UPalGameInstance::ApplicationHasEnteredForeground() {
+}
+
+UPalGameInstance* UPalGameInstance::GetInstance(const UObject* WorldContextObject)
+{
+    return Cast<UPalGameInstance>(UGameplayStatics::GetGameInstance(WorldContextObject));
 }
 
 

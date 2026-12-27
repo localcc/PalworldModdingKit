@@ -20,6 +20,9 @@ protected:
     bool bTargetOtomo;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bTargetBaseCampWorker;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bTargetWild;
     
 public:

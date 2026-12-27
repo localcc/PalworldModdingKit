@@ -19,6 +19,10 @@ void UPalDamageDisplayCanvas::OnDamageDisplayTimer() {
 void UPalDamageDisplayCanvas::OnAddDamagePopup(const FPalDamageInfo& DamageInfo, AActor* Defender) {
 }
 
+int32 UPalDamageDisplayCanvas::GetDisplayDamage(const FPalDamageDisplayEntry& Entry, float& outSpecialDamageRate, int32& WeakCount, FPalCalculatedDamageInfo& OutCalculatedDamageInfo) {
+    return 0;
+}
+
 UPalUIDamageTextBase* UPalDamageDisplayCanvas::GetDamageTextWidget(TSubclassOf<UPalUIDamageTextBase> WidgetClass) {
     return NULL;
 }

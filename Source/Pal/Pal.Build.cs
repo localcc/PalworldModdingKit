@@ -37,6 +37,7 @@ public class Pal : ModuleRules {
             "MediaAssets",
             "MediaUtils",
             "ModularGameplay",
+            "MotionWarping",
             "ModularGameplayActors",
             "MovieScene",
             "MovieSceneTracks",

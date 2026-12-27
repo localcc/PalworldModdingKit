@@ -20,6 +20,9 @@ void UPalDiscordClient::UnlinkAccount() {
 void UPalDiscordClient::Unblock(const UDiscordRelationshipHandle* Friend) {
 }
 
+void UPalDiscordClient::StopSocialConnection() {
+}
+
 bool UPalDiscordClient::SetVoiceChatInputDevice(const FString& DeviceID) {
     return false;
 }
@@ -42,6 +45,9 @@ void UPalDiscordClient::OnJoin(const FString& joinSecret) {
 void UPalDiscordClient::OnEndedCall() {
 }
 
+void UPalDiscordClient::OnChangeVoiceChatSettings(const FPalOptionVoiceChatSettings& PrevSettings, const FPalOptionVoiceChatSettings& NewSettings) {
+}
+
 void UPalDiscordClient::Mute(const UDiscordRelationshipHandle* Friend) {
 }
 
@@ -57,6 +63,10 @@ bool UPalDiscordClient::IsLinkedAccount() const {
 }
 
 bool UPalDiscordClient::IsBlock(const UDiscordRelationshipHandle* Friend) const {
+    return false;
+}
+
+bool UPalDiscordClient::IsAccountLinkStateKnown() const {
     return false;
 }
 

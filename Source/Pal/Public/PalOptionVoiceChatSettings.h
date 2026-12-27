@@ -35,6 +35,12 @@ public:
     FDateTime VoiceChatAccessTokenExpireDateTime;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bHasDiscordAccountLinkState;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bDiscordAccountLinked;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FString> MutedPlayers;
     
     PAL_API FPalOptionVoiceChatSettings();

@@ -3,6 +3,9 @@
 UPalUICharacterStatus::UPalUICharacterStatus() {
 }
 
+void UPalUICharacterStatus::TogglePartnerSkillSealed(UPalIndividualCharacterHandle* TargetHandle) {
+}
+
 void UPalUICharacterStatus::ToggleFavoritePal(UPalIndividualCharacterHandle* targetHandle) {
 }
 

@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "PalDataTableRowName_ItemData.h"
+#include "PalQuestEggRewardData.h"
 #include "PalCommonQuestRewardData.generated.h"
 
 USTRUCT(BlueprintType)
@@ -18,6 +19,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FName> SkinNames;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalQuestEggRewardData> Eggs;
     
     PAL_API FPalCommonQuestRewardData();
 };

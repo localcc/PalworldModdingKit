@@ -8,5 +8,6 @@ enum class EPalBossBattleCombatResult : uint8 {
     Won,
     TimeUp,
     AllDead,
+    Surrender,
 };
 

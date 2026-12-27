@@ -10,15 +10,20 @@ UPalSkeletalMeshComponent::UPalSkeletalMeshComponent(const FObjectInitializer& O
     this->TiltingInterpTime = 0.25f;
     this->bEnableCCDForRootOnlyInRagdoll = false;
     this->bEnableCCDForRagdoll = false;
+    this->bUseFixedSkelBoundsOverride = false;
     this->TiltTimer = 0.00f;
     this->UpdateRate = 0.00f;
     this->EvaluationRate = 0.00f;
+    this->RenderedUpdateRateCap = 0.00f;
+    this->RenderedEvaluationRateCap = 0.00f;
     this->CurrentUpdateInterval = 0.00f;
     this->CurrentEvaluationInterval = 0.00f;
     this->OriginalTickInterval = 0.00f;
     this->DefaultAnimRateScale = 0.00f;
     this->PalSkeletalMeshType = EPalSkeletalMeshType::Normal;
     this->CharcterMakeMorphMax = 1.00f;
+    this->bShownFullBodyEquipment = false;
+    this->bPendingFullBodyHide = false;
     this->DisableChangeMesh_ByPlayerDead = false;
     this->DefaultTickOption = EVisibilityBasedAnimTickOption::OnlyTickMontagesWhenNotRendered;
 }
@@ -36,6 +41,9 @@ void UPalSkeletalMeshComponent::SetRuntimePitch(FName flagName, float Pitch) {
 }
 
 void UPalSkeletalMeshComponent::SetRuntimeAnimRateScale(FName flagName, float RateScale) {
+}
+
+void UPalSkeletalMeshComponent::SetRenderedRateCap(float InUpdateRateCap, float InEvaluationRateCap) {
 }
 
 void UPalSkeletalMeshComponent::SetLoop(const bool bLoop) {
@@ -67,6 +75,10 @@ bool UPalSkeletalMeshComponent::IsRuntimeScaleDefault() const {
 }
 
 bool UPalSkeletalMeshComponent::IsDisableTilt() const {
+    return false;
+}
+
+bool UPalSkeletalMeshComponent::IsApplyingMakeInfo() const {
     return false;
 }
 

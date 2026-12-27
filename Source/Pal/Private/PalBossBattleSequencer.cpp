@@ -12,6 +12,7 @@ UPalBossBattleSequencer::UPalBossBattleSequencer() {
     this->bIsClientOnly = false;
     this->BossBattleEvent = NULL;
     this->EndingCutsceneActor = NULL;
+    this->EndingStreamingProcess = NULL;
     this->AutoSaveDisabler = NULL;
     this->bIsKingWhaleCapturePhaseActive = false;
     this->bHasKingWhaleCaptureCountdownStarted = false;
@@ -20,6 +21,14 @@ UPalBossBattleSequencer::UPalBossBattleSequencer() {
 
 
 void UPalBossBattleSequencer::StopBGM() {
+}
+
+bool UPalBossBattleSequencer::ShouldStreamEndingCutscene() const {
+    return false;
+}
+
+bool UPalBossBattleSequencer::ShouldSkipIntroCutscene() const {
+    return false;
 }
 
 void UPalBossBattleSequencer::SetPlayerMoveDisable(APalPlayerCharacter* Player, bool Disable) {
@@ -40,10 +49,19 @@ void UPalBossBattleSequencer::SetBossBattlEvent(APalBossBattleEventBase* NewBoss
 void UPalBossBattleSequencer::SetAllPlayerMoveDisable(bool Disable) {
 }
 
+void UPalBossBattleSequencer::ReviveAllOtomoRevivingPlayers_ServerInternal() {
+}
+
 void UPalBossBattleSequencer::RemovePlayerFromInRoomList(APalPlayerCharacter* Player) {
 }
 
 void UPalBossBattleSequencer::RemoveDyingStatus() {
+}
+
+void UPalBossBattleSequencer::ReleaseCombatResourcesForEnding() {
+}
+
+void UPalBossBattleSequencer::PrepareEndingCutscene() {
 }
 
 void UPalBossBattleSequencer::PlayBGM(UAkAudioEvent* BGMAudioEvent) {
@@ -95,6 +113,9 @@ void UPalBossBattleSequencer::KillPlayerTimeup(APalPlayerCharacter* Player) {
 }
 
 void UPalBossBattleSequencer::KillAllPlayer() {
+}
+
+void UPalBossBattleSequencer::KillAllCharactersInStageAreaRevivable() {
 }
 
 bool UPalBossBattleSequencer::IsClientOnly() const {
@@ -165,6 +186,9 @@ APalPlayerCharacter* UPalBossBattleSequencer::FindFirstCombatTargetForBossAI() {
 
 UPalCutsceneSkipHandler* UPalBossBattleSequencer::CreateAndSetupSkipHandler() {
     return NULL;
+}
+
+void UPalBossBattleSequencer::ActivateBossCharacterForBattleStart() {
 }
 
 

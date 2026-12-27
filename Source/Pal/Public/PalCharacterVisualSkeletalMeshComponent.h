@@ -13,11 +13,14 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FName CharacterID;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FName VisualSkinName;
+    
 public:
     UPalCharacterVisualSkeletalMeshComponent(const FObjectInitializer& ObjectInitializer);
 
     UFUNCTION(BlueprintCallable)
-    void UpdateCharacterWithPlayWalk(const FName InCharacterId, const float MaxMoveSpeed);
+    void UpdateCharacterWithPlayWalk(const FName InCharacterId, const float MaxMoveSpeed, const FName InSkinName);
     
     UFUNCTION(BlueprintCallable)
     void UpdateCharacterWithPlayGeneralMontage(const FName InCharacterId, const EPalGeneralMontageType GeneralMontageType, const bool bImmediately);

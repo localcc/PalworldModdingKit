@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "EPalArenaMenuActionType.h"
 #include "EPalArenaRank.h"
 #include "EPalPassiveSkillEffectType.h"
@@ -55,9 +54,12 @@ protected:
     int32 InBattleTime;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SoloRematchDialogTimeoutSec;
+    
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<EPalPassiveSkillEffectType> DisablePassiveTypes;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<EPalPassiveSkillEffectType> DisablePassiveTypesToSubPals;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -126,12 +128,18 @@ private:
     void OnSoloNPCSpawned(APalArenaSoloNPCSpawner* Spawner);
     
     UFUNCTION(BlueprintCallable)
+    void OnReturnToFieldFromStage_ClientInternal();
+    
+    UFUNCTION(BlueprintCallable)
     void OnChangeBattleEndTime_ServerInternal(FDateTime BattleEndTime);
     
     UFUNCTION(BlueprintCallable)
     void OnArenaStartReady(const FPalArenaSequencerInitializeParameter& InitParam);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetSoloRematchDialogTimeoutSec() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<FPalArenaSoloClearItemInfo> GetSoloClearReward(EPalArenaRank Rank, bool bIsFirstClear);
     

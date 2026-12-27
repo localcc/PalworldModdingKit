@@ -7,5 +7,6 @@ enum class EPalEggSpecialType : uint8 {
     None,
     WorldTree,
     Mutation,
+    SpecialMutation,
 };
 

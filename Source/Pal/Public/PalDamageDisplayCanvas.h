@@ -45,6 +45,9 @@ protected:
     
 public:
     UFUNCTION(BlueprintCallable)
+    int32 GetDisplayDamage(const FPalDamageDisplayEntry& Entry, float& outSpecialDamageRate, int32& WeakCount, FPalCalculatedDamageInfo& OutCalculatedDamageInfo);
+    
+    UFUNCTION(BlueprintCallable)
     UPalUIDamageTextBase* GetDamageTextWidget(TSubclassOf<UPalUIDamageTextBase> WidgetClass);
     
     UFUNCTION(BlueprintCallable)

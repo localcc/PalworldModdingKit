@@ -6,6 +6,10 @@ UPalBaseCampUtility::UPalBaseCampUtility() {
 void UPalBaseCampUtility::UnsubscribeLocalPlayerBaseCampItemStackInfoUpdated(const UObject* WorldContextObject, FPalBaseCampItemStackInfoUpdatedDynamicDelegate Delegate) {
 }
 
+bool UPalBaseCampUtility::TryGetLocalPlayerInsideBaseCampId(const UObject* WorldContextObject, FGuid& OutBaseCampId) {
+    return false;
+}
+
 void UPalBaseCampUtility::SubscribeLocalPlayerBaseCampItemStackInfoUpdated(const UObject* WorldContextObject, FPalBaseCampItemStackInfoUpdatedDynamicDelegate Delegate) {
 }
 

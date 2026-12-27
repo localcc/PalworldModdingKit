@@ -54,5 +54,8 @@ enum class EPalBuildObjectTypeForUIDisplay : uint8 {
     Ornament,
     Other,
     Ancient,
+    WeaponDisplay,
+    SphereDisplay,
+    PalEggDisplay,
 };
 

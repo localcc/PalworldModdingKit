@@ -7,6 +7,12 @@ UPalWorkAssign::UPalWorkAssign() {
     this->WorkingState = EPalWorkWorkerWorkingState::Wait;
 }
 
+void UPalWorkAssign::OnRep_Fixed() {
+}
+
+void UPalWorkAssign::OnRep_AssignedIndividualId(FPalInstanceID OldAssignedIndividualId) {
+}
+
 bool UPalWorkAssign::IsWorking() const {
     return false;
 }

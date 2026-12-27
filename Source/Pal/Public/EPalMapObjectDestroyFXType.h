@@ -29,7 +29,7 @@ enum class EPalMapObjectDestroyFXType : uint8 {
     DestroyableWall_Rock02,
     Pot,
     LifeCrystal,
-    Reserved001,
+    Pickup_PalEgg,
     Reserved002,
     Reserved003,
     Reserved004,

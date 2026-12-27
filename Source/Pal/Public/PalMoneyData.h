@@ -30,6 +30,9 @@ public:
     UPalMoneyData();
 
     UFUNCTION(BlueprintCallable)
+    void SetCurrentMoney_ForClient(int64 CurrentMoney);
+    
+    UFUNCTION(BlueprintCallable)
     void RequestCalcMoney();
     
 private:
@@ -49,6 +52,9 @@ private:
     void OnEnterBaseCamp(UPalBaseCampModel* Model);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsInOptimisticMoneyMode() const;
+    
     UFUNCTION(BlueprintPure)
     int64 GetNowMoney() const;
     

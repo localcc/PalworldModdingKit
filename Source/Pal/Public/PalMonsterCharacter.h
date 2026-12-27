@@ -1,9 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "EPalInteractiveObjectIndicatorType.h"
-#include "PalDamageResult.h"
-#include "PalDeadInfo.h"
-#include "PalInflictDamageNotifyInterface.h"
 #include "PalInteractiveObjectIndicatorInterface.h"
 #include "PalItemSlotId.h"
 #include "PalNPC.h"
@@ -19,12 +16,9 @@ class UPalHUDDispatchParameterBase;
 class USkeletalMeshComponent;
 
 UCLASS(Blueprintable)
-class PAL_API APalMonsterCharacter : public APalNPC, public IPalInteractiveObjectIndicatorInterface, public IPalInflictDamageNotifyInterface {
+class PAL_API APalMonsterCharacter : public APalNPC, public IPalInteractiveObjectIndicatorInterface {
     GENERATED_BODY()
 public:
-    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnMonsterInflictDamageDelegate, const FPalDamageResult&, DamageResult);
-    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnMonsterDefeatCharacterDelegate, const FPalDeadInfo&, DeadInfo);
-    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TScriptInterface<IPalInteractiveObjectComponentInterface> InteractiveObj;
     
@@ -33,12 +27,6 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UAkAudioEvent* RideMoveAkEvent;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnMonsterInflictDamageDelegate OnInflictDamageDelegate;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnMonsterDefeatCharacterDelegate OnDefeatCharacterDelegate;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))

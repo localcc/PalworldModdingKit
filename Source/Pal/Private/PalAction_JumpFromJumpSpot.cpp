@@ -4,6 +4,7 @@ UPalAction_JumpFromJumpSpot::UPalAction_JumpFromJumpSpot() {
     this->PlayerCameraModifierClass = NULL;
     this->PlayerJumpPrepareMontage = NULL;
     this->PlayerLaunchMontageNotifyName = TEXT("Launch");
+    this->bDisableClimbDuringJump = false;
     this->MonsterCameraModifierClass = NULL;
     this->MonsterJumpPrepareAnimType = EPalGeneralAnimSequenceType::None;
     this->MonsterJumpPrepareAnimPlayRate = 1.00f;

@@ -20,6 +20,9 @@ UPalPartnerSkillParameterComponent::UPalPartnerSkillParameterComponent(const FOb
     this->PassiveSkill = NULL;
 }
 
+void UPalPartnerSkillParameterComponent::UnbindSubCoopSetupUp() {
+}
+
 void UPalPartnerSkillParameterComponent::Stop() {
 }
 
@@ -86,6 +89,9 @@ void UPalPartnerSkillParameterComponent::OnExec() {
 void UPalPartnerSkillParameterComponent::OnComplated() {
 }
 
+void UPalPartnerSkillParameterComponent::OnChangeSubCoop(bool IsSubCoop) {
+}
+
 void UPalPartnerSkillParameterComponent::OnActivatedAsWorker() {
 }
 
@@ -103,6 +109,10 @@ bool UPalPartnerSkillParameterComponent::IsToggleRidingActiveSkillNotWeapon() co
 }
 
 bool UPalPartnerSkillParameterComponent::IsToggleKey() const {
+    return false;
+}
+
+bool UPalPartnerSkillParameterComponent::IsTimeLimitedSkill() const {
     return false;
 }
 
@@ -127,6 +137,10 @@ bool UPalPartnerSkillParameterComponent::IsPalReviveTrigger() const {
 }
 
 bool UPalPartnerSkillParameterComponent::IsOverheat() const {
+    return false;
+}
+
+bool UPalPartnerSkillParameterComponent::IsFunnelPartnerSkill() const {
     return false;
 }
 
@@ -227,11 +241,18 @@ UPalCoopSkillModuleBase* UPalPartnerSkillParameterComponent::CreateSkillModule(T
     return NULL;
 }
 
+void UPalPartnerSkillParameterComponent::CheckBindSubCoopSetupUp() {
+}
+
 bool UPalPartnerSkillParameterComponent::CanOpenTreasure(EPalMapObjectTreasureGradeType TreasureGrade) const {
     return false;
 }
 
 bool UPalPartnerSkillParameterComponent::CanExecCoopSkill() {
+    return false;
+}
+
+bool UPalPartnerSkillParameterComponent::CanExecAdvanceAbort() const {
     return false;
 }
 

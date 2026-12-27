@@ -7,10 +7,19 @@ bool UPalUIMapObjectRecyclerModel::TryGetConcreteModel(UPalMapObjectRecyclerMode
     return false;
 }
 
+void UPalUIMapObjectRecyclerModel::SetIncludeBaseCampRelics(bool bIncludeBaseCamp) {
+}
+
 void UPalUIMapObjectRecyclerModel::RequestSortRecyclerContainer() {
 }
 
 void UPalUIMapObjectRecyclerModel::RequestSetPowerOn(bool bShouldBeOn) {
+}
+
+void UPalUIMapObjectRecyclerModel::RequestOpenOutputStorage() {
+}
+
+void UPalUIMapObjectRecyclerModel::RequestFillAllRelics(bool bIncludeBaseCamp) {
 }
 
 void UPalUIMapObjectRecyclerModel::OnUpdateSwitch(UPalMapObjectSwitchModule* SwitchModule) {
@@ -54,8 +63,15 @@ float UPalUIMapObjectRecyclerModel::GetRecycleBoostBuffRemainingTimeRate() const
     return 0.0f;
 }
 
+void UPalUIMapObjectRecyclerModel::GetOutputContainerStackStatus(int32& ExistsContentSlotNum, int32& DisplayMaxSlotNum) {
+}
+
 UPalItemContainer* UPalUIMapObjectRecyclerModel::GetOutputContainer() const {
     return NULL;
+}
+
+bool UPalUIMapObjectRecyclerModel::GetIncludeBaseCampRelics() const {
+    return false;
 }
 
 float UPalUIMapObjectRecyclerModel::GetCurrentSpeedMultiplier() const {

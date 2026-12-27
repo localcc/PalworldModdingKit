@@ -1,9 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
-#include "UObject/NoExportTypes.h"
 #include "EPalInteractiveObjectIndicatorType.h"
 #include "EPalMapObjectDamagableType.h"
 #include "EPalMapObjectInteractRestrictType.h"
@@ -26,6 +24,7 @@ class UPalMapObjectConcreteModelBase;
 class UPalMapObjectModelConnectorBase;
 class UPalMapObjectModelEffect;
 class UPalMapObjectModelPaint;
+class UPalMapObjectModelRepair;
 class UPalWorkAssign;
 class UPalWorkBase;
 
@@ -120,6 +119,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid RepairWorkId;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UPalMapObjectModelRepair* Repair;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid OwnerSpawnerLevelObjectInstanceId;

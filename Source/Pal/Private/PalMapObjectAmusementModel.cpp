@@ -3,6 +3,7 @@
 UPalMapObjectAmusementModel::UPalMapObjectAmusementModel() {
     this->HealingCharacterHandle = NULL;
     this->AffectSanityRate = 1.00f;
+    this->AdditionalHealingRate = 1.00f;
     this->AIActionClass = NULL;
 }
 

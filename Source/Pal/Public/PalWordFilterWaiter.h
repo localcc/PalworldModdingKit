@@ -26,6 +26,9 @@ private:
     void OnReceivedFilteringResult(const FString& ResponseBody, bool bResponseOK, int32 ResponseCode);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsSucceeded() const;
+    
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static UPalWordFilterWaiter* CreateWordFilterWaiter(UObject* NewWorldContextObject, const FString& TargetString, EPalACEWordFilterSceneType SceneType);
     

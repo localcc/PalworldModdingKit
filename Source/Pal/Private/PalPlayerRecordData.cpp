@@ -116,6 +116,7 @@ void UPalPlayerRecordData::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>&
     DOREPLIFETIME(UPalPlayerRecordData, bFirstFishingComplete);
     DOREPLIFETIME(UPalPlayerRecordData, AreaBarrierUnlockFlags);
     DOREPLIFETIME(UPalPlayerRecordData, UnlockedWorldMapFlags);
+    DOREPLIFETIME(UPalPlayerRecordData, EverOwnedNonBossVariantCharacterIdFlags);
     DOREPLIFETIME(UPalPlayerRecordData, MutationCount);
     DOREPLIFETIME(UPalPlayerRecordData, AwakeningCount);
     DOREPLIFETIME(UPalPlayerRecordData, bIsGameCleared);

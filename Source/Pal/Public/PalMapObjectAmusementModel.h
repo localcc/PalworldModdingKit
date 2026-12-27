@@ -29,6 +29,9 @@ protected:
     float AffectSanityRate;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float AdditionalHealingRate;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TSubclassOf<UPalAIActionBase> AIActionClass;
     
 public:

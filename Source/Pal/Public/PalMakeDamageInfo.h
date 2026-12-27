@@ -144,6 +144,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsPartnerSkillAttackBullet;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bIsPassiveSkillAttack;
+    
     PAL_API FPalMakeDamageInfo();
 };
 

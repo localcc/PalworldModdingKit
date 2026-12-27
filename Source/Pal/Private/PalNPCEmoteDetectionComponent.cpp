@@ -12,6 +12,9 @@ UPalNPCEmoteDetectionComponent::UPalNPCEmoteDetectionComponent(const FObjectInit
 void UPalNPCEmoteDetectionComponent::OnLocalPlayerEmoteAct_Implementation() {
 }
 
+void UPalNPCEmoteDetectionComponent::OnCompletedOwnerCharacterInitialized(APalCharacter* InCharacter) {
+}
+
 bool UPalNPCEmoteDetectionComponent::GetLocalPlayerRewardAble() {
     return false;
 }

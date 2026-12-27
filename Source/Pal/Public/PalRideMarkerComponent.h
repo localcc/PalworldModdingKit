@@ -4,6 +4,7 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "EPalRidePositionType.h"
+#include "EPalWazaID.h"
 #include "PalDataTableRowName_PalMonsterData.h"
 #include "Templates/SubclassOf.h"
 #include "PalRideMarkerComponent.generated.h"
@@ -17,7 +18,7 @@ class UPalRiderComponent;
 class UPalSoundPlayer;
 
 UCLASS(Blueprintable, EditInlineNew, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
-class UPalRideMarkerComponent : public UStaticMeshComponent {
+class PAL_API UPalRideMarkerComponent : public UStaticMeshComponent {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FChangeRiding, bool, IsEnable);
@@ -54,6 +55,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float RideNetUpdateFrequency;
+    
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
+    EPalWazaID AimingOverrideWaza;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FChangeRiding OnChangeRiding;
@@ -114,6 +118,9 @@ private:
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsDisableRideByMarker() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsAimingWazaOverride() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsAdjustRotation() const;

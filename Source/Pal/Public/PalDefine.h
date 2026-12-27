@@ -46,6 +46,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FGameplayTag UILayerTag_Game();
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FGameplayTag UILayerTag_CutsceneOverlay();
+    
     UFUNCTION(BlueprintCallable)
     static FName UICancelActionName_Tab();
     
@@ -54,6 +57,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     static FName UICancelActionName_Common();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static TArray<FGameplayTag> UIAllLayerTags();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName TribeIDName_Human();
@@ -83,6 +89,12 @@ public:
     static FName TextId_UICommon_RewardFishPondInfo();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_OtomoLoadout_DialogOverwrite();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_OtomoLoadout_DefaultName();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName TextId_UICommon_LOG_RaidAlreadyStart();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -107,7 +119,19 @@ public:
     static FName TextId_UICommon_LOG_ElementalTreasureChestFailure_Electricity();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_LOG_Decay_WorldTreeWood();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_LOG_Decay_WorldTreeOre();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName TextId_UICommon_LOG_ConsumeItem();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_InteractLockedByPowerInsufficient();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_InteractLockedByMaterialInsufficient();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName TextId_UICommon_InteractIndicator_Salvage_NotSwimPal();
@@ -149,6 +173,12 @@ public:
     static FName TextId_UICommon_InteractIndicator_InputPassword_CannotTry();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_InteractIndicator_CraneGameBGM_TurnOn();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_InteractIndicator_CraneGameBGM_TurnOff();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName TextId_UICommon_InteractIndicator_ConsumeAndOpen();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -180,6 +210,30 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName TextId_UICommon_CONFIRM_DUNGEON_ENTER();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_CONFIRM_BOSSBATTLE_SURRENDER();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_BossBattle_StormFlightWarning();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_BaseCampLoadout_DialogOverwrite();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_BaseCampLoadout_DialogNoneAvailable();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_BaseCampLoadout_DialogApplySuccess();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_BaseCampLoadout_DialogApplyPartial();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_BaseCampLoadout_DialogApplyFailed();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName TextId_UICommon_BaseCampLoadout_DefaultName();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName StatusPointName_AddWorkSpeed();
@@ -263,6 +317,12 @@ public:
     static FName StaticItemID_ButcheringImportedPal();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName StaticItemID_BountyProof();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName Socket_WazaTarget();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName Socket_Mouth();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -344,6 +404,9 @@ public:
     static FName MP_ArmNormalMaxIntensityName();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 MaxDamage();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName FlagName_OverWeightInventory();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -351,6 +414,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName FlagName_CameraOffsetInLiftup();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FName FlagName_BossBattleFlightRestriction();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FName EnableCommonUIInputFlagName_JoinSession();

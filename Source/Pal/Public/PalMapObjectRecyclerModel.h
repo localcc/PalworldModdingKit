@@ -49,6 +49,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_RelicItemContainer, meta=(AllowPrivateAccess=true))
     UPalItemContainer* RelicItemContainer;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_CachedRecycleBoostBuffDuration, meta=(AllowPrivateAccess=true))
+    float CachedRecycleBoostBuffDuration;
+    
 public:
     UPalMapObjectRecyclerModel();
 
@@ -60,6 +63,9 @@ private:
     
     UFUNCTION(BlueprintCallable)
     void RequestSortRecyclerContainer_ServerInternal(const int32 RequestPlayerId);
+    
+    UFUNCTION(BlueprintCallable)
+    void RequestFillRelicInput_ServerInternal(const int32 RequestPlayerId, bool bIncludeBaseCamp);
     
 protected:
     UFUNCTION(BlueprintCallable)
@@ -88,6 +94,9 @@ protected:
     
     UFUNCTION(BlueprintCallable)
     void OnRep_CurrentRelicItemId();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_CachedRecycleBoostBuffDuration();
     
     UFUNCTION(BlueprintCallable)
     void OnRep_BoostItemContainer();

@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "Engine/CollisionProfile.h"
 #include "FoliageType_InstancedStaticMesh.h"
 #include "EPalFoliagePresetType.h"
 #include "PalFoliageType_InstancedStaticMesh.generated.h"
@@ -13,6 +14,12 @@ public:
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalFoliagePresetType PresetType;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bOverrideRuntimeCollisionProfile;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FCollisionProfileName RuntimeCollisionProfile;
     
 public:
     UPalFoliageType_InstancedStaticMesh();

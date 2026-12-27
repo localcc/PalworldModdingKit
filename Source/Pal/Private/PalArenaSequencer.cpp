@@ -43,10 +43,19 @@ FGuid UPalArenaSequencer::OpenPalSelectUI(FOnPalSelectedDelegate PalSelectedDele
     return FGuid{};
 }
 
+void UPalArenaSequencer::OnReturnToFieldFromStage_SoloRematchDialog() {
+}
+
+void UPalArenaSequencer::OnPlayerInfoInitialized_BeginFirstSequence() {
+}
+
 void UPalArenaSequencer::OnPalSelectUIClose(UPalHUDDispatchParameterBase* Param) {
 }
 
 void UPalArenaSequencer::OnArenaSequenceEnd(UPalArenaSequenceBase* SequenceBase) {
+}
+
+void UPalArenaSequencer::MarkSoloRematchRequested() {
 }
 
 bool UPalArenaSequencer::IsSoloMode() const {
@@ -95,6 +104,9 @@ TMap<EPalArenaPlayerIndex, FPalArenaPlayerInfo> UPalArenaSequencer::GetArenaPlay
 
 UPalArenaInstanceModel* UPalArenaSequencer::GetArenaInstanceModel() const {
     return NULL;
+}
+
+void UPalArenaSequencer::BeginSoloRematchDialogPresentation(const FGuid& DialogId) {
 }
 
 

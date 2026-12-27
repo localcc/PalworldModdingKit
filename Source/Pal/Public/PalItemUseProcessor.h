@@ -13,7 +13,7 @@ public:
     UPalItemUseProcessor();
 
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
-    bool UseItemToCharacter_ServerInternal(UPalStaticItemDataBase* StaticItemData, const FPalInstanceID& TargetCharacterID);
+    int32 UseItemToCharacter_ServerInternal(UPalStaticItemDataBase* StaticItemData, const int32 UseCount, const FPalInstanceID& TargetCharacterID);
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     bool CanUseItemToCharacter(UPalStaticItemDataBase* StaticItemData, const FPalInstanceID& TargetCharacterID);

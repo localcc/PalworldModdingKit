@@ -25,6 +25,9 @@ private:
 public:
     UPalDynamicItemWorldSubsystem();
 
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsValidDynamicItem(const FPalDynamicItemId DynamicItemId) const;
+    
 
     // Fix for true pure virtual functions not being implemented
 };

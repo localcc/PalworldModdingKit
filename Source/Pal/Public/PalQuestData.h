@@ -3,6 +3,8 @@
 #include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
 #include "PalCommonQuestRewardData.h"
+#include "PalDataTableRowName_PalHumanData.h"
+#include "PalDataTableRowName_PalMonsterData.h"
 #include "PalOrderedQuestSaveData.h"
 #include "PalQuestBlockGroup.h"
 #include "PalQuestData.generated.h"
@@ -56,6 +58,18 @@ private:
     FPalCommonQuestRewardData CommonRewardData;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bHideRewardDisplay;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bHideDescriptionOnFirstBlock;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalDataTableRowName_PalMonsterData> DisplayRewardPals;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalDataTableRowName_PalHumanData> DisplayRewardNPCs;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bPlayOrderEffect;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -95,6 +109,12 @@ public:
     UFUNCTION(BlueprintCallable)
     void LoadQuestBlockForUI(const int32 Index);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsHideRewardDisplay() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsHideDescriptionDisplay() const;
+    
     UFUNCTION(BlueprintCallable)
     void InitializeForUI(const FGuid& InOwnerPlayerUId, const FName& InQuestName);
     
@@ -128,6 +148,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FGuid GetOwnerPlayerUId() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintNativeEvent, BlueprintPure)
+    TArray<FName> GetDisplayRewardCharacterIds() const;
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent, BlueprintPure)
     FPalCommonQuestRewardData GetCustomDisplayRewardData();

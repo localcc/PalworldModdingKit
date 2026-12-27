@@ -25,7 +25,11 @@ APalGliderObject::APalGliderObject(const FObjectInitializer& ObjectInitializer) 
     this->JetpackFuelRegenPerSecond = 20.00f;
     this->JetpackFuelDisplayInterpSpeed = 20.00f;
     this->bCanFlyWithoutFuel = false;
+    this->JetpackStartFuelCost = 0.00f;
+    this->JetpackFirstDeployFreeFuel = 0.00f;
     this->JetpackInitialSpeed = 3500.00f;
+    this->JetpackInitialSpeedWithoutFuel = 0.00f;
+    this->bJetpackUseNormalInitialSpeedOnFirstDeployWithoutFuel = false;
     this->JetpackMinSpeed = 300.00f;
     this->JetpackGravityAcceleration = 2500.00f;
     this->JetpackSpeedDrag = 150.00f;

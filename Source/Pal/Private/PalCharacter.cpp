@@ -49,6 +49,7 @@ APalCharacter::APalCharacter(const FObjectInitializer& ObjectInitializer) : Supe
     this->bIsDisable_ChangeTickInterval_ByImportance = false;
     this->bIsPart = false;
     this->bUseCustomAutoAimTarget = false;
+    this->bKeepImportanceByVolume = false;
     this->ImportanceType = EPalCharacterImportanceType::Near;
     this->CurrentAirDashCount = 0;
     this->bUseBodyPartsCollisionProfileNameBaseCamp = false;
@@ -103,6 +104,9 @@ void APalCharacter::RPCDummy_Implementation() {
 void APalCharacter::ResetTickInterval() {
 }
 
+void APalCharacter::ResetFacialOnRevive_ToAll_Implementation() {
+}
+
 void APalCharacter::RequestPlayCosmeticMontage_ToServer_Implementation(UAnimMontage* Montage, float PlayRate) {
 }
 
@@ -124,6 +128,9 @@ void APalCharacter::ReplaceCurrentReservedMontage_WithPlayRate(UAnimMontage* Res
 void APalCharacter::RefreshDungeonLightingChannels() {
 }
 
+void APalCharacter::PlayCosmeticMontageWithRootMotionScale_ToAll_Implementation(UAnimMontage* Montage, float PlayRate, float ScaleStartTime, float ScaleEndTime, FVector RootMotionScale) {
+}
+
 void APalCharacter::PlayCosmeticMontage_ToAll_Implementation(UAnimMontage* Montage, float PlayRate) {
 }
 
@@ -137,6 +144,9 @@ void APalCharacter::OnTeleport_ToClient_Implementation(const FVector& Location, 
 }
 
 void APalCharacter::OnRep_RootCollisionProfileName() {
+}
+
+void APalCharacter::OnRep_KeepImportanceByVolume() {
 }
 
 void APalCharacter::OnRep_IsPalActiveActor(bool PrevIsActiveActor) {
@@ -199,6 +209,10 @@ bool APalCharacter::IsPart() const {
     return false;
 }
 
+bool APalCharacter::IsNoCollisionForBaseCampSpecialWorker() const {
+    return false;
+}
+
 bool APalCharacter::IsLocalHiddenForCutscene() const {
     return false;
 }
@@ -219,6 +233,10 @@ bool APalCharacter::IsActiveSkillCooldownFinished(const EPalWazaID WazaID) const
     return false;
 }
 
+
+FName APalCharacter::GetUICaptureCharacterIDOverride_Implementation() const {
+    return NAME_None;
+}
 
 bool APalCharacter::GetTalkMode() const {
     return false;
@@ -254,6 +272,10 @@ UPalCharacterParameterComponent* APalCharacter::GetCharacterParameterComponent()
     return NULL;
 }
 
+bool APalCharacter::GetCharacterCustomState_Implementation(const int32 CustomQueryIndex) const {
+    return false;
+}
+
 bool APalCharacter::GetBattleMode() const {
     return false;
 }
@@ -287,6 +309,10 @@ void APalCharacter::ChangeBattleModeFlag_ToAll_Implementation(bool IsBattle) {
 void APalCharacter::ChangeBattleModeFlag(bool IsBattle) {
 }
 
+bool APalCharacter::CancelDeathActionOnRevive() {
+    return false;
+}
+
 void APalCharacter::BroadcastOnCompleteInitializeParameter() {
 }
 
@@ -301,6 +327,7 @@ void APalCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLif
     DOREPLIFETIME(APalCharacter, bIsPalActiveActor);
     DOREPLIFETIME(APalCharacter, bEnableDungeonLightingChannel2);
     DOREPLIFETIME(APalCharacter, bIsOtomoCollision);
+    DOREPLIFETIME(APalCharacter, bKeepImportanceByVolume);
     DOREPLIFETIME(APalCharacter, RootCollisionProfileName);
     DOREPLIFETIME(APalCharacter, bUseBodyPartsCollisionProfileNameBaseCamp);
     DOREPLIFETIME(APalCharacter, bUseNoCollisionForBaseCampSpecialWorker);

@@ -57,6 +57,12 @@ public:
     TMap<EPalCharacterImportanceType, float> CharacterImportance_TickInterval_Mesh_Evaluation;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float CharacterImportance_TickInterval_Mesh_Update_RenderedCap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float CharacterImportance_TickInterval_Mesh_Evaluation_RenderedCap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EPalCharacterImportanceType, float> CharacterImportance_TickInterval_Action;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))

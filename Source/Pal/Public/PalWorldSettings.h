@@ -42,7 +42,7 @@ public:
     bool bIsPalTimerEnabled;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UPalOptionSubsystem> OptionWorldSubsystemClass;
+    TSoftClassPtr<UPalOptionSubsystem> OptionWorldSubsystemClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UPalTimeManager> TimeManagerClass;
@@ -51,13 +51,13 @@ public:
     TSubclassOf<UPalInvaderManager> InvaderManagerClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UPalIncidentSystem> IncidentSystemClass;
+    TSoftClassPtr<UPalIncidentSystem> IncidentSystemClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UPalFunnelCharacterManager> FunnelCharacterManagerClass;
+    TSoftClassPtr<UPalFunnelCharacterManager> FunnelCharacterManagerClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UPalArenaWorldSubsystem> ArenaWorldSubsystemClass;
+    TSoftClassPtr<UPalArenaWorldSubsystem> ArenaWorldSubsystemClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UPalRaidBossAreaWorldSubsystem> RaidBossAreaWorldSubsystemClass;

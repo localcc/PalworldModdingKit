@@ -44,6 +44,9 @@ bool APalPlayerController::TrySwitchOtomo() {
 void APalPlayerController::TryExecuteDirectAttackOrder() {
 }
 
+void APalPlayerController::TogglePartnerSkillSealed_ToServer_Implementation(const FPalInstanceID& InstanceId) {
+}
+
 void APalPlayerController::ThrowPalByOutSide(AActor* PreOtomoPal, UPalIndividualCharacterHandle* PreHandle) {
 }
 
@@ -93,7 +96,7 @@ void APalPlayerController::ShooterComponent_PullCancel_ToServer_Implementation(U
 void APalPlayerController::ShooterComponent_NotifyBulletItemId_ToServer_Implementation(UPalShooterComponent* Shooter, const APalWeaponBase* TargetWeapon, const FName& BulletItemId) {
 }
 
-void APalPlayerController::ShooterComponent_ChangeIsShooting_ToServer_Implementation(UPalShooterComponent* Shooter, int32 ID, bool IsShooting, bool bCanShootOnRelease) {
+void APalPlayerController::ShooterComponent_ChangeIsShooting_ToServer_Implementation(UPalShooterComponent* Shooter, int32 ID, bool IsShooting, bool bCanShootOnRelease, bool bRequestedThrowObject) {
 }
 
 void APalPlayerController::ShooterComponent_ChangeIsJetpackShooting_ToServer_Implementation(UPalShooterComponent* Shooter, int32 ID, bool IsShooting) {
@@ -123,10 +126,16 @@ void APalPlayerController::SetSneakBonusFlagForSphere_ToALL_Implementation(int32
 void APalPlayerController::SetSneakBonusFlagForSphere(APalSphereBodyBase* Target, bool isSneak) {
 }
 
+void APalPlayerController::SetRiderReticleTarget_ToServer_Implementation(AActor* TargetActor) {
+}
+
 void APalPlayerController::SetRiderRelativeRotation_ToServer_Implementation(FRotator Rotator) {
 }
 
 
+
+void APalPlayerController::SetFlightRestrictionFlag(FName flagName, bool bIsRestrict, float MaxHeightAboveSurface, float RiseSpeedScale, float FalloffRate) {
+}
 
 void APalPlayerController::SetDisableThrowPalFlag(FName flagName, bool isDisable) {
 }
@@ -215,7 +224,7 @@ void APalPlayerController::RequestSwapDimensionStorageData_ToServer_Implementati
 void APalPlayerController::RequestSwapBetweenDimensionStorageAndPalStorage_ToServer_Implementation(int32 DimensionStorageDataIndex, int32 PalStorageDataIndex) {
 }
 
-void APalPlayerController::RequestStartNPCTalkFlow_Implementation(UPalNPCTalkFlowComponent* TalkFlowComponent) {
+void APalPlayerController::RequestStartNPCTalkFlow_Implementation(UPalNPCTalkFlowComponent* TalkFlowComponent, const int32 RequestId) {
 }
 
 void APalPlayerController::RequestSortDimensionStorage_ToServer_Implementation(const FPalCharacterContainerSortInfo& SortInfo) {
@@ -243,9 +252,6 @@ void APalPlayerController::RequestOilrigGoalCrateInteract_Implementation() {
 }
 
 void APalPlayerController::RequestMoveToWorker_ToServer_Implementation(APalCharacter* TargetCharacter) {
-}
-
-void APalPlayerController::RequestLiftupThrow_ToServer_Implementation(AActor* Target) {
 }
 
 void APalPlayerController::RequestLiftup_ToServer_Implementation(APalCharacter* TargetCharacter) {
@@ -303,6 +309,9 @@ void APalPlayerController::RequestCloseDimensionStorage_ToServer_Implementation(
 }
 
 void APalPlayerController::RequestChangeRole_ToServer_Implementation(const FGuid& TargetPlayerUId, EPalGuildRole NewRole) {
+}
+
+void APalPlayerController::RequestChangeNowEquipBallItemID_ToServer_Implementation(FName NextBallID) {
 }
 
 void APalPlayerController::RequestChangeGuildName_ToServer_Implementation(const FString& NewGuildName) {
@@ -474,6 +483,9 @@ void APalPlayerController::OnChangePadOption(const FPalOptionPadSettings& PrevSe
 }
 
 
+void APalPlayerController::OnChangeMovementMode(UPalCharacterMovementComponent* MovementComponent, TEnumAsByte<EMovementMode> prevMode, TEnumAsByte<EMovementMode> newMode, EPalCharacterMovementCustomMode PrevCustomMode, EPalCharacterMovementCustomMode NewCustomMode) {
+}
+
 void APalPlayerController::OnChangeKeyboardOption(const FPalOptionKeyboardSettings& PrevSettings, const FPalOptionKeyboardSettings& NewSettings) {
 }
 
@@ -487,6 +499,9 @@ void APalPlayerController::NotifyWarningSignByAntiAirMissileLauncher_ToClient_Im
 void APalPlayerController::NotifyTimeoutDimensionLocker_Implementation() {
 }
 
+void APalPlayerController::NotifySurrenderAcceptedWhileDeadInRaidBossArea_ToClient_Implementation() {
+}
+
 void APalPlayerController::NotifyRideWallStop_ToClient_Implementation() {
 }
 
@@ -496,7 +511,7 @@ void APalPlayerController::NotifyRestoreDimensionStorageDataToPalstorage_Impleme
 void APalPlayerController::NotifyOilrigGoalCrateOpen_ToClient_Implementation() {
 }
 
-void APalPlayerController::NotifyNPCTalkToken_Implementation(UPalNPCTalkFlowComponent* TalkFlowComponent, const FGuid& NewToken, const int32 TalkCount) {
+void APalPlayerController::NotifyNPCTalkToken_Implementation(UPalNPCTalkFlowComponent* TalkFlowComponent, const FGuid& NewToken, const int32 TalkCount, const int32 RequestId) {
 }
 
 void APalPlayerController::NotifyNickNameUpdated_ToClient_Implementation(FGuid PlayerUId, const FString& PlayerName, FGuid GroupId, const FString& GuildName) {
@@ -517,7 +532,13 @@ void APalPlayerController::NotifyGetUserInfoByPlayerUId_ToClient_Implementation(
 void APalPlayerController::NotifyFailedStartRaidByOverConcurrentStageLimitation_ToClient_Implementation() {
 }
 
+void APalPlayerController::NotifyEndLiftupCampPal_ToClient_Implementation(APalCharacter* TargetCharacter) {
+}
+
 void APalPlayerController::NotifyConfirmRequestGuild_ToServer_Implementation(const FGuid& FlowUniqueId, const bool bResponse) {
+}
+
+void APalPlayerController::NotifyActivateLifeDrainPowerAttackUp_ToClient_Implementation(const FPalInstanceID& PalInstanceID) {
 }
 
 void APalPlayerController::LostOtomoByInstacneID_ToServer_Implementation(const FPalInstanceID& InstanceId) {
@@ -547,6 +568,10 @@ bool APalPlayerController::IsRiding() const {
 }
 
 bool APalPlayerController::IsOtomoPartnerSkillCanTrigger() const {
+    return false;
+}
+
+bool APalPlayerController::IsFlightRestricted() const {
     return false;
 }
 
@@ -649,10 +674,19 @@ void APalPlayerController::Debug_TeleportToNearestPlayer_Implementation() {
 void APalPlayerController::Debug_TeleportToNearestCamp_Implementation() {
 }
 
+void APalPlayerController::Debug_TeleportToLastLandingLocation_ToServer_Implementation() {
+}
+
 void APalPlayerController::Debug_TeleportToBotLocation_Implementation(int32 botIndex) {
 }
 
 void APalPlayerController::Debug_TeleportToBotCamp_Implementation(int32 botIndex) {
+}
+
+void APalPlayerController::Debug_TeleportNearestPlayerToMe_ToServer_Implementation() {
+}
+
+void APalPlayerController::Debug_Teleport_ToServer_Implementation(const FVector& Location, const FQuat& Rotation) {
 }
 
 void APalPlayerController::Debug_Teleport2D_FixedZ_Implementation(const FVector& Location) {
@@ -667,6 +701,9 @@ void APalPlayerController::Debug_ShowInvaderDebugLog_Implementation() {
 void APalPlayerController::Debug_SetStatusPoint_ToServer_Implementation(FName StatusPointName, int32 StatusLevel) {
 }
 
+void APalPlayerController::Debug_SetPawnLocation_ToServer_Implementation(const FVector& NewLocation) {
+}
+
 void APalPlayerController::Debug_SetPalWorldTimeScale_Implementation(float Rate) {
 }
 
@@ -677,6 +714,9 @@ void APalPlayerController::Debug_SetPalCaptureNumRecordAll_Implementation(const 
 }
 
 void APalPlayerController::Debug_SetPalCaptureNumRecord_Implementation(const EPalTribeID TribeId, const int32 CaptureNum) {
+}
+
+void APalPlayerController::Debug_SetNullifyHPDamageByOwnAttack_ToServer_Implementation(bool bIsNullify) {
 }
 
 void APalPlayerController::Debug_SetFPSForServer_Implementation(float fps) {
@@ -766,6 +806,9 @@ void APalPlayerController::Debug_AddMoney_ToServer_Implementation(int64 addValue
 void APalPlayerController::Debug_AddExpForALLPlayer_ToServer_Implementation(int32 addExp) {
 }
 
+void APalPlayerController::DamageReactionComponent_SlipDamage_ToServer_ToSelfPlayer_Implementation(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, AActor* Causer) {
+}
+
 void APalPlayerController::DamageReactionComponent_ProcessDeath_ToServer_ToSelfPlayer_Implementation() {
 }
 
@@ -800,6 +843,10 @@ void APalPlayerController::ClearSummonWeapon_ToServer_Implementation(UPalDynamic
 }
 
 void APalPlayerController::ChangeSpectateMoveSpeed(int32 Direction) {
+}
+
+bool APalPlayerController::CanRideAimingWazaOverride() const {
+    return false;
 }
 
 bool APalPlayerController::CanPlayWhistleForRideCall() const {

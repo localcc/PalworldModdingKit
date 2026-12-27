@@ -14,9 +14,6 @@ class UDLSSLibrary : public UBlueprintFunctionLibrary {
 public:
     UDLSSLibrary();
 
-    UFUNCTION(BlueprintCallable)
-    static void SetDLSSSharpness(float Sharpness);
-    
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void SetDLSSMode(UObject* WorldContextObject, UDLSSMode DLSSMode);
     
@@ -25,6 +22,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static UDLSSSupport QueryDLSSRRSupport();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool IsRayTracingAvailable();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsDLSSSupported();
@@ -46,9 +46,6 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static TArray<UDLSSMode> GetSupportedDLSSModes();
-    
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static float GetDLSSSharpness();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static void GetDLSSScreenPercentageRange(float& MinScreenPercentage, float& MaxScreenPercentage);

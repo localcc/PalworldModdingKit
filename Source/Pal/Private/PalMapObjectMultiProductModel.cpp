@@ -31,7 +31,16 @@ void UPalMapObjectMultiProductModel::OnUpdateEnergyModuleState(UPalMapObjectEner
 void UPalMapObjectMultiProductModel::OnUpdateContainerContent(UPalItemContainer* Container) {
 }
 
+void UPalMapObjectMultiProductModel::OnStatusUIModelWorkProgressReflected(UPalWorkProgress* WorkProgress) {
+}
+
+void UPalMapObjectMultiProductModel::OnStatusUIModelAssignedCharacterUpdated(UPalWorkBase* Work) {
+}
+
 void UPalMapObjectMultiProductModel::OnRep_CurrentProductId() {
+}
+
+void UPalMapObjectMultiProductModel::OnReadyStatusHUDWork(UPalMapObjectWorkeeModule* Module, UPalWorkBase* Work) {
 }
 
 void UPalMapObjectMultiProductModel::OnFinishWorkInServer(UPalWorkBase* Work) {

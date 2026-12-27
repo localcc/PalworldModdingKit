@@ -18,6 +18,7 @@
 #include "PalStaticItemIdAndNum.h"
 #include "PalLogUtility.generated.h"
 
+class AActor;
 class UObject;
 class UPalIndividualCharacterHandle;
 class UPalIndividualCharacterParameter;
@@ -84,6 +85,10 @@ public:
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void AddSkillLog(const UObject* WorldContextObject, EPalLogType logType, const FPalLogInfo_Skill& Info);
+    
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static void AddOtomoTargetDefeatLog(const UObject* WorldContextObject, AActor* AttackerOtomo, AActor* DefeatedTarget);
+    
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void AddMealLog(const UObject* WorldContextObject, const FPalMealLogDisplayData& DisplayData);
     

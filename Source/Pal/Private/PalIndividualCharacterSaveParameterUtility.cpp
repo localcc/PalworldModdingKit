@@ -55,6 +55,10 @@ int32 UPalIndividualCharacterSaveParameterUtility::GetSaveParameterValue_RankUpE
     return 0;
 }
 
+TMap<EPalWorkSuitability, int32> UPalIndividualCharacterSaveParameterUtility::GetSaveParameterValue_RankBasedWorkSuitabilityBonuses(const UObject* WorldContextObject, const FPalIndividualCharacterSaveParameter& SaveParameter, const TMap<EPalWorkSuitability, int32>& BaseWorkSuitabilityRankMap) {
+    return TMap<EPalWorkSuitability, int32>();
+}
+
 int32 UPalIndividualCharacterSaveParameterUtility::GetSaveParameterValue_Rank_HP(const FPalIndividualCharacterSaveParameter& SaveParameter) {
     return 0;
 }
@@ -120,6 +124,10 @@ bool UPalIndividualCharacterSaveParameterUtility::GetSaveParameterValue_IsRarePa
 }
 
 bool UPalIndividualCharacterSaveParameterUtility::GetSaveParameterValue_IsPlayer(const FPalIndividualCharacterSaveParameter& SaveParameter) {
+    return false;
+}
+
+bool UPalIndividualCharacterSaveParameterUtility::GetSaveParameterValue_IsPartnerSkillSealed(const FPalIndividualCharacterSaveParameter& SaveParameter) {
     return false;
 }
 

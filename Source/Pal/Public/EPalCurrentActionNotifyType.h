@@ -7,5 +7,6 @@ enum class EPalCurrentActionNotifyType : uint8 {
     Attack,
     Spawn,
     Other,
+    ComboCancelCheck,
 };
 

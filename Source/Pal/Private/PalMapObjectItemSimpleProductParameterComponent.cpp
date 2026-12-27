@@ -5,6 +5,7 @@ UPalMapObjectItemSimpleProductParameterComponent::UPalMapObjectItemSimpleProduct
     this->WorkSpeedAdditionalRate = 1.00f;
     this->bIsGainExp = true;
     this->bShouldSkipIsWorkableForBuild = false;
+    this->bAssignWorldSitLocationAtWorkFacing = false;
 }
 
 

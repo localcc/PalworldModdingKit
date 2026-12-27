@@ -15,4 +15,8 @@ void UPalMapObjectOperatingTableModel::RequestRequestChangePassiveSkill_ServerIn
 void UPalMapObjectOperatingTableModel::RequestChangePassiveSkill(const UPalIndividualCharacterHandle* targetHandle, int32 skillIndex, FName PassiveSkill) {
 }
 
+int32 UPalMapObjectOperatingTableModel::CalcOperatingTablePrice(int32 BasePrice, const APalPlayerCharacter* TargetPlayer) {
+    return 0;
+}
+
 

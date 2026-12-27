@@ -11,7 +11,16 @@ UPalMapObjectHatchingEggModel::UPalMapObjectHatchingEggModel() {
 void UPalMapObjectHatchingEggModel::UpdateWorkAmountBySec(const float NewWorkAmountBySec) {
 }
 
+void UPalMapObjectHatchingEggModel::TryFillIncubator_ServerInternal(const int32 RequestPlayerId, const bool bIncludeBaseCamp) {
+}
+
+void UPalMapObjectHatchingEggModel::TryFillIncubator() {
+}
+
 void UPalMapObjectHatchingEggModel::SetTemperatureDiff(int32 TemperatureDiff) {
+}
+
+void UPalMapObjectHatchingEggModel::RequestObtainAllHatchedCharacter() {
 }
 
 void UPalMapObjectHatchingEggModel::OnUpdateEnergyModuleState(UPalMapObjectEnergyModule* EnergyModule) {
@@ -42,12 +51,20 @@ bool UPalMapObjectHatchingEggModel::IsWorkable() const {
     return false;
 }
 
+UPalWorkProgress* UPalMapObjectHatchingEggModel::GetWorkProgress(const int32 SlotIndex) {
+    return NULL;
+}
+
 int32 UPalMapObjectHatchingEggModel::GetTemperatureDiff() {
     return 0;
 }
 
 bool UPalMapObjectHatchingEggModel::GetPalEggRankInfo(FPalEggRankInfo& OutPalEggRankInfo) {
     return false;
+}
+
+int32 UPalMapObjectHatchingEggModel::GetItemSlotNum() const {
+    return 0;
 }
 
 void UPalMapObjectHatchingEggModel::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {

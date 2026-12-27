@@ -3,6 +3,9 @@
 UPalNetworkPlayerComponent::UPalNetworkPlayerComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
 }
 
+void UPalNetworkPlayerComponent::ShowUnlockUltraModeUI_ToClient_Implementation(EPalBossType DefeatedBossType, const TArray<FName>& TextIDs) {
+}
+
 void UPalNetworkPlayerComponent::ShowUnlockHardModeUI_ToClient_Implementation() {
 }
 
@@ -25,9 +28,6 @@ void UPalNetworkPlayerComponent::RequestUpdatePlayerSettingsForServer_ToServer_I
 }
 
 void UPalNetworkPlayerComponent::RequestUnlockTechnology_ToServer_Implementation(const FName& UnlockTechnologyName) {
-}
-
-void UPalNetworkPlayerComponent::RequestUnlockFastTravelPoint_ToServer_Implementation(const FName UnlockFlagKey) {
 }
 
 void UPalNetworkPlayerComponent::RequestTriggerTutorial_ToClient_Implementation(EPalTutorialTriggerConditionType TriggerConditionType) {
@@ -123,10 +123,19 @@ void UPalNetworkPlayerComponent::ReceiveSuccessOpenEnemyCampCage_Implementation(
 void UPalNetworkPlayerComponent::ReceiveRequestSendMessageToCurrentStageResult_ToRequestClient_Implementation(const EPalStageRequestResult Result) {
 }
 
+void UPalNetworkPlayerComponent::ReceiveRejectedUnlockFastTravelPoint_ToClient_Implementation(APalLevelObjectUnlockableFastTravelPoint* TargetPoint) {
+}
+
 void UPalNetworkPlayerComponent::ReceiveExitStageRequestResult_ToRequestClient_Implementation(const EPalStageRequestResult Result) {
 }
 
 void UPalNetworkPlayerComponent::ReceiveEnterStageRequestResult_ToRequestClient_Implementation(const FPalStageInstanceId& StageInstanceId, const EPalStageRequestResult Result) {
+}
+
+void UPalNetworkPlayerComponent::OnFinishCutsceneForUnlockUltraModeUI(bool bIsSkipped) {
+}
+
+void UPalNetworkPlayerComponent::OnClosedStackableUIForUnlockUltraModeUI(const FGuid& closedWidgetID) {
 }
 
 void UPalNetworkPlayerComponent::NotifyWildlifeSanctuaryAntiAirWarning_ToClient_Implementation(bool bIsShow, const FGuid& PreserveID) {
@@ -181,6 +190,9 @@ void UPalNetworkPlayerComponent::LoadoutSelectorRemoveEquipItem_Implementation(U
 }
 
 void UPalNetworkPlayerComponent::LoadoutSelectorEquipItem_Implementation(UPalLoadoutSelectorComponent* LoadoutSelector, EPalPlayerInventoryType inventoryType, int32 Index) {
+}
+
+void UPalNetworkPlayerComponent::FlushPendingUnlockUltraModeUI() {
 }
 
 void UPalNetworkPlayerComponent::FlushPendingExpeditionBonusExpReward(bool bIsSkipped) {

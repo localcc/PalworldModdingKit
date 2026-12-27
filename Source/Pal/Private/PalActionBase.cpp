@@ -10,7 +10,15 @@ UPalActionBase::UPalActionBase() {
     this->bIsDisableNavWalk = false;
     this->bSuppressMovementComponentTick = false;
     this->bIsEnableAutoBlink = false;
+    this->bUseWazaTargetSocket = false;
     this->bIsReflectForClient = false;
+}
+
+void UPalActionBase::TurnToDirectionUntilMoved(FVector GoalDirection, float LerpSpeed, float DeltaTime) {
+}
+
+bool UPalActionBase::TryGetActionVariantVolumeCenter(FVector& OutCenter) const {
+    return false;
 }
 
 void UPalActionBase::TickAction_Implementation(float DeltaTime) {
@@ -147,6 +155,9 @@ void UPalActionBase::AnimEventSpawn_Implementation() {
 }
 
 void UPalActionBase::AnimEventOther_Implementation() {
+}
+
+void UPalActionBase::AnimEventComboCancelCheck_Implementation() {
 }
 
 void UPalActionBase::AnimEventAttack_Implementation() {

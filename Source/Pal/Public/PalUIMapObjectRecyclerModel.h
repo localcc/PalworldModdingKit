@@ -43,10 +43,19 @@ public:
     bool TryGetConcreteModel(UPalMapObjectRecyclerModel*& Model);
     
     UFUNCTION(BlueprintCallable)
+    void SetIncludeBaseCampRelics(bool bIncludeBaseCamp);
+    
+    UFUNCTION(BlueprintCallable)
     void RequestSortRecyclerContainer();
     
     UFUNCTION(BlueprintCallable)
     void RequestSetPowerOn(bool bShouldBeOn);
+    
+    UFUNCTION(BlueprintCallable)
+    void RequestOpenOutputStorage();
+    
+    UFUNCTION(BlueprintCallable)
+    void RequestFillAllRelics(bool bIncludeBaseCamp);
     
 private:
     UFUNCTION(BlueprintCallable)
@@ -87,7 +96,13 @@ public:
     float GetRecycleBoostBuffRemainingTimeRate() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    void GetOutputContainerStackStatus(int32& ExistsContentSlotNum, int32& DisplayMaxSlotNum);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalItemContainer* GetOutputContainer() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetIncludeBaseCampRelics() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetCurrentSpeedMultiplier() const;

@@ -3,6 +3,7 @@
 UPalActionWazaBase::UPalActionWazaBase() {
     this->WazaID = EPalWazaID::None;
     this->bIsDisableTickOptimization = false;
+    this->bUseWazaElementAndEffectOnWeaponFilterHit = false;
     this->bCanCancelJump = true;
     this->bOverrideNetUpdateFrequencyDuringWaza = false;
     this->WazaNetUpdateFrequency = 0.00f;

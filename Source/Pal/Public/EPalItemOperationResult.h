@@ -39,5 +39,8 @@ enum class EPalItemOperationResult : uint8 {
     FailedNotFoundRowNameOrHash,
     FailedUnknown,
     FailedUnknownLogOutput,
+    FailedNotAllowedByCategoryFilter,
+    FailedNotAllowedByIndividualItemFilter,
+    FailedExcludedByQuickMoveExceptionList,
 };
 

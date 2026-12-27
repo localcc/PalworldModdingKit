@@ -128,5 +128,8 @@ enum class EPalInteractiveObjectIndicatorType : uint8 {
     LampTurnOff,
     OpenChestItemSetting,
     ChestQuickStorage,
+    EntryBossBattleUltra,
+    Work_MaterialShortage,
+    Work_PowerShortage,
 };
 

@@ -6,16 +6,16 @@ FPalPassiveSkillDatabaseRow::FPalPassiveSkillDatabaseRow() {
     this->TargetElementType = EPalElementType::None;
     this->EffectType1 = EPalPassiveSkillEffectType::no;
     this->EffectValue1 = 0.00f;
-    this->TargetType1 = EPalPassiveSkillEffectTargetType::None;
+    this->TargetType1 = EPalPassiveSkillEffectTargetType::ToSelf;
     this->EffectType2 = EPalPassiveSkillEffectType::no;
     this->EffectValue2 = 0.00f;
-    this->TargetType2 = EPalPassiveSkillEffectTargetType::None;
+    this->TargetType2 = EPalPassiveSkillEffectTargetType::ToSelf;
     this->EffectType3 = EPalPassiveSkillEffectType::no;
     this->EffectValue3 = 0.00f;
-    this->TargetType3 = EPalPassiveSkillEffectTargetType::None;
+    this->TargetType3 = EPalPassiveSkillEffectTargetType::ToSelf;
     this->EffectType4 = EPalPassiveSkillEffectType::no;
     this->EffectValue4 = 0.00f;
-    this->TargetType4 = EPalPassiveSkillEffectTargetType::None;
+    this->TargetType4 = EPalPassiveSkillEffectTargetType::ToSelf;
     this->InvokeActiveOtomo = false;
     this->InvokeWorker = false;
     this->InvokeRiding = false;
@@ -35,5 +35,6 @@ FPalPassiveSkillDatabaseRow::FPalPassiveSkillDatabaseRow() {
     this->AddAccessory = false;
     this->IsStackablePartnerSkillBySameTribe = false;
     this->Category = EPalPassiveCategory::SortDisplayable;
+    this->IsNotStackableSameRow = false;
 }
 

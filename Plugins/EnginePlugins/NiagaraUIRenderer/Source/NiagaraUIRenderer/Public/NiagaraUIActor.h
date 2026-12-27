@@ -7,6 +7,6 @@ UCLASS(Blueprintable)
 class ANiagaraUIActor : public AActor {
     GENERATED_BODY()
 public:
-    ANiagaraUIActor();
+    ANiagaraUIActor(const FObjectInitializer& ObjectInitializer);
 };
 

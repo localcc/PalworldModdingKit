@@ -7,6 +7,9 @@ UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class PAL_API UPalFollowingComponent : public UPathFollowingComponent {
     GENERATED_BODY()
 public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float VerticalStepSkipMaxHorizontalDistance;
+    
     UPalFollowingComponent(const FObjectInitializer& ObjectInitializer);
 
 };

@@ -29,6 +29,9 @@ UPalMapObjectRecyclerModel* UPalUIMapObjectRecyclerStatusIndicatorModel::GetRecy
     return NULL;
 }
 
+void UPalUIMapObjectRecyclerStatusIndicatorModel::GetOutputContainerStackStatus(int32& ExistsContentSlotNum, int32& DisplayMaxSlotNum) const {
+}
+
 float UPalUIMapObjectRecyclerStatusIndicatorModel::GetCurrentSpeedMultiplier() const {
     return 0.0f;
 }

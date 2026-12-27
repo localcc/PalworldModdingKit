@@ -6,5 +6,7 @@ UENUM(BlueprintType)
 enum class EPalBossBattleHardUnlockCondition : uint8 {
     DefeatHardUnlockTiggerBoss,
     DefeatSameBossNormal,
+    DefeatSameBossHard,
+    DefeatSpecifiedBossDifficulty,
 };
 

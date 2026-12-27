@@ -109,6 +109,9 @@ void UPalCheatManager::ToggleRideMenuLockLog() {
 void UPalCheatManager::ToggleRevision() {
 }
 
+void UPalCheatManager::TogglePrintLogEquipPassiveAssignFailed() {
+}
+
 void UPalCheatManager::TogglePartnerSkillNoDecrease() {
 }
 
@@ -248,13 +251,28 @@ void UPalCheatManager::StunPlayer() {
 void UPalCheatManager::StringToPlayerUID(const FString& Str) {
 }
 
+void UPalCheatManager::StopWPStreamingStress() {
+}
+
 void UPalCheatManager::StopTimerDropItem() {
+}
+
+void UPalCheatManager::StopTargetPalAI() {
 }
 
 void UPalCheatManager::StopOtomoMovement() const {
 }
 
 void UPalCheatManager::StopOtomoAI() const {
+}
+
+void UPalCheatManager::StartWPStreamingStressWithParameter(int32 SourceCount, float Speed, float Z, float Radius) {
+}
+
+void UPalCheatManager::StartWPStreamingStressInRect(int32 SourceCount, float Speed, float Z, float Radius, float MinX, float MaxX, float MinY, float MaxY) {
+}
+
+void UPalCheatManager::StartWPStreamingStress() {
 }
 
 
@@ -315,6 +333,9 @@ void UPalCheatManager::SkipCutscene() {
 }
 
 void UPalCheatManager::ShutdownRemoteServer() {
+}
+
+void UPalCheatManager::ShowWPStreamingStress() {
 }
 
 void UPalCheatManager::ShowTargetLocalPlayerEnemyList() {
@@ -452,6 +473,9 @@ void UPalCheatManager::ShowActionAndStatus_ToServer() {
 void UPalCheatManager::ShowActionAndStatus() {
 }
 
+void UPalCheatManager::ShallowSwimJitterLog(bool bEnable) {
+}
+
 void UPalCheatManager::SetVoiceID(int32 VoiceID) {
 }
 
@@ -560,10 +584,16 @@ void UPalCheatManager::SetlWildlifeSanctuaryAlertState(EPalWildlifeSanctuaryAler
 void UPalCheatManager::SetLoadingSceneVisible(bool IsVisible) {
 }
 
+void UPalCheatManager::SetJumpTrace(bool bEnable) {
+}
+
 void UPalCheatManager::SetInventorySize(int32 NewSize) {
 }
 
 void UPalCheatManager::SetInventoryItemDurability(const float Percent) {
+}
+
+void UPalCheatManager::SetHorseTackleInvestigationLog(bool bEnable) {
 }
 
 void UPalCheatManager::SetHardTowerBossDebugNo(int32 DebugNo) {
@@ -596,10 +626,16 @@ void UPalCheatManager::SetGameTime_NextDay_SecondsAgo(const int32 SecondsAgo) {
 void UPalCheatManager::SetGameTime_NextDay() {
 }
 
+void UPalCheatManager::SetGameClear() {
+}
+
 void UPalCheatManager::SetFullStomachToBaseCampPal(const float Value) {
 }
 
 void UPalCheatManager::SetFPSForServer(float fps) {
+}
+
+void UPalCheatManager::SetForceSpecialMutation(bool bEnable) {
 }
 
 void UPalCheatManager::SetForceSpawnRandomIncidentName(const FString& IncidentName) {
@@ -803,6 +839,18 @@ void UPalCheatManager::PromoteAllGuestsToMember() {
 void UPalCheatManager::ProgressQuestForce(const FName QuestId) {
 }
 
+void UPalCheatManager::ProductionReservationStart(FName RecipeID, int32 ProductNum, bool bCanTransportOut, float TraceDistance) {
+}
+
+void UPalCheatManager::ProductionReservationShow(float TraceDistance) {
+}
+
+void UPalCheatManager::ProductionReservationCompleteLoop(float TraceDistance) {
+}
+
+void UPalCheatManager::ProductionReservationCancel(float TraceDistance) {
+}
+
 void UPalCheatManager::PrintWorkLog() {
 }
 
@@ -845,6 +893,9 @@ void UPalCheatManager::PrintArenaSpectateInfoLog(bool ForceNetUpdate) {
 void UPalCheatManager::PrintAllDataLayerIDHash() {
 }
 
+void UPalCheatManager::PlayOtomoWaza(EPalWazaID WazaID) {
+}
+
 
 void UPalCheatManager::PlayAreaBarrierUnlockCutscene() {
 }
@@ -880,6 +931,9 @@ void UPalCheatManager::OpenPrivateServer() {
 
 
 void UPalCheatManager::OpenMultiBattleMap() {
+}
+
+void UPalCheatManager::OpenHeadFxOffsetWindow() {
 }
 
 void UPalCheatManager::OpenDefaultMap() {

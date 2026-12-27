@@ -28,6 +28,7 @@ protected:
     TArray<FName> NotPlaceOnActorTags;
     
 public:
-    ASpherePlacement();
+    ASpherePlacement(const FObjectInitializer& ObjectInitializer);
+
 };
 

@@ -6,7 +6,6 @@
 
 class AActor;
 class APalCharacter;
-class APalMonsterCharacter;
 class APalPlayerCharacter;
 
 UCLASS(Abstract, Blueprintable)
@@ -18,7 +17,7 @@ protected:
     TWeakObjectPtr<APalPlayerCharacter> CachedPlayer;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    TWeakObjectPtr<APalMonsterCharacter> CachedActiveOtomo;
+    TWeakObjectPtr<APalCharacter> CachedActiveOtomo;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TWeakObjectPtr<AActor> LastProcessedDeadActor;

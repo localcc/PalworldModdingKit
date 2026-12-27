@@ -1,8 +1,8 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
+#include "EPalBaseCampLoadoutResult.h"
 #include "EPalBaseCampModuleType.h"
 #include "EPalLogType.h"
 #include "EPalWorkSuitability.h"
@@ -74,6 +74,9 @@ public:
     
 private:
     UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestFixedAssignWorkInBaseCampAtLocation_ToServer(const FGuid& BaseCampId, const FGuid& WorkId, const FPalInstanceID& IndividualId, int32 LocationIndex);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestFixedAssignWorkInBaseCamp_ToServer(const FGuid& BaseCampId, const FGuid& WorkId, const FPalInstanceID& IndividualId);
     
 public:
@@ -82,6 +85,9 @@ public:
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestChangeBaseCampBattle_ToServer(const FPalInstanceID& TargetIndividualId, const bool bOn);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestApplyBaseCampLoadout_ToServer(const FGuid& BaseCampId, const FGuid& ByMapObjectInstanceId, const TArray<FPalInstanceID>& SavedSlots, const FString& PresetName);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Request_Server_void(const FGuid& BaseCampId, const FName FunctionName);
@@ -132,6 +138,9 @@ public:
     
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void NotifyModule_Multicast_bool(const FGuid& BaseCampId, const EPalBaseCampModuleType ModuleType, const FName FunctionName, bool Value);
+    
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void NotifyBaseCampLoadoutResult_ToClient(EPalBaseCampLoadoutResult Result, int32 AppliedCount, int32 RequestedCount, const FString& PresetName);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void Notify_RequestClient_void(const FGuid& BaseCampId, const FName FunctionName);

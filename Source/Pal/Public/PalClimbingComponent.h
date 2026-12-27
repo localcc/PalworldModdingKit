@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "Engine/HitResult.h"
+#include "FlagContainer.h"
 #include "PalClimbingComponent.generated.h"
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
@@ -15,6 +16,10 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float ClimbStaminaSpeedRateBuff;
     
+private:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FFlagContainer ClimbDisableFlag;
+    
 public:
     UPalClimbingComponent(const FObjectInitializer& ObjectInitializer);
 
@@ -26,6 +31,15 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void StartClimb(const FHitResult& Result);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool ShouldSkipClimbStartCheck() const;
+    
+    UFUNCTION(BlueprintCallable)
+    void SetClimbDisableFlag(FName flagName, bool bDisable);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsClimbDisabled() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetClimbStaminaSpeedRateBuff() const;

@@ -28,13 +28,15 @@ class UPalPassiveSkillComponent;
 class UPalResidentSkillModuleBase;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
-class UPalPartnerSkillParameterComponent : public UActorComponent {
+class PAL_API UPalPartnerSkillParameterComponent : public UActorComponent {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnToggleExecute, bool, IsExecuting);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnStop);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnStart);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnSearchEffect);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPartnerSkillActionChanged, bool, isOriginalAction);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPartnerInactivated);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnOverheat);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnEffectTimeChanged, FFixedPoint, EffectTime, FFixedPoint, effectTimeMax);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnCoolDownTimeChanged, FFixedPoint, CoolDownTime, FFixedPoint, coolDownTimeMax);
@@ -72,11 +74,17 @@ public:
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnChangeDisableGlider OnChangeDisableGlider;
     
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnPartnerSkillActionChanged OnPartnerSkillActionChanged;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnPartnerInactivated OnPartnerInactivated;
+    
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TArray<FPalDataTableRowName_ItemData> RestrictionItems;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TArray<EPalWazaID> ExtraWazaPowerRateTargetWazaIDs;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -140,7 +148,7 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<APalAIController> FunnelControllerClass;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     EPalWazaID FunnelAttackWazaID;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -176,6 +184,9 @@ public:
 
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
+    UFUNCTION(BlueprintCallable)
+    void UnbindSubCoopSetupUp();
+    
     UFUNCTION(BlueprintCallable)
     void Stop();
     
@@ -246,6 +257,11 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnComplated();
     
+private:
+    UFUNCTION(BlueprintCallable)
+    void OnChangeSubCoop(bool IsSubCoop);
+    
+public:
     UFUNCTION(BlueprintCallable)
     void OnActivatedAsWorker();
     
@@ -263,6 +279,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsToggleKey() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsTimeLimitedSkill() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsRunning() const;
@@ -283,6 +302,9 @@ public:
     bool IsOverheat() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsFunnelPartnerSkill() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsExistRidingActiveSkilNotWeapon() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -300,10 +322,10 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsCoolDown() const;
     
-    UFUNCTION()
+    UFUNCTION(meta=(EnableBPCallableIfPalUE))
     float GetWazaPowerRate(EPalWazaID Waza) const;
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
     EPalWazaID GetWazaID() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -359,11 +381,17 @@ public:
     UFUNCTION(BlueprintCallable)
     UPalCoopSkillModuleBase* CreateSkillModule(TSubclassOf<UPalCoopSkillModuleBase> SkillModuleClass);
     
+    UFUNCTION(BlueprintCallable)
+    void CheckBindSubCoopSetupUp();
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanOpenTreasure(EPalMapObjectTreasureGradeType TreasureGrade) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanExecCoopSkill();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanExecAdvanceAbort() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanExec() const;

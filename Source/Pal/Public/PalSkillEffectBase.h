@@ -1,10 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "GameFramework/Actor.h"
-#include "Engine/EngineTypes.h"
 #include "Engine/EngineTypes.h"
 #include "PalNiagaraSoundStopInterface.h"
 #include "PalObjectPoolable.h"
@@ -39,6 +36,9 @@ public:
     float LifeTime;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bUseWazaTargetSocket;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 MaxActiveInstancesByClass;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -49,6 +49,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName ObjectPoolKey;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bKeepNiagaraPausedInObjectPool;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool bIsInactiveInObjectPool;
@@ -98,6 +101,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetActionTargetActor(AActor* Target);
+    
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static int32 PrewarmSkillEffectPool(const UObject* WorldContextObject, TSubclassOf<APalSkillEffectBase> EffectClass, int32 Count, FTransform SpawnTransform, AActor* OwnerActor);
     
     UFUNCTION(BlueprintCallable)
     void PlayAkSound(UAkAudioEvent* AudioEvent);

@@ -1,26 +1,36 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
+#include "EPalConvertItemProductionMode.h"
+#include "EPalConvertItemProductionState.h"
 #include "EPalItemTypeA.h"
 #include "EPalItemTypeB.h"
 #include "EPalMapObjectConvertItemModelRequestResult.h"
 #include "PalBaseCampModuleTransportItemRequirerInterface.h"
+#include "PalConvertItemProductionSnapshot.h"
 #include "PalInstanceID.h"
 #include "PalItemRecipe.h"
 #include "PalMapObjectConcreteModelBase.h"
 #include "PalNetArchive.h"
+#include "PalProductionReservationMaterialInfo.h"
+#include "PalProductionReservationMaterialSnapshot.h"
+#include "PalProductionSupplyFacilityInterface.h"
 #include "PalWorkProgressWorkableCheckInterface.h"
 #include "PalMapObjectConvertItemModel.generated.h"
 
+class IPalMapObjectItemContainerAccessInterface;
+class UPalMapObjectItemContainerAccessInterface;
 class UPalItemContainer;
 class UPalItemSlot;
 class UPalMapObjectConcreteModelModuleBase;
 class UPalMapObjectConvertItemModel;
 class UPalMapObjectEnergyModule;
+class UPalMapObjectModel;
 class UPalMapObjectWorkeeModule;
 class UPalWorkBase;
 
-UCLASS(Blueprintable)
-class UPalMapObjectConvertItemModel : public UPalMapObjectConcreteModelBase, public IPalWorkProgressWorkableCheckInterface, public IPalBaseCampModuleTransportItemRequirerInterface {
+UCLASS(Blueprintable, MinimalAPI)
+class UPalMapObjectConvertItemModel : public UPalMapObjectConcreteModelBase, public IPalWorkProgressWorkableCheckInterface, public IPalBaseCampModuleTransportItemRequirerInterface, public IPalProductionSupplyFacilityInterface {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateSettingDelegate, UPalMapObjectConvertItemModel*, Model);
@@ -53,6 +63,24 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_RemainProductNum, meta=(AllowPrivateAccess=true))
     int32 RemainProductNum;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_ProductionMode, meta=(AllowPrivateAccess=true))
+    EPalConvertItemProductionMode ProductionMode;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_ProductionState, meta=(AllowPrivateAccess=true))
+    EPalConvertItemProductionState ProductionState;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_OrderRevision, meta=(AllowPrivateAccess=true))
+    int32 OrderRevision;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_PendingProductNum, meta=(AllowPrivateAccess=true))
+    int32 PendingProductNum;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_ReservationMaterialSnapshot, meta=(AllowPrivateAccess=true))
+    FPalProductionReservationMaterialSnapshot ReservationMaterialSnapshot;
+    
+    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    uint64 RecipeFingerprint;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_IsWorkable, meta=(AllowPrivateAccess=true))
     bool bIsWorkable;
     
@@ -63,7 +91,7 @@ private:
     float WorkSpeedAdditionalRate;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
-    int32 CurrentRecipeRequestPlayerId;
+    FGuid CurrentRecipeRequestPlayerUId;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     TArray<EPalItemTypeA> TargetTypesA;
@@ -111,14 +139,32 @@ private:
     void OnUpdateContainerContentInServer(UPalItemContainer* Container);
     
     UFUNCTION(BlueprintCallable)
+    void OnUpdateBaseCampBelongToInServer(UPalMapObjectModel* MapObjectModel);
+    
+    UFUNCTION(BlueprintCallable)
     void OnStartWorkAnyone_ServerInternal(UPalWorkBase* Work, const FPalInstanceID& WorkerIndividualId);
     
 protected:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_ReservationMaterialSnapshot();
+    
     UFUNCTION(BlueprintCallable)
     void OnRep_RequestedProductNum();
     
     UFUNCTION(BlueprintCallable)
     void OnRep_RemainProductNum();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_ProductionState();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_ProductionMode();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_PendingProductNum();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_OrderRevision();
     
     UFUNCTION(BlueprintCallable)
     void OnRep_IsWorkable();
@@ -132,6 +178,9 @@ private:
     
     UFUNCTION(BlueprintCallable)
     void OnReadyStatusHUDModule(UPalMapObjectConcreteModelBase* ConcreteModel, UPalMapObjectConcreteModelModuleBase* Module);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnReadyItemContainerForPendingProduct(TScriptInterface<IPalMapObjectItemContainerAccessInterface> AccessInterface);
     
     UFUNCTION(BlueprintCallable)
     void OnFinishWorkInServer(UPalWorkBase* Work);
@@ -165,12 +214,33 @@ public:
     UPalItemSlot* GetProductSlot() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    EPalConvertItemProductionState GetProductionState() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FPalConvertItemProductionSnapshot GetProductionSnapshot() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    void GetProductionReservationDisplay(bool& bReservation, bool& bWaitingMaterials, TArray<FPalProductionReservationMaterialInfo>& Materials) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    EPalConvertItemProductionMode GetProductionMode() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetPendingProductNum() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetOrderRevision() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     FName GetCurrentRecipeId() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FPalItemRecipe GetCurrentRecipe() const;
     
 private:
+    UFUNCTION(BlueprintCallable)
+    void CompleteCurrentLoop_ForDebug_ServerInternal(const int32 RequestPlayerId);
+    
     UFUNCTION(BlueprintCallable)
     void ChangeRecipe_ServerInternal(const int32 RequestPlayerId, const FPalNetArchive& Archive);
     

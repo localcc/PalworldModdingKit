@@ -9,6 +9,7 @@ UPalDatabaseCharacterParameter::UPalDatabaseCharacterParameter() {
     this->MonsterNameDataTable = NULL;
     this->HumanNameDataTable = NULL;
     this->CharacterIconDataTable = NULL;
+    this->CharacterIconVariantPrefixes.AddDefaulted(4);
     this->CharacterSkinIconDataTable = NULL;
     this->BPClassDataTable = NULL;
     this->PartnerSkillDataTable = NULL;
@@ -238,6 +239,10 @@ int32 UPalDatabaseCharacterParameter::GetCraftSpeedBySaveParameter(const FPalInd
 
 int32 UPalDatabaseCharacterParameter::GetCraftSpeed(const UPalIndividualCharacterParameter* IndividualParameter) const {
     return 0;
+}
+
+TSoftObjectPtr<UTexture2D> UPalDatabaseCharacterParameter::GetCharacterIconTextureWithSkin(const FName CharacterID, const FName SkinName) const {
+    return NULL;
 }
 
 FSoftObjectPath UPalDatabaseCharacterParameter::GetCharacterIconTexturePath(const FName CharacterID) const {

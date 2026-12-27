@@ -7,10 +7,14 @@ UPalSkillDamageReactionComponent::UPalSkillDamageReactionComponent(const FObject
     this->WeakElement = EPalElementType::None;
     this->WeakElementRate = 1.00f;
     this->NonWeakElementRate = 1.00f;
+    this->bApplyAttackerDamageRates = false;
     this->EffectSlot = NULL;
     this->CurrentHP = 0.00f;
     this->MaxHP = 0.00f;
     this->HPInitialized = false;
+}
+
+void UPalSkillDamageReactionComponent::SetWeakElement(EPalElementType InWeakElement) {
 }
 
 void UPalSkillDamageReactionComponent::SetMaxHP(const float NewMaxHP) {

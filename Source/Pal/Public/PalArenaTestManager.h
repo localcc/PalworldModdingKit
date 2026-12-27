@@ -5,7 +5,7 @@
 #include "EPalArenaPlayer.h"
 #include "EPalAudioStateGroup.h"
 #include "PalArenaTestParameter.h"
-#include "PalDebugOtomoPalInfo.h"
+#include "PalOtomoPalSpawnInfo.h"
 #include "PalArenaTestManager.generated.h"
 
 class APalPlayerState;
@@ -89,7 +89,7 @@ private:
     void DelayRidePlayer();
     
     UFUNCTION(BlueprintCallable)
-    TArray<FPalDebugOtomoPalInfo> CreateRandomParty() const;
+    TArray<FPalOtomoPalSpawnInfo> CreateRandomParty() const;
     
 protected:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)

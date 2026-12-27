@@ -1,6 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "CommonInputBaseTypes.h"
+#include "CommonInputTypeEnum.h"
 #include "UObject/NoExportTypes.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "Engine/DataTable.h"
@@ -39,8 +39,10 @@ class UPalIndividualCharacterHandle;
 class UPalIndividualCharacterParameter;
 class UPalIndividualCharacterSlot;
 class UPalItemSlot;
+class UPalMapObjectConcreteModelBase;
 class UPalTextBlockBase;
 class UPalUserWidget;
+class UUserWidget;
 class UWidget;
 
 UCLASS(Blueprintable)
@@ -52,11 +54,14 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void ToggleFavoritePalBySlot(const UObject* WorldContextObject, UPalIndividualCharacterSlot* TargetSlot);
     
-    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject", EnableBPCallableIfPalUE))
     static TArray<EPalWazaID> SortWazasByElementAndPower(const UObject* WorldContextObject, const TArray<EPalWazaID>& WazaIDs);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static void SortRelicTypeArrayForUIDisplay(const UObject* WorldContextObject, const TArray<EPalRelicType>& OriginalArray, TArray<EPalRelicType>& OutArray);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool ShouldShowSaddleNotRequiredForBaseCampEffectText(const UObject* WorldContextObject, const FName& CharacterID);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void SetVisibilityHUD(const UObject* WorldContextObject, bool IsVisible);
@@ -65,10 +70,19 @@ public:
     static void SetNumberToSeparatedTextBlock(const UObject* WorldContextObject, const TArray<int32>& numberArray, UPARAM(Ref) TArray<UPalTextBlockBase*>& textBlockArray, float topZeroTextOpacity);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static void SetGameClearRecordChecked(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void SetEnableCommonUIInput(const UObject* WorldContextObject, const FName flagName, bool IsEnable);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void SetCustomSlateNavigation(const UObject* WorldContextObject, const FPalSlateNavigationSetting& NavigationSetting);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static UWidget* SelectFocusableWidget(UWidget* Preferred, UWidget* Fallback);
+    
+    UFUNCTION(BlueprintPure)
+    static int32 RoundSliderValueToStep(double Value, int32 Step, int32 Min, int32 Max);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void ResetSlateNavigation(const UObject* WorldContextObject);
@@ -97,6 +111,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsRightAltDown_ForUI();
     
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool IsLocalPlayerGameCleared(const UObject* WorldContextObject);
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsLeftShiftDown_ForUI();
     
@@ -107,6 +124,9 @@ public:
     static bool IsLeftAltDown_ForUI();
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool IsGameClearRecordChecked(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static bool IsEnableCommonUIInput(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
@@ -114,6 +134,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static bool IsDefaultCharacterContainerSortInfo(const UObject* WorldContextObject, const FPalCharacterContainerSortInfo& SortInfo);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool IsCoopKeyConflictWithInteract(const UObject* WorldContextObject, EPalInteractiveObjectActionType ActionType);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsControlDown_ForUI();
@@ -151,10 +174,10 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static void GetWorkerComment(const UObject* WorldContextObject, UPalIndividualCharacterHandle* targetHandle, FText& outName);
     
-    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    UFUNCTION(BlueprintPure, meta = (WorldContext = "WorldContextObject", EnableBPCallableIfPalUE))
     static void GetWazaName(const UObject* WorldContextObject, EPalWazaID WazaID, FText& outName);
-    
-    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject"))
+
+    UFUNCTION(BlueprintPure, meta=(WorldContext="WorldContextObject", EnableBPCallableIfPalUE))
     static void GetWazaDesc(const UObject* WorldContextObject, EPalWazaID WazaID, FText& outDesc);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
@@ -218,7 +241,7 @@ public:
     static void GetPassiveSkillName(const UObject* WorldContextObject, const FName& PassiveSkillId, FText& outName);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static void GetPartnerSkillName(const UObject* WorldContextObject, const FName& CharacterID, FText& OutText);
+    static void GetPartnerSkillName(const UObject* WorldContextObject, const FName& CharacterID, FText& OutText, const bool IsSubCoop);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static void GetPalShortDescription(const UObject* WorldContextObject, const FName& CharacterID, FText& outName);
@@ -284,7 +307,19 @@ public:
     static void GetInventoryCategoryName(const UObject* WorldContextObject, EPalPlayerInventoryType inventoryType, FText& outName);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogTotalCaptureCountText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static FText GetGameClearDialogText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogTechnologyText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogPlayTimeText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogMostCapturedPalText(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static int32 GetGameClearDialogLog4Value(const UObject* WorldContextObject);
@@ -299,6 +334,24 @@ public:
     static void GetGameClearDialogLog1Values(const UObject* WorldContextObject, int32& OutCapturedSpeciesCount, int32& OutTotalSpeciesCount);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogFishingCountText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogFastTravelText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogDungeonClearCountText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogDifficultyText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogBaseCampLevelText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetGameClearDialogArenaRankText(const UObject* WorldContextObject);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static void GetFormatedFirstActivatedInfoTextFixedRank(const UObject* WorldContextObject, const FName& CharacterID, int32 Rank, FText& outFormatedText);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
@@ -306,6 +359,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static void GetFilteredUIDisplayBuildObjectList(const UObject* WorldContextObject, const TMap<EPalBuildObjectTypeForUIDisplay, FPalBuildObjectDataSetTypeUIDisplay>& InMap, TMap<EPalBuildObjectTypeForUIDisplay, FPalBuildObjectDataSetTypeUIDisplay>& OutMap);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FText GetFailedToLoadWorldDataText(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static void GetDisplayNickName(const UObject* WorldContextObject, const FName CharacterID, const FName UniqueNPCID, FString& OutNickName);
@@ -338,13 +394,25 @@ public:
     static void GetAdditionalEffectName(const UObject* WorldContextObject, EPalAdditionalEffectType EffectType, FText& outName);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static UPalUserWidget* FindOwningActivatableWidget(const UObject* WorldContextObject, const UWidget* Widget);
+    static FText FormatGroupPassiveEffectValueTags(const UObject* WorldContextObject, const FName& PassiveSkillId, const FText& Text);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
-    static void FilteringWorkSpaceRecipe(const UObject* WorldContextObject, const TArray<FName>& RecipeIDArray, TArray<FName>& OutFilteredArray);
+    static UPalUserWidget* FindOwningActivatableWidget(const UObject* WorldContextObject, const UWidget* Widget);
+    
+    UFUNCTION(BlueprintCallable)
+    static UWidget* FindFocusedWidgetInHierarchy(UUserWidget* RootWidget);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static void FilteringWorkSpaceRecipe(const UObject* WorldContextObject, const UPalMapObjectConcreteModelBase* OwnerConcreteModel, const TArray<FName>& RecipeIDArray, TArray<FName>& OutFilteredArray);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static void FilterEquipPassiveListForDisplay(const UObject* WorldContextObject, const TArray<FName>& passiveList, TArray<FName>& outPassiveList);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
     static float ConvertReviveTimerToUIDisplayRemainReviveTime(const UObject* WorldContextObject, float ReviveTimer, float ReviveSpeedMultiplier);
+    
+    UFUNCTION(BlueprintPure)
+    static FText ConvertNumToTextWithDigitLimit(int64 Num, int32 MaxDigits);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FColor ConvertHexToColor(const FString& HexString);

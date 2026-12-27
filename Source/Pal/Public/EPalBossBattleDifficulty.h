@@ -7,5 +7,6 @@ enum class EPalBossBattleDifficulty : uint8 {
     None,
     Normal,
     Hard,
+    Ultra,
 };
 

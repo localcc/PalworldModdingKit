@@ -28,6 +28,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float CoolDownTimeMinute;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float WorldLoadWaitTimeoutSeconds;
+    
     UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
     double CoolDownTimeSecRemain;
     
@@ -85,6 +88,11 @@ public:
     UFUNCTION(BlueprintCallable)
     bool IsInsideArea(EPalRandomIncidentSpawnerAreaType Area, const ACharacter* pPlayer) const;
     
+private:
+    UFUNCTION(BlueprintCallable)
+    bool IsAroundWorldLoadCompleted();
+    
+public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TMap<EPalRandomIncidentSpawnerAreaType, float> GetAreaRadiusAll() const;
     

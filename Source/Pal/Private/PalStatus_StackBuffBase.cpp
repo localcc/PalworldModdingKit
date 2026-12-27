@@ -9,6 +9,8 @@ UPalStatus_StackBuffBase::UPalStatus_StackBuffBase() {
     this->ResetTimeSeconds = 5.00f;
     this->DecayIntervalSeconds = 1.00f;
     this->bInstantClearOnExpiry = false;
+    this->bUseTimedExpiry = true;
+    this->bCountOwnerCharacterEvents = false;
     this->StackCount = 0;
     this->RemainingTime = 0.00f;
     this->DecayTimer = 0.00f;

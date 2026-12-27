@@ -61,6 +61,11 @@ enum class EPalVisualEffectID : uint8 {
     LifeDrainPower_AttackUp,
     LowGravity,
     PlayerCommonBuff,
+    PassiveDanceStackBuff,
+    PassivePartnerSkillStartBuff,
+    PassiveHealTargetAttackUp,
+    PassiveSurviveFatalPowerUp,
     DebugRefresh,
+    SwimTrail,
 };
 

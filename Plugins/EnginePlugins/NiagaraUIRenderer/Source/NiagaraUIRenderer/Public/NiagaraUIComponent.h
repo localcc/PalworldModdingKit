@@ -7,6 +7,6 @@ UCLASS(Blueprintable, EditInlineNew, ClassGroup=Custom, meta=(BlueprintSpawnable
 class NIAGARAUIRENDERER_API UNiagaraUIComponent : public UNiagaraComponent {
     GENERATED_BODY()
 public:
-    UNiagaraUIComponent();
+    UNiagaraUIComponent(const FObjectInitializer& ObjectInitializer);
 };
 

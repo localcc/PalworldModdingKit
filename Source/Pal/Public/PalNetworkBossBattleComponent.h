@@ -5,6 +5,7 @@
 #include "EPalBossBattleDifficulty.h"
 #include "EPalBossBattleSequenceType.h"
 #include "EPalBossType.h"
+#include "PalBossBattleCutsceneSkip.h"
 #include "PalStageInstanceId.h"
 #include "PalTwoPointMoveData.h"
 #include "PalNetworkBossBattleComponent.generated.h"
@@ -25,7 +26,7 @@ public:
     void RequestBossBattleStart_ToServer(EPalBossType BossType);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
-    void RequestBossBattleStart_ToClient(bool IsSuccess, EPalBossType BossType, const FPalStageInstanceId StageInstanceId, const TArray<APalPlayerCharacter*>& JoinPlayers, bool bShouldSpawnPalBoxForSequence);
+    void RequestBossBattleStart_ToClient(bool IsSuccess, EPalBossType BossType, const FPalStageInstanceId StageInstanceId, const TArray<APalPlayerCharacter*>& JoinPlayers, bool bShouldSpawnPalBoxForSequence, FPalBossBattleCutsceneSkip CutsceneSkip);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void RequestBossBattleInstanceRoot_ToServer(EPalBossType BossType);
@@ -41,6 +42,12 @@ public:
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void NotifyFailedStartArenaByOverConcurrentStageLimitationToClient();
+    
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void NotifyEndingCombatCleanupReady_ToClient(EPalBossType BossType);
+    
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void NotifyEndingCombatCleanupFailed_ToClient(EPalBossType BossType);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void NotifyBossBattleInstanceRoot_ToClient(EPalBossType BossType, APalBossBattleInstanceRoot* BossBattleInstanceRoot);

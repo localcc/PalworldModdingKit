@@ -8,6 +8,7 @@
 class APalCutsceneActor;
 class UAkAudioEvent;
 class UDataLayerAsset;
+class UWorld;
 
 USTRUCT(BlueprintType)
 struct FPalBossBattleStaticInfo {
@@ -21,6 +22,18 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSoftClassPtr<APalCutsceneActor> EndingCutscene;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftObjectPtr<UWorld> EndingStreamingLevel;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float EndingStreamingTimeoutSeconds;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float EndingStreamingReleaseDelaySeconds;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 EndingStreamingMinimumAvailableMiB;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EPalBossBattleDifficulty, FPalBossBattleDifficultyParameter> DifficultyParameter;

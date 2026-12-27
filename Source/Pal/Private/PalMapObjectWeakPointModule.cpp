@@ -10,6 +10,9 @@ UPalMapObjectWeakPointModule::UPalMapObjectWeakPointModule() {
 void UPalMapObjectWeakPointModule::OnRep_WeakPointDirection() {
 }
 
+void UPalMapObjectWeakPointModule::OnRep_Enabled() {
+}
+
 bool UPalMapObjectWeakPointModule::IsRegularDamage(const FPalDamageInfo& DamageInfo) const {
     return false;
 }

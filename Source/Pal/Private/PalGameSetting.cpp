@@ -349,6 +349,8 @@ UPalGameSetting::UPalGameSetting() {
     this->InvadeReturnTime_Minutes = 10;
     this->InvadeStartPoint_BaseCampRadius_Min_cm = 10000;
     this->InvadeStartPoint_BaseCampRadius_Max_cm = 50000;
+    this->InvaderTargetBaseCampRangeMargin = 5000.00f;
+    this->InvaderOutOfRangePlayerHateKeepThreshold = 10.00f;
     this->InvaderPathWaterContinuousDistanceThreshold = 3000.00f;
     this->InvaderPathWaterTotalDistanceThreshold = 5000.00f;
     this->VisitorNPCProbability = 0.50f;
@@ -409,6 +411,7 @@ UPalGameSetting::UPalGameSetting() {
     this->PlayerTeleportTimeoutTime = 60.00f;
     this->PassiveSkillAppendNumWeights.AddDefaulted(5);
     this->bIsStackablePartnerSkillBySameTribe = false;
+    this->FastRegeneInterval = 0.20f;
     this->bIsEggLauncherExplosion = false;
     this->ThrowPalBattleRadius = 1000.00f;
     this->DirectOrderTargetSearchRadius = 2500.00f;
@@ -420,6 +423,7 @@ UPalGameSetting::UPalGameSetting() {
     this->MapObjectConnectAnyPlaceRaycastLength = 10.00f;
     this->ShootingTargetRayCastDistance = 10000.00f;
     this->ShootingTargetRayCastMaxDegree = 30.00f;
+    this->ShootingTargetRayCastMaxDegree_RidePal = 54.00f;
     this->CaptureBallBoundCountMax = 2;
     this->IgnoreFirstCaptureFailedHPRate = 0.30f;
     this->IgnoreFirstCaptureFailedCaptureRate = 0.50f;
@@ -478,11 +482,15 @@ UPalGameSetting::UPalGameSetting() {
     this->MapObjectOutlineByReticleTargetting = 2;
     this->MapObjectOutlineByInteractable = 3;
     this->FoliageExtentsXY = 50.00f;
+    this->WorldTreeWoodDecayLogNotifyDistance = 700.00f;
+    this->WorldTreeOreDecayLogNotifyDistance = 700.00f;
+    this->WorldTreeDecayLogNotifyDelaySeconds = 1.00f;
     this->FoliageChunkSeparateScale = 1;
     this->MapObjectHPDisplayDistance = 1000.00f;
     this->OilrigCannonHPDisplayDistance = 2000.00f;
     this->MapObjectHPDisplayTime = 3.00f;
     this->MapObjectMultiplayModifierDisplayDistance = 500.00f;
+    this->MapObjectLabelDisplayDistance = 1000.00f;
     this->MapObjectMultiplayModifierDisplayTime = 3.00f;
     this->MapObjectGateLockTime = 5.00f;
     this->bDirectObtainFromTreasureBox = false;
@@ -519,6 +527,8 @@ UPalGameSetting::UPalGameSetting() {
     this->Combi_MutationRandomCoefficient = 0.10f;
     this->Combi_MutationMinTalent = 90;
     this->Combi_MutationInitialRank = 3;
+    this->Combi_SpecialMutationRate = 0.10f;
+    this->Combi_SpecialMutationCombiRankThreshold = 140;
     this->BreedingItemEffectDataAsset = NULL;
     this->DebugInfoFont = NULL;
     this->MaxGuildNameLength = 30;
@@ -577,6 +587,8 @@ UPalGameSetting::UPalGameSetting() {
     this->WildlifeSanctuaryFlyingDetectSeconds = 3.00f;
     this->WildWarlikePalMaxBattleLevelDiff = 10;
     this->CutsceneSkipForceStopDelay = 1.00f;
+    this->EndingHumanHeightToRadiusRate = 0.30f;
+    this->FishingDifficultyRateSteps.AddDefaulted(3);
     this->SoundSourceDataTable = NULL;
     this->ExpeditionStrengthSortFunctionsClass = NULL;
 }
@@ -609,6 +621,14 @@ void UPalGameSetting::GetMiningRankDefineData(int32 MiningRank, FPalMiningRankDe
 }
 
 float UPalGameSetting::GetMiningDamageRate(int32 MiningRank) {
+    return 0.0f;
+}
+
+int32 UPalGameSetting::GetFishingDifficultyStepIndexByRate(const float Rate) const {
+    return 0;
+}
+
+float UPalGameSetting::GetFishingDifficultyRateByStepIndex(const int32 StepIndex) const {
     return 0.0f;
 }
 

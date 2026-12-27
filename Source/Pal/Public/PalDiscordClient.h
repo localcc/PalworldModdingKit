@@ -9,6 +9,7 @@
 #include "PalDiscordClientUpdateUserUIDelegateDelegate.h"
 #include "PalDiscordInputDeviceInfo.h"
 #include "PalDiscordJoinWithPasswordDelegateDelegate.h"
+#include "PalOptionVoiceChatSettings.h"
 #include "PalDiscordClient.generated.h"
 
 class APalGameStateInGame;
@@ -81,6 +82,9 @@ public:
     void Unblock(const UDiscordRelationshipHandle* Friend);
     
     UFUNCTION(BlueprintCallable)
+    void StopSocialConnection();
+    
+    UFUNCTION(BlueprintCallable)
     bool SetVoiceChatInputDevice(const FString& DeviceID);
     
     UFUNCTION(BlueprintCallable)
@@ -102,6 +106,9 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnEndedCall();
     
+    UFUNCTION(BlueprintCallable)
+    void OnChangeVoiceChatSettings(const FPalOptionVoiceChatSettings& PrevSettings, const FPalOptionVoiceChatSettings& NewSettings);
+    
 public:
     UFUNCTION(BlueprintCallable)
     void Mute(const UDiscordRelationshipHandle* Friend);
@@ -117,6 +124,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsBlock(const UDiscordRelationshipHandle* Friend) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsAccountLinkStateKnown() const;
     
     UFUNCTION(BlueprintCallable)
     void Invite(const UDiscordRelationshipHandle* Friend);

@@ -4,6 +4,9 @@ UPalMoneyData::UPalMoneyData() {
     this->parentInventoryData = NULL;
 }
 
+void UPalMoneyData::SetCurrentMoney_ForClient(int64 CurrentMoney) {
+}
+
 void UPalMoneyData::RequestCalcMoney() {
 }
 
@@ -20,6 +23,10 @@ void UPalMoneyData::OnLeaveBaseCamp() {
 }
 
 void UPalMoneyData::OnEnterBaseCamp(UPalBaseCampModel* Model) {
+}
+
+bool UPalMoneyData::IsInOptimisticMoneyMode() const {
+    return false;
 }
 
 int64 UPalMoneyData::GetNowMoney() const {

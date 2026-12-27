@@ -18,10 +18,8 @@
 #include "PalOptionWorldSettings.h"
 #include "PalOptionWorldStaticSettings.h"
 #include "PalWorldSubsystem.h"
-#include "Templates/SubclassOf.h"
 #include "PalOptionSubsystem.generated.h"
 
-class APalPlayerCharacter;
 class UDataTable;
 class UObject;
 
@@ -30,6 +28,7 @@ class PAL_API UPalOptionSubsystem : public UPalWorldSubsystem {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeWorldSettingsDelegate, const FPalOptionWorldSettings&, PrevSettings, const FPalOptionWorldSettings&, NewSettings);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeVoiceChatDelegate, const FPalOptionVoiceChatSettings&, PrevSettings, const FPalOptionVoiceChatSettings&, NewSettings);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangeUISettingDelegate, const FPalOptionUISettings&, PrevSettings, const FPalOptionUISettings&, NewSettings);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeScreenRatioDelegate, float, newRatio);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnChangePadDelegate, const FPalOptionPadSettings&, PrevSettings, const FPalOptionPadSettings&, NewSettings);
@@ -65,6 +64,9 @@ public:
     
     UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnChangeCommonSettingsDelegate OnChangeCommonSettingDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnChangeVoiceChatDelegate OnChangeVoiceChatDelegate;
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -126,9 +128,6 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FPalOptionWorldSettinThresholds WorldSettingThreshold;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<APalPlayerCharacter> PalPlayerCharacterClass;
-    
 public:
     UPalOptionSubsystem();
 
@@ -185,12 +184,18 @@ public:
     
 private:
     UFUNCTION(BlueprintCallable)
-    void RefreshBanList();
+    void RefreshBanListPeriodic();
     
     UFUNCTION(BlueprintCallable)
     void OnCompletedGetBanlist(const FString& ResponseBody, bool bResponseOK, int32 ResponseCode);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsFSRSupported() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsFSRFrameGenerationSupported() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsCrossPlayAllowConnectPlatform() const;
     

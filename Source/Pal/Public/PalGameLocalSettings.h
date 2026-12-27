@@ -3,6 +3,7 @@
 #include "UObject/Object.h"
 #include "SceneUtils.h"
 #include "EPalDLSSGMode.h"
+#include "EPalFSRFrameGenerationMode.h"
 #include "EPalGuildNotificationType.h"
 #include "EPalOptionGraphicsLevel.h"
 #include "EPalOptionUpscalingLevel.h"
@@ -48,7 +49,16 @@ public:
     EPalReflexMode ReflexMode;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalOptionUpscalingLevel FSRMode;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EPalFSRFrameGenerationMode FSRFrameGenerationMode;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 GraphicsCommonQuality;
+    
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 SelectedWindowMode;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bAppliedSteamDeckSettings;
@@ -69,7 +79,7 @@ public:
     bool bHideJoinByIPInput;
     
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
-    bool bHasShownFirstLaunchUI;
+    FString LastShownFirstLaunchUIVersion;
     
     UPalGameLocalSettings();
 

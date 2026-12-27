@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "EPalJetpackDeployType.h"
 #include "PalActionMovementModeBase.h"
 #include "PalActionMovementMode_JetpackGlider.generated.h"
 
@@ -26,5 +27,8 @@ protected:
 public:
     UPalActionMovementMode_JetpackGlider();
 
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    EPalJetpackDeployType GetDeployType() const;
+    
 };
 

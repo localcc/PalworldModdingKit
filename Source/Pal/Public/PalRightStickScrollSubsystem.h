@@ -30,7 +30,7 @@ public:
     void SetScrollEnabled(bool bEnabled);
     
     UFUNCTION(BlueprintCallable)
-    void RegisterScrollTarget(UWidget* Target, float SpeedOverride, float NavInputsPerSecondOverride);
+    void RegisterScrollTarget(UWidget* Target, float SpeedOverride, float NavInputsPerSecondOverride, bool bPriority);
     
 };
 

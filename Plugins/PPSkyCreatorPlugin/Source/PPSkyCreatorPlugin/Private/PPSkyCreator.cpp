@@ -7,7 +7,6 @@
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
-#include "Components/VolumetricCloudComponent.h"
 #include "NiagaraComponent.h"
 #include "Net/UnrealNetwork.h"
 
@@ -21,7 +20,8 @@ APPSkyCreator::APPSkyCreator(const FObjectInitializer& ObjectInitializer) : Supe
     this->Billboard = NULL;
     this->Compass = NULL;
     this->SkyAtmosphere = CreateDefaultSubobject<USkyAtmosphereComponent>(TEXT("Sky Atmosphere Component"));
-    this->VolumetricCloud = CreateDefaultSubobject<UVolumetricCloudComponent>(TEXT("Volumetric Cloud Component"));
+    this->bUseVolumetricCloud = false;
+    this->VolumetricCloud = NULL;
     this->SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("Sky Light Component"));
     this->SunLight = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("Sun Light Component"));
     this->MoonLight = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("Moon Light Component"));
@@ -256,16 +256,15 @@ APPSkyCreator::APPSkyCreator(const FObjectInitializer& ObjectInitializer) : Supe
     this->ExposureHistogramLogMax = 4.00f;
     this->ExposureHistogramMinEV100 = -12.00f;
     this->ExposureHistogramMaxEV100 = 20.00f;
-    this->SkyAtmosphere->SetupAttachment(RootComponent);
-    this->VolumetricCloud->SetupAttachment(RootComponent);
-    this->SkyLight->SetupAttachment(RootComponent);
-    this->SunLight->SetupAttachment(RootComponent);
-    this->MoonLight->SetupAttachment(RootComponent);
     this->ExponentialHeightFog->SetupAttachment(RootComponent);
-    this->PostProcess->SetupAttachment(RootComponent);
+    this->MoonLight->SetupAttachment(RootComponent);
     this->OcclusionCapture->SetupAttachment(RootComponent);
-    this->WeatherFX->SetupAttachment(RootComponent);
+    this->PostProcess->SetupAttachment(RootComponent);
+    this->SkyAtmosphere->SetupAttachment(RootComponent);
+    this->SkyLight->SetupAttachment(RootComponent);
     this->SkySphere->SetupAttachment(RootComponent);
+    this->SunLight->SetupAttachment(RootComponent);
+    this->WeatherFX->SetupAttachment(RootComponent);
 }
 
 void APPSkyCreator::UpdateSettingsSequencer() {

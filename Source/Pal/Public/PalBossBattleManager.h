@@ -1,12 +1,11 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "EPalBossBattleCombatResult.h"
 #include "EPalBossBattleDifficulty.h"
 #include "EPalBossType.h"
+#include "EPalDeadType.h"
+#include "PalBossBattleCutsceneSkip.h"
 #include "PalBossBattleStaticInfo.h"
 #include "PalGameWorldDataSaveInterface.h"
 #include "PalWorldSubsystem.h"
@@ -72,6 +71,9 @@ private:
     TMap<EPalBossType, UPalBossBattleInstanceModel*> InstanceModelMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FPalBossBattleCutsceneSkip CutsceneSkipOverride;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TMap<EPalBossType, UPalBossBattleSequencer*> BossBattleSequencerMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -86,6 +88,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void UnloadBossBattle_ServerInternal(EPalBossType BossType);
     
+    UFUNCTION(BlueprintCallable)
+    void SetCutsceneSkipOverride(const FPalBossBattleCutsceneSkip& InOverride);
+    
 private:
     UFUNCTION(BlueprintCallable)
     void OnBossCharacterSpawned(APalCharacter* SpawnedCharacter);
@@ -97,8 +102,17 @@ public:
     UFUNCTION(BlueprintCallable)
     void LoadAsyncBossBattle_ServerInternal(EPalBossType BossType);
     
+    UFUNCTION(BlueprintCallable)
+    void KillPartnerSkillRevivingPlayersForUnrevivableAttack_ServerInternal(const AActor* BossActor);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsLocalPlayerJoinedBossBattle(EPalBossType BossType) const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsFieldBossType(EPalBossType BossType) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    EPalDeadType GetUnrevivableAttackDeadType(const AActor* BossActor, const AActor* Victim) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FTransform GetTopWarpPointTransform(EPalBossType BossType) const;
@@ -122,7 +136,7 @@ public:
     EPalBossType GetHardUnlockTiggerBoss() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    float GetBossHPMultiPlayerRate(int32 JoinedPlayerNum);
+    float GetBossHPMultiPlayerRate(int32 JoinedPlayerNum, EPalBossType BossType, EPalBossBattleDifficulty Difficulty);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetBossDefeatTechPoints(EPalBossType BossType) const;
@@ -145,7 +159,7 @@ public:
     bool CanStartBossBattle(EPalBossType BossType);
     
     UFUNCTION(BlueprintCallable)
-    bool CanEntryHard(EPalBossType BossType, const APalPlayerCharacter* Player) const;
+    bool CanEntryDifficulty(EPalBossType BossType, EPalBossBattleDifficulty Difficulty, const APalPlayerCharacter* Player) const;
     
     UFUNCTION(BlueprintCallable)
     void BossBattleExit(EPalBossType BossType, APalPlayerCharacter* ExitPlayer);

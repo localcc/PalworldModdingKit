@@ -12,6 +12,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalGameModeType GameModeType;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bIsForMovieRender;
+    
 public:
     APalGameModeBase(const FObjectInitializer& ObjectInitializer);
 

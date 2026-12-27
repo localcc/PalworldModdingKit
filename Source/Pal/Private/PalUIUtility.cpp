@@ -13,16 +13,31 @@ TArray<EPalWazaID> UPalUIUtility::SortWazasByElementAndPower(const UObject* Worl
 void UPalUIUtility::SortRelicTypeArrayForUIDisplay(const UObject* WorldContextObject, const TArray<EPalRelicType>& OriginalArray, TArray<EPalRelicType>& OutArray) {
 }
 
+bool UPalUIUtility::ShouldShowSaddleNotRequiredForBaseCampEffectText(const UObject* WorldContextObject, const FName& CharacterID) {
+    return false;
+}
+
 void UPalUIUtility::SetVisibilityHUD(const UObject* WorldContextObject, bool IsVisible) {
 }
 
 void UPalUIUtility::SetNumberToSeparatedTextBlock(const UObject* WorldContextObject, const TArray<int32>& numberArray, TArray<UPalTextBlockBase*>& textBlockArray, float topZeroTextOpacity) {
 }
 
+void UPalUIUtility::SetGameClearRecordChecked(const UObject* WorldContextObject) {
+}
+
 void UPalUIUtility::SetEnableCommonUIInput(const UObject* WorldContextObject, const FName flagName, bool IsEnable) {
 }
 
 void UPalUIUtility::SetCustomSlateNavigation(const UObject* WorldContextObject, const FPalSlateNavigationSetting& NavigationSetting) {
+}
+
+UWidget* UPalUIUtility::SelectFocusableWidget(UWidget* Preferred, UWidget* Fallback) {
+    return NULL;
+}
+
+int32 UPalUIUtility::RoundSliderValueToStep(double Value, int32 Step, int32 Min, int32 Max) {
+    return 0;
 }
 
 void UPalUIUtility::ResetSlateNavigation(const UObject* WorldContextObject) {
@@ -59,6 +74,10 @@ bool UPalUIUtility::IsRightAltDown_ForUI() {
     return false;
 }
 
+bool UPalUIUtility::IsLocalPlayerGameCleared(const UObject* WorldContextObject) {
+    return false;
+}
+
 bool UPalUIUtility::IsLeftShiftDown_ForUI() {
     return false;
 }
@@ -71,6 +90,10 @@ bool UPalUIUtility::IsLeftAltDown_ForUI() {
     return false;
 }
 
+bool UPalUIUtility::IsGameClearRecordChecked(const UObject* WorldContextObject) {
+    return false;
+}
+
 bool UPalUIUtility::IsEnableCommonUIInput(const UObject* WorldContextObject) {
     return false;
 }
@@ -80,6 +103,10 @@ bool UPalUIUtility::IsDefaultPaldeckFilterInfo(const UObject* WorldContextObject
 }
 
 bool UPalUIUtility::IsDefaultCharacterContainerSortInfo(const UObject* WorldContextObject, const FPalCharacterContainerSortInfo& SortInfo) {
+    return false;
+}
+
+bool UPalUIUtility::IsCoopKeyConflictWithInteract(const UObject* WorldContextObject, EPalInteractiveObjectActionType ActionType) {
     return false;
 }
 
@@ -199,7 +226,7 @@ int32 UPalUIUtility::GetPlayerInframeRenderTargetResolution() {
 void UPalUIUtility::GetPassiveSkillName(const UObject* WorldContextObject, const FName& PassiveSkillId, FText& outName) {
 }
 
-void UPalUIUtility::GetPartnerSkillName(const UObject* WorldContextObject, const FName& CharacterID, FText& OutText) {
+void UPalUIUtility::GetPartnerSkillName(const UObject* WorldContextObject, const FName& CharacterID, FText& OutText, const bool IsSubCoop) {
 }
 
 void UPalUIUtility::GetPalShortDescription(const UObject* WorldContextObject, const FName& CharacterID, FText& outName) {
@@ -273,7 +300,23 @@ void UPalUIUtility::GetItemDescription(const UObject* WorldContextObject, const 
 void UPalUIUtility::GetInventoryCategoryName(const UObject* WorldContextObject, EPalPlayerInventoryType inventoryType, FText& outName) {
 }
 
+FText UPalUIUtility::GetGameClearDialogTotalCaptureCountText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
 FText UPalUIUtility::GetGameClearDialogText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogTechnologyText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogPlayTimeText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogMostCapturedPalText(const UObject* WorldContextObject) {
     return FText::GetEmpty();
 }
 
@@ -291,6 +334,30 @@ int32 UPalUIUtility::GetGameClearDialogLog2Value(const UObject* WorldContextObje
 void UPalUIUtility::GetGameClearDialogLog1Values(const UObject* WorldContextObject, int32& OutCapturedSpeciesCount, int32& OutTotalSpeciesCount) {
 }
 
+FText UPalUIUtility::GetGameClearDialogFishingCountText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogFastTravelText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogDungeonClearCountText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogDifficultyText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogBaseCampLevelText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
+FText UPalUIUtility::GetGameClearDialogArenaRankText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
+}
+
 void UPalUIUtility::GetFormatedFirstActivatedInfoTextFixedRank(const UObject* WorldContextObject, const FName& CharacterID, int32 Rank, FText& outFormatedText) {
 }
 
@@ -298,6 +365,10 @@ void UPalUIUtility::GetFormatedFirstActivatedInfoText(const UObject* WorldContex
 }
 
 void UPalUIUtility::GetFilteredUIDisplayBuildObjectList(const UObject* WorldContextObject, const TMap<EPalBuildObjectTypeForUIDisplay, FPalBuildObjectDataSetTypeUIDisplay>& InMap, TMap<EPalBuildObjectTypeForUIDisplay, FPalBuildObjectDataSetTypeUIDisplay>& OutMap) {
+}
+
+FText UPalUIUtility::GetFailedToLoadWorldDataText(const UObject* WorldContextObject) {
+    return FText::GetEmpty();
 }
 
 void UPalUIUtility::GetDisplayNickName(const UObject* WorldContextObject, const FName CharacterID, const FName UniqueNPCID, FString& OutNickName) {
@@ -332,15 +403,30 @@ void UPalUIUtility::GetAllTagFromText(const UObject* WorldContextObject, const F
 void UPalUIUtility::GetAdditionalEffectName(const UObject* WorldContextObject, EPalAdditionalEffectType EffectType, FText& outName) {
 }
 
+FText UPalUIUtility::FormatGroupPassiveEffectValueTags(const UObject* WorldContextObject, const FName& PassiveSkillId, const FText& Text) {
+    return FText::GetEmpty();
+}
+
 UPalUserWidget* UPalUIUtility::FindOwningActivatableWidget(const UObject* WorldContextObject, const UWidget* Widget) {
     return NULL;
 }
 
-void UPalUIUtility::FilteringWorkSpaceRecipe(const UObject* WorldContextObject, const TArray<FName>& RecipeIDArray, TArray<FName>& OutFilteredArray) {
+UWidget* UPalUIUtility::FindFocusedWidgetInHierarchy(UUserWidget* RootWidget) {
+    return NULL;
+}
+
+void UPalUIUtility::FilteringWorkSpaceRecipe(const UObject* WorldContextObject, const UPalMapObjectConcreteModelBase* OwnerConcreteModel, const TArray<FName>& RecipeIDArray, TArray<FName>& OutFilteredArray) {
+}
+
+void UPalUIUtility::FilterEquipPassiveListForDisplay(const UObject* WorldContextObject, const TArray<FName>& passiveList, TArray<FName>& outPassiveList) {
 }
 
 float UPalUIUtility::ConvertReviveTimerToUIDisplayRemainReviveTime(const UObject* WorldContextObject, float ReviveTimer, float ReviveSpeedMultiplier) {
     return 0.0f;
+}
+
+FText UPalUIUtility::ConvertNumToTextWithDigitLimit(int64 Num, int32 MaxDigits) {
+    return FText::GetEmpty();
 }
 
 FColor UPalUIUtility::ConvertHexToColor(const FString& HexString) {

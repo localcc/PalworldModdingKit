@@ -15,5 +15,6 @@ enum class EPalBaseCampModuleType : uint8 {
     PassiveEffect,
     ItemStackInfo,
     RaidDetect,
+    ProductionSupply,
 };
 

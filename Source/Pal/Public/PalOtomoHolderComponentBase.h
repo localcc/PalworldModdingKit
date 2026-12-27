@@ -1,8 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "EPalLogType.h"
 #include "EPalOtomoPalOrderType.h"
@@ -100,6 +98,12 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float DashCryInputThreshold;
+    
+    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<TWeakObjectPtr<UPalIndividualCharacterHandle>> WaitingReviveOtomoHandles;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    bool bWaitingReviveOtomo;
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_CharacterContainer, meta=(AllowPrivateAccess=true))
@@ -267,6 +271,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void LostOtomoByID(FPalInstanceID ID) const;
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsWaitingReviveOtomo() const;
+    
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, BlueprintPure)
     bool IsValidCurrentSelectPalActor();
     
@@ -400,10 +407,13 @@ public:
     void DecrementSelectOtomoID();
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void CoopCallCommand();
+    void CoopCallCommand(const bool IsSubCoop);
     
     UFUNCTION(BlueprintCallable)
     void CompleteInactiveCurrentOtomo();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanStartCombatByDamage() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanRevivePalByPartnerSkill(const APalCharacter* OtomoCharacter) const;
@@ -416,6 +426,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     bool AddOtomoHandleToFreeSlot(UPalIndividualCharacterHandle* Handle);
+    
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void AddLogOtomoTargetDefeat_ToClient(AActor* AttackerOtomo, AActor* DefeatedTarget);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void AddLogOtomoPartnerSkill_Waza_ToClient(AActor* Otomo, EPalLogType PalLogType);

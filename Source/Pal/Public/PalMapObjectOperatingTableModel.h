@@ -4,6 +4,7 @@
 #include "PalNetArchive.h"
 #include "PalMapObjectOperatingTableModel.generated.h"
 
+class APalPlayerCharacter;
 class UPalIndividualCharacterHandle;
 
 UCLASS(Blueprintable)
@@ -27,6 +28,9 @@ private:
 public:
     UFUNCTION(BlueprintCallable)
     void RequestChangePassiveSkill(const UPalIndividualCharacterHandle* targetHandle, int32 skillIndex, FName PassiveSkill);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 CalcOperatingTablePrice(int32 BasePrice, const APalPlayerCharacter* TargetPlayer);
     
 };
 

@@ -19,6 +19,9 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void UnsubscribeLocalPlayerBaseCampItemStackInfoUpdated(const UObject* WorldContextObject, FPalBaseCampItemStackInfoUpdatedDynamicDelegate Delegate);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static bool TryGetLocalPlayerInsideBaseCampId(const UObject* WorldContextObject, FGuid& OutBaseCampId);
+    
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void SubscribeLocalPlayerBaseCampItemStackInfoUpdated(const UObject* WorldContextObject, FPalBaseCampItemStackInfoUpdatedDynamicDelegate Delegate);
     

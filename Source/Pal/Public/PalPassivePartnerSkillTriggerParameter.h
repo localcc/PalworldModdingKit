@@ -7,7 +7,7 @@ USTRUCT(BlueprintType)
 struct FPalPassivePartnerSkillTriggerParameter {
     GENERATED_BODY()
 public:
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TArray<EPalTribeID> TargetTribeIds;
     
     PAL_API FPalPassivePartnerSkillTriggerParameter();

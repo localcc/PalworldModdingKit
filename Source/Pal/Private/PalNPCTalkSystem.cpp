@@ -19,6 +19,10 @@ void UPalNPCTalkSystem::OnEndText(UPalTalkWindowWidgetBase* SelfTalkWidget) {
 void UPalNPCTalkSystem::OnConfirmChoice(UPalTalkWindowWidgetBase* SelfTalkWidget, const FName& ChoiceMsgID, const int32 ChoiceIndex) {
 }
 
+UPalTalkWindowWidgetBase* UPalNPCTalkSystem::GetTalkWidget() const {
+    return NULL;
+}
+
 UPalNPCTalkDynamicParameter* UPalNPCTalkSystem::GetDynamicParameters(const FName& ParameterName) {
     return NULL;
 }

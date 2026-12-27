@@ -59,6 +59,9 @@ void APalPlayerCharacter::SetCharacterMakeInfo_ToAll_Implementation(FPalPlayerDa
 void APalPlayerCharacter::SetCharacterMakeInfo(FPalPlayerDataCharacterMakeInfo& NextInfo, const bool& IgnoreEquip) {
 }
 
+void APalPlayerCharacter::RequestLiftupThrow_ToServer_Implementation(AActor* TargetCharacter) {
+}
+
 void APalPlayerCharacter::PlayIdleAnimation(UAnimMontage* Montage) {
 }
 

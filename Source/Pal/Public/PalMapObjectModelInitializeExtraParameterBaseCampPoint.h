@@ -13,6 +13,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bForRaidBossArea;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float AreaRangeOverride;
+    
     UPalMapObjectModelInitializeExtraParameterBaseCampPoint();
 
 };

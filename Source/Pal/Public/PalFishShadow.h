@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "GameFramework/Actor.h"
 #include "EPalFishBattleBehaviorType.h"
 #include "PalIndividualCharacterSaveParameter.h"
@@ -24,6 +23,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FGuid RequestPlayerUId;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UNiagaraSystem* PendingRareEffect;
     
 public:
     APalFishShadow(const FObjectInitializer& ObjectInitializer);

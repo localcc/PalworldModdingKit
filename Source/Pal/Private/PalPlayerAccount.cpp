@@ -12,6 +12,7 @@ UPalPlayerAccount::UPalPlayerAccount() {
     this->PlayerSkinData = NULL;
     this->QuestManager = NULL;
     this->bIsSelectedInitMapPoint = false;
+    this->bHasUnfinishedOpening = false;
     this->bShouldSaveOnNextTime = false;
     this->PsnAccountId = 0;
     this->PlayerPlatform = EPalPlayerPlatform::None;

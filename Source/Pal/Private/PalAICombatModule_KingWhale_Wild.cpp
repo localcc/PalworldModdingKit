@@ -4,14 +4,17 @@
 UPalAICombatModule_KingWhale_Wild::UPalAICombatModule_KingWhale_Wild() {
     this->BattleEndDistance = 50000.00f;
     this->Phase1_AggroRange = 3000.00f;
+    this->NoActionTimeoutSeconds = 12.00f;
     this->ReturnWazaRange = 10000.00f;
     this->ReturnWazaClass = NULL;
+    this->bForceInterruptWaza = false;
     this->CurrentBattlePhase = EPalKingWhaleBattlePhase::Phase0;
     this->bIsInterruptWaza = false;
     this->LastInterruptHPRate = 1.00f;
     this->VolumeActor = NULL;
     this->bEnableSharedCapture = true;
     this->SharedCaptureRadius = 50000.00f;
+    this->InAirLargeDownHP = 30000.00f;
 }
 
 void UPalAICombatModule_KingWhale_Wild::OnIndividualCreated_ServerInternal(FPalInstanceID CreatedPalInstanceID) {
@@ -34,6 +37,10 @@ FVector UPalAICombatModule_KingWhale_Wild::GetBattleOriginLocation() const {
 
 bool UPalAICombatModule_KingWhale_Wild::FindNextWaza(const FVector CenterLocation, TSubclassOf<UPalActionBase>& OutWaza, EPalWazaID& OutWazaID, bool& IsInterrupt) {
     return false;
+}
+
+AActor* UPalAICombatModule_KingWhale_Wild::FindNearestValidTargetForNoActionTimeout() {
+    return NULL;
 }
 
 

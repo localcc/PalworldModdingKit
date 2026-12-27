@@ -21,6 +21,7 @@
 class AActor;
 class APalCharacter;
 class UObject;
+class UPalPassiveFastRegeneTicker;
 class UPalStatusBase;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
@@ -60,6 +61,9 @@ private:
     
     UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<TWeakObjectPtr<UObject>, FPalPassiveRegeneArrayWrapper> RegenePassiveMap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UPalPassiveFastRegeneTicker* FastRegeneTicker;
     
     UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TMap<EPalPassiveSkillEffectType, TWeakObjectPtr<UObject>> StatusEffectOwnerMap;
@@ -142,6 +146,9 @@ private:
     void OnChangeSkillEffectValue(EPalPassiveSkillEffectType EffectType, float Value);
     
 public:
+    UFUNCTION(BlueprintPure)
+    bool IsPassiveEffectConditionSatisfied(EPalPassiveSkillEffectType EffectType) const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsDisablePassiveSkill() const;
     

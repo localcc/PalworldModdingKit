@@ -2,7 +2,7 @@
 #include "CoreMinimal.h"
 #include "EPalWazaID.generated.h"
 
-UENUM()
+UENUM(meta=(EnableBPTypeIfPalUE))
 enum class EPalWazaID : uint16 {
     None,
     Human_Punch,
@@ -81,11 +81,20 @@ enum class EPalWazaID : uint16 {
     Unique_KingWhale_TidalWave,
     Unique_KingWhale_AquaTornado,
     Unique_KingWhale_TidalBore,
+    Unique_KingWhale_TidalBore_Ultra,
     Unique_KingWhale_SuperTidalBore,
+    Unique_KingWhale_SuperTidalBore_Ultra,
     Unique_KingWhale_WaveTackle,
     Unique_KingWhale_Breaching,
     Unique_KingWhale_Breaching_P3,
     Unique_KingWhale_BaseCampAttack,
+    Unique_KingWhale_HomingBubble_Ultra,
+    Unique_KingWhale_AquaBlade_Ultra,
+    CreepingBubble_Ultra,
+    Unique_KingWhale_Maelstrom_Ultra,
+    Unique_KingWhale_AquaTornado_Ultra,
+    Unique_KingWhale_WaveTackle_Ultra,
+    Unique_KingWhale_Breaching_Ultra,
     Unique_BluePlatypus_Toboggan,
     Unique_TentacleTurtle_HydroSpin,
     Unique_SakuraSaurus_Water_SplashTackle,
@@ -365,6 +374,7 @@ enum class EPalWazaID : uint16 {
     PoseidonOrca_PartnerSkill,
     GrassGolem_PartnerSkill,
     GrassGolem_Dark_PartnerSkill,
+    WorldTreeDragon_PartnerSkill,
     Human_Rolling,
     Weapon_Use,
     Unique_Yakushima_SummonServant,
@@ -395,6 +405,12 @@ enum class EPalWazaID : uint16 {
     Unique_YakushimaBoss002_2_PhantasmalEye,
     Unique_YakushimaBoss002_2_PhantasmalSphere,
     Unique_YakushimaBoss002_2_PhantasmalDeathray,
+    Unique_TowerBoss_Otomo_MeleeCombo,
+    Unique_WorldTreeDragon_ElementBarrier,
+    Unique_ForestBoss_Otomo_MeleeCombo,
+    Unique_SakurajimaBoss_Otomo_MeleeCombo,
+    Unique_VikingBoss_Otomo_MeleeCombo,
+    Unique_SorajimaBoss_Otomo_MeleeCombo,
     MAX,
 };
 

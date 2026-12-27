@@ -16,6 +16,7 @@ enum class EPalAudioBus : uint8 {
     UI_LoadingMute,
     PlayerVoice,
     NPCVoice,
+    CraneGame,
     MAX,
 };
 

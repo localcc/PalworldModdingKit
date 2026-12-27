@@ -12,6 +12,8 @@ enum class EPalMapObjectOperationResult : uint8 {
     FailedInDungeon,
     FailedOverflowBaseCampNumInGuild,
     FailedOverflowBaseCampNumInWorld,
+    FailedExceedMaxNumInBaseCamp,
+    FailedExceedMaxNumInBaseCamp_Expedition,
     FailedTooNearOtherBaseCampArea,
     FailedOtherGuildBaseCampArea,
     FailedOtherGuildBaseCampAreaPaint,
@@ -40,7 +42,6 @@ enum class EPalMapObjectOperationResult : uint8 {
     FailNotAvailableBaseCampBelongTo,
     FailNotFoundBaseCampBelongTo,
     FailSpawnNotFoundBaseCampBelongTo,
-    FailedExceedMaxNumInBaseCamp,
     FailedNotExistsItemProviderPlaceOn,
     FailedNotFoundModel,
     FailedNotBuildObject,
@@ -64,6 +65,8 @@ enum class EPalMapObjectOperationResult : uint8 {
     FailedNoGuildPermission,
     FailedServerValidationFloating,
     FailedNoBlueprintItem,
+    FailedMissingPlayerBuildingPendingReservation,
+    FailedExceedMaxBuildingNumPerPlayer,
     Success,
 };
 

@@ -18,6 +18,9 @@ void UPalLoginManager::OnConfirmAlert_NetworkRequired(bool bSuccess) {
 void UPalLoginManager::OnConfirmAlert_Login(bool bSuccess) {
 }
 
+void UPalLoginManager::OnConfirmAlert_EpicOwnership(bool bSuccess) {
+}
+
 void UPalLoginManager::OnConfirmAlert_EOSLogin(bool bSuccess) {
 }
 

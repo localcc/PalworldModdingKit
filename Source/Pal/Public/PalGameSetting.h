@@ -1,10 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "EPalArenaRank.h"
 #include "EPalBaseCampItemContainerType.h"
@@ -23,6 +19,7 @@
 #include "EPalStatusID.h"
 #include "EPalSupportedPlatformType.h"
 #include "EPalUIRewardDisplayType.h"
+#include "EPalWazaID.h"
 #include "EPalWeaponType.h"
 #include "EPalWorkAssignableCheckResult.h"
 #include "EPalWorkSuitability.h"
@@ -32,9 +29,9 @@
 #include "PalClinicHygieneStarLevelRange.h"
 #include "PalDataTableRowName_ItemData.h"
 #include "PalDataTableRowName_MapObjectData.h"
+#include "PalDataTableRowName_PalHumanData.h"
 #include "PalDataTableRowName_PalMonsterData.h"
 #include "PalDataTableRowName_RecipeTechnologyData.h"
-#include "PalDebugOtomoPalInfo.h"
 #include "PalDeforestRankDefineData.h"
 #include "PalDungeonMarkerPointSpawnParameter.h"
 #include "PalEggRankInfo.h"
@@ -44,9 +41,11 @@
 #include "PalMiningRankDefineData.h"
 #include "PalNavigationUpdateFrequencySetting.h"
 #include "PalOptimizeParameter.h"
+#include "PalOtomoPalSpawnInfo.h"
 #include "PalPassiveSkillEffectItemTypeInfo.h"
 #include "PalPickingItemSetting.h"
 #include "PalRarePalSetting.h"
+#include "PalSpecialMutationExtraCandidate.h"
 #include "PalWorkAssignDefineDataStaticSetting.h"
 #include "PalWorkSuitabilityCollectionDefineData.h"
 #include "PalWorkSuitabilityDefineData.h"
@@ -147,6 +146,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float WazaReselectTimeoutSeconds;
+    
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
+    TMap<EPalWazaID, int32> WazaSelectPowerOverrideMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float PlayerHPRateFromRespawn;
@@ -698,7 +700,7 @@ public:
     int32 CaptureBonusExpTableAdvanceCountPerNormalBossFirstDefeat;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TArray<FPalDebugOtomoPalInfo> NewGameOtomoPalSet;
+    TArray<FPalOtomoPalSpawnInfo> NewGameOtomoPalSet;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<FName, int32> NewGameInventoryItemSet;
@@ -1280,6 +1282,12 @@ public:
     int32 InvadeStartPoint_BaseCampRadius_Max_cm;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float InvaderTargetBaseCampRangeMargin;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float InvaderOutOfRangePlayerHateKeepThreshold;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float InvaderPathWaterContinuousDistanceThreshold;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -1484,6 +1492,9 @@ public:
     bool bIsStackablePartnerSkillBySameTribe;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float FastRegeneInterval;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsEggLauncherExplosion;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -1515,6 +1526,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float ShootingTargetRayCastMaxDegree;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ShootingTargetRayCastMaxDegree_RidePal;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<float> CaptureJudgeRateArray;
@@ -1718,6 +1732,15 @@ public:
     float FoliageExtentsXY;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float WorldTreeWoodDecayLogNotifyDistance;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float WorldTreeOreDecayLogNotifyDistance;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float WorldTreeDecayLogNotifyDelaySeconds;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 FoliageChunkSeparateScale;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -1731,6 +1754,12 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float MapObjectMultiplayModifierDisplayDistance;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MapObjectLabelDisplayDistance;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FVector MapObjectLabelDisplayOffset;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float MapObjectMultiplayModifierDisplayTime;
@@ -1881,6 +1910,15 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     uint8 Combi_MutationInitialRank;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float Combi_SpecialMutationRate;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 Combi_SpecialMutationCombiRankThreshold;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalSpecialMutationExtraCandidate> Combi_SpecialMutationExtraCandidates;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     UPalBreedingItemEffectDataAsset* BreedingItemEffectDataAsset;
@@ -2084,7 +2122,22 @@ public:
     TArray<FPalDataTableRowName_PalMonsterData> EndingExcludeCharacterIDs;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FString> EndingExcludeCharacterIDPrefixes;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalDataTableRowName_PalHumanData> EndingRestNPCCharacterIDs;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPalDataTableRowName_PalHumanData> EndingAlwaysRestCharacterIDs;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float EndingHumanHeightToRadiusRate;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TArray<FString> SkippedAchievementIdsOnPS5;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<float> FishingDifficultyRateSteps;
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -2124,6 +2177,12 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetMiningDamageRate(int32 MiningRank);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetFishingDifficultyStepIndexByRate(const float Rate) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetFishingDifficultyRateByStepIndex(const int32 StepIndex) const;
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, BlueprintPure)
     float GetEnemyMarkScale(const FVector& targetPosition, const FVector& selfPosition);

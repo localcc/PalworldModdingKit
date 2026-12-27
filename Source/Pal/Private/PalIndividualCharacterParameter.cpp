@@ -11,6 +11,7 @@ UPalIndividualCharacterParameter::UPalIndividualCharacterParameter() {
     this->PalReviveSpeedMultiplier = 1.00f;
     this->bNeedResetShieldHP = false;
     this->bIsWorldTreeAuraPal = false;
+    this->bIsTransientWazaOverride = false;
     this->IsWaitResponseWordFiltering = false;
     this->EquipItemContainer = NULL;
     this->LastExpUpdateType = EPalExpCalcType::None;
@@ -22,6 +23,9 @@ UPalIndividualCharacterParameter::UPalIndividualCharacterParameter() {
 
 bool UPalIndividualCharacterParameter::TryFindEatItem(const FPalContainerId& ContainerId, int32& SlotIndex) {
     return false;
+}
+
+void UPalIndividualCharacterParameter::TogglePartnerSkillSealed() {
 }
 
 void UPalIndividualCharacterParameter::StoreIndividualActorInfoToSaveParameter() {
@@ -37,6 +41,9 @@ void UPalIndividualCharacterParameter::SetWorkSuitabilityAddRank(EPalWorkSuitabi
 }
 
 void UPalIndividualCharacterParameter::SetUncapturable(bool bInUncapturable) {
+}
+
+void UPalIndividualCharacterParameter::SetTransientEquipWazaOverride(const TArray<EPalWazaID>& WazaList) {
 }
 
 void UPalIndividualCharacterParameter::SetStatusPoint(FName StatusName, int32 Point) {
@@ -67,6 +74,9 @@ void UPalIndividualCharacterParameter::SetPhaseHPLimitArray(const TArray<float>&
 }
 
 void UPalIndividualCharacterParameter::SetParts(UPalIndividualCharacterParameter* InParentParameter, bool InRedirectDamage) {
+}
+
+void UPalIndividualCharacterParameter::SetPartnerSkillSealed(bool bSealed) {
 }
 
 void UPalIndividualCharacterParameter::SetOverrideLevel(int32 OverrideLevel) {
@@ -132,6 +142,9 @@ void UPalIndividualCharacterParameter::RecuperateInMedicalBed() {
 void UPalIndividualCharacterParameter::PartyPalMealInventoryFood() {
 }
 
+void UPalIndividualCharacterParameter::OnRep_TransientEquipWazaOverride() {
+}
+
 void UPalIndividualCharacterParameter::OnRep_SaveParameter() {
 }
 
@@ -142,6 +155,9 @@ void UPalIndividualCharacterParameter::OnRep_IndividualId() {
 }
 
 void UPalIndividualCharacterParameter::OnRep_IndividualActor() {
+}
+
+void UPalIndividualCharacterParameter::OnRemoveSavedStatus(const UPalStatusComponent* StatusComponent, EPalStatusID StatusID) {
 }
 
 void UPalIndividualCharacterParameter::OnReceivedWordFilteringResult(const FString& ResponseBody, bool bResponseOK, int32 ResponseCode) {
@@ -197,6 +213,10 @@ bool UPalIndividualCharacterParameter::IsPhaseHPLimitValid() const {
 }
 
 bool UPalIndividualCharacterParameter::IsParts() const {
+    return false;
+}
+
+bool UPalIndividualCharacterParameter::IsPartnerSkillSealed() const {
     return false;
 }
 
@@ -292,6 +312,10 @@ bool UPalIndividualCharacterParameter::HasWorkSuitability(const EPalWorkSuitabil
     return false;
 }
 
+bool UPalIndividualCharacterParameter::HasTransientEquipWazaOverride() const {
+    return false;
+}
+
 bool UPalIndividualCharacterParameter::HasMasteredWaza(EPalWazaID WazaID) {
     return false;
 }
@@ -300,8 +324,20 @@ bool UPalIndividualCharacterParameter::HasGenusCategory(EPalGenusCategoryType Ca
     return false;
 }
 
+bool UPalIndividualCharacterParameter::HasFunnelPartnerSkill() {
+    return false;
+}
+
+bool UPalIndividualCharacterParameter::HasAnyWorkSuitability() const {
+    return false;
+}
+
 int32 UPalIndividualCharacterParameter::GetWorkSuitabilityRankWithCharacterRank(const EPalWorkSuitability WorkSuitability) const {
     return 0;
+}
+
+TMap<EPalWorkSuitability, int32> UPalIndividualCharacterParameter::GetWorkSuitabilityRanksWithCharacterRankUnClamped() const {
+    return TMap<EPalWorkSuitability, int32>();
 }
 
 TMap<EPalWorkSuitability, int32> UPalIndividualCharacterParameter::GetWorkSuitabilityRanksWithCharacterRank() const {
@@ -373,6 +409,10 @@ FFixedPoint64 UPalIndividualCharacterParameter::GetShieldMaxHP() {
 
 FFixedPoint64 UPalIndividualCharacterParameter::GetShieldHP() {
     return FFixedPoint64{};
+}
+
+FGuid UPalIndividualCharacterParameter::GetSecurityPoliceTargetPlayerId() const {
+    return FGuid{};
 }
 
 FPalIndividualCharacterSaveParameter UPalIndividualCharacterParameter::GetSaveParameter() const {
@@ -707,7 +747,13 @@ void UPalIndividualCharacterParameter::DecrementUnusedStatusPoint() {
 void UPalIndividualCharacterParameter::DecreaseShieldHPByDamage(int32 Damage) {
 }
 
+void UPalIndividualCharacterParameter::ClearTransientEquipWazaOverride() {
+}
+
 void UPalIndividualCharacterParameter::ClearEquipWaza() {
+}
+
+void UPalIndividualCharacterParameter::CleanupOnRevive() {
 }
 
 bool UPalIndividualCharacterParameter::CanTargetFromAI() const {
@@ -743,6 +789,8 @@ void UPalIndividualCharacterParameter::GetLifetimeReplicatedProps(TArray<FLifeti
     DOREPLIFETIME(UPalIndividualCharacterParameter, bIsInRaidArea);
     DOREPLIFETIME(UPalIndividualCharacterParameter, PalReviveSpeedMultiplier);
     DOREPLIFETIME(UPalIndividualCharacterParameter, SaveParameter);
+    DOREPLIFETIME(UPalIndividualCharacterParameter, TransientEquipWazaOverride);
+    DOREPLIFETIME(UPalIndividualCharacterParameter, bIsTransientWazaOverride);
     DOREPLIFETIME(UPalIndividualCharacterParameter, EquipItemContainer);
     DOREPLIFETIME(UPalIndividualCharacterParameter, BaseCampId);
     DOREPLIFETIME(UPalIndividualCharacterParameter, LastExpUpdateType);

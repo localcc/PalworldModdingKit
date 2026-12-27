@@ -9,5 +9,6 @@ enum class EPalPlayerPlatform : uint8 {
     Xbox,
     Mac,
     PS5,
+    Epic,
 };
 

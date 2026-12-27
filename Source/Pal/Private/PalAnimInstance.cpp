@@ -37,6 +37,8 @@ void UPalAnimInstance::ReplaceNextReservedMontage(FReserveMontage Montage) {
 void UPalAnimInstance::ReplaceCurrentReservedMontage(FReserveMontage Montage) {
 }
 
+void UPalAnimInstance::ReleaseUseUpperBodyOnlyWhileRidingFlagAfterBlendOut(FName flagName) {
+}
 void UPalAnimInstance::OnMontageEndedCallback(UAnimMontage* Montage, bool bInterrupted) {
 }
 

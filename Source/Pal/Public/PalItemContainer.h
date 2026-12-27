@@ -5,6 +5,7 @@
 #include "PalContainerBase.h"
 #include "PalItemContainerBelongInfo.h"
 #include "PalItemContainerFilter.h"
+#include "PalItemContainerFilterSettings.h"
 #include "PalItemPermission.h"
 #include "PalItemContainer.generated.h"
 
@@ -37,7 +38,7 @@ protected:
     FFloatContainer CorruptionMultiplierContainer;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_FilterPreference, meta=(AllowPrivateAccess=true))
-    FPalItemContainerFilter FilterPreference;
+    FPalItemContainerFilterSettings FilterSettings;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FPalItemContainerBelongInfo BelongInfo;
@@ -81,6 +82,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetItemStackCount(const FName StaticItemId) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FPalItemContainerFilterSettings GetFilterSettings() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FPalItemContainerFilter GetFilterPreference() const;

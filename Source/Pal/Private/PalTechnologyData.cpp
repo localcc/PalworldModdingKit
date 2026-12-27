@@ -46,6 +46,10 @@ bool UPalTechnologyData::IsUnlockableRecipeTechnology(const FName& technologyNam
     return false;
 }
 
+bool UPalTechnologyData::IsTowerBossUltraRequirementSatisfied(const EPalBossType& BossType) const {
+    return false;
+}
+
 bool UPalTechnologyData::IsTowerBossRequirementSatisfied(const EPalBossType& BossType) const {
     return false;
 }

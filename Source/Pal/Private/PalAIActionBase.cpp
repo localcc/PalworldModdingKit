@@ -8,6 +8,7 @@ UPalAIActionBase::UPalAIActionBase() {
     this->bRejectUnwalkableNonLinkPath = false;
     this->UnwalkablePathRejectZTolerance = 80.00f;
     this->UnwalkablePathMaxValidationDistance = 800.00f;
+    this->bAcceptLocationGoalWithinNavStepHeight = false;
 }
 
 void UPalAIActionBase::SetWalkSpeedByMaxSpeed_ForAIAction(const float MaxSpeed, const EPalMovementSpeedType DefaultMoveSpeedType) {
@@ -48,6 +49,10 @@ EAIRequestPriority::Type UPalAIActionBase::GetRequestPriority_Implementation() c
 }
 
 APalAIController* UPalAIActionBase::GetPalAIController() const {
+    return NULL;
+}
+
+UPalDamageReactionComponent* UPalAIActionBase::GetOwnerDamageReaction() const {
     return NULL;
 }
 

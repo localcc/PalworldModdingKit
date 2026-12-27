@@ -38,6 +38,10 @@ int32 UPalItemContainer::GetItemStackCount(const FName StaticItemId) const {
     return 0;
 }
 
+FPalItemContainerFilterSettings UPalItemContainer::GetFilterSettings() const {
+    return FPalItemContainerFilterSettings{};
+}
+
 FPalItemContainerFilter UPalItemContainer::GetFilterPreference() const {
     return FPalItemContainerFilter{};
 }
@@ -56,7 +60,7 @@ void UPalItemContainer::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
     DOREPLIFETIME(UPalItemContainer, ItemSlotArray);
     DOREPLIFETIME(UPalItemContainer, Permission);
     DOREPLIFETIME(UPalItemContainer, CorruptionMultiplier);
-    DOREPLIFETIME(UPalItemContainer, FilterPreference);
+    DOREPLIFETIME(UPalItemContainer, FilterSettings);
 }
 
 

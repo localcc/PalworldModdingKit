@@ -53,6 +53,10 @@ int32 UPalUIProductSettingModel::GetProductNum() const {
 void UPalUIProductSettingModel::DecreaseProductNum() {
 }
 
+double UPalUIProductSettingModel::CalcWorkAmountManMonth() const {
+    return 0.0;
+}
+
 float UPalUIProductSettingModel::CalcWorkAmount() const {
     return 0.0f;
 }

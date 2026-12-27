@@ -12,10 +12,12 @@
 class UPalItemContainer;
 class UPalMapObjectEnergyModule;
 class UPalMapObjectMultiProductModel;
+class UPalMapObjectWorkeeModule;
 class UPalMultiProductModeDataAsset;
 class UPalUIMapObjectProductItemStatusIndicatorModel;
 class UPalUserWidgetOverlayUI;
 class UPalWorkBase;
+class UPalWorkProgress;
 
 UCLASS(Blueprintable)
 class PAL_API UPalMapObjectMultiProductModel : public UPalMapObjectConcreteModelBase, public IPalWorkProgressWorkableCheckInterface, public IPalWorkProgressWorkSpeedInterface {
@@ -87,11 +89,20 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnUpdateContainerContent(UPalItemContainer* Container);
     
+    UFUNCTION(BlueprintCallable)
+    void OnStatusUIModelWorkProgressReflected(UPalWorkProgress* WorkProgress);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnStatusUIModelAssignedCharacterUpdated(UPalWorkBase* Work);
+    
 protected:
     UFUNCTION(BlueprintCallable)
     void OnRep_CurrentProductId();
     
 private:
+    UFUNCTION(BlueprintCallable)
+    void OnReadyStatusHUDWork(UPalMapObjectWorkeeModule* Module, UPalWorkBase* Work);
+    
     UFUNCTION(BlueprintCallable)
     void OnFinishWorkInServer(UPalWorkBase* Work);
     

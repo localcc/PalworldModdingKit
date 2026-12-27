@@ -2,7 +2,6 @@
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
 #include "PalMapObjectConcreteModelBase.h"
-#include "Templates/SubclassOf.h"
 #include "PalMapObjectBaseCampPoint.generated.h"
 
 class UPalUserWidgetOverlayUI;
@@ -12,10 +11,10 @@ class PAL_API UPalMapObjectBaseCampPoint : public UPalMapObjectConcreteModelBase
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UPalUserWidgetOverlayUI> PalBoxWiget;
+    TSoftClassPtr<UPalUserWidgetOverlayUI> PalBoxWiget;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TSubclassOf<UPalUserWidgetOverlayUI> CampTaskWiget;
+    TSoftClassPtr<UPalUserWidgetOverlayUI> CampTaskWiget;
     
 private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
@@ -32,6 +31,9 @@ public:
 private:
     UFUNCTION(BlueprintCallable)
     void OnReceiveConfirmSurrenderRaidBossAreaResult(const bool bResult);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnReceiveConfirmSurrenderBossBattleResult(const bool bResult);
     
     UFUNCTION(BlueprintCallable)
     void OnReceiveConfirmExitRaidBossAreaResult(const bool bResult);

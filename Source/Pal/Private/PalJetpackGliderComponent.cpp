@@ -56,6 +56,10 @@ bool UPalJetpackGliderComponent::IsJetpackFiring() const {
     return false;
 }
 
+bool UPalJetpackGliderComponent::IsJetpackDeployedWithFuel() const {
+    return false;
+}
+
 bool UPalJetpackGliderComponent::IsEquipJetpackGlider() const {
     return false;
 }
@@ -65,6 +69,10 @@ bool UPalJetpackGliderComponent::IsBoostingReplicated() const {
 }
 
 bool UPalJetpackGliderComponent::IsBoosting() const {
+    return false;
+}
+
+bool UPalJetpackGliderComponent::HasAvailableFuel() const {
     return false;
 }
 

@@ -48,6 +48,9 @@ void APalAIController::SetActiveAI(bool Active) {
 void APalAIController::RPCDummy_Implementation() {
 }
 
+void APalAIController::RequestCombatReevaluationOnRevive() {
+}
+
 TEnumAsByte<EPathFollowingRequestResult::Type> APalAIController::PalMoveToLocation(const FVector& Dest, float AcceptanceRadius, bool bStopOnOverlap, bool bUsePathfinding, bool bProjectDestinationToNavigation, bool bCanStrafe, TSubclassOf<UNavigationQueryFilter> FilterClass, bool bAllowPartialPaths) {
     return EPathFollowingRequestResult::Failed;
 }
@@ -125,6 +128,10 @@ UPalHate* APalAIController::GetHateSystem() {
     return NULL;
 }
 
+bool APalAIController::GetCurrentMovePartialPathEnd(FVector& OutEndLocation) const {
+    return false;
+}
+
 UPalAIActionComponent* APalAIController::GetAIActionComponent() {
     return NULL;
 }
@@ -138,6 +145,9 @@ bool APalAIController::FindNearestNavmeshPointFromSelf(FVector& OutLocation) {
 }
 
 void APalAIController::DeleteSelfDeadBody() {
+}
+
+void APalAIController::DelayActivateAI(float DelayTime) {
 }
 
 void APalAIController::CreatePalBlackboard() {

@@ -14,6 +14,9 @@ public:
     float AffectSanityRate;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float AdditionalHealingRate;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UPalAIActionBaseCampInUsingAmusement> AIActionClass;
     
     UPalMapObjectAmusementParameterComponent(const FObjectInitializer& ObjectInitializer);

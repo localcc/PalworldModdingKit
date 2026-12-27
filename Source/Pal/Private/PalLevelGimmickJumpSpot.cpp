@@ -7,6 +7,8 @@ APalLevelGimmickJumpSpot::APalLevelGimmickJumpSpot(const FObjectInitializer& Obj
     this->bPlayJumpPrepareMontage = false;
     this->JumpFowardVelocity = 0.00f;
     this->JumpZVelocity = 0.00f;
+    this->PassThroughFloorComponentTag = TEXT("PassThroughFloor");
+    this->bCorrectLaunchToLandingPoint = false;
     this->Root = (USceneComponent*)RootComponent;
 }
 

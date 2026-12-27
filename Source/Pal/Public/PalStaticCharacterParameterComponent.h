@@ -1,9 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "Chaos/ChaosEngineInterface.h"
 #include "EPalAIActionType.h"
@@ -26,11 +23,13 @@
 #include "EPalWazaID.h"
 #include "FootStampInfo.h"
 #include "PalDataTableRowName_MapObjectData.h"
+#include "PalHeadFxOffsets.h"
 #include "PalRandomRestInfo.h"
 #include "PalStaticCharacterInfo_ElectricAction.h"
 #include "PalStaticCharacterInfo_Lean.h"
 #include "PalStaticCharacterInfo_SleepOnSide.h"
 #include "PalStaticCharacterInfo_SpawnItem.h"
+#include "PalStaticCharacterInfo_SwimTrail.h"
 #include "PalStaticCharacterInfo_WaterEffect.h"
 #include "ShooterSpringCameraParameter.h"
 #include "Templates/SubclassOf.h"
@@ -103,23 +102,26 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bFadeSleepOnSide;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalWazaID, TSoftClassPtr<UPalActionBase>> WazaActionDeclarationMap;
-    
-    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+
+    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalWazaID, TSubclassOf<UPalActionBase>> WazaActionInstancedMap;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, Transient, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalWazaID, FFloatInterval> OverrideWazaRangeMap;
-    
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<FName, EPalWazaID> NameToWazaIDConvertMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsWazaAdjustPitchDisable;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     EPalWazaID OverrideCommonWazaID;
+    
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
+    EPalWazaID OtomoCommonWazaID;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsMimicablePal;
@@ -161,10 +163,16 @@ public:
     FName HeadBoneName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FPalHeadFxOffsets HeadFxOffsets;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName PhysicsBodyRootName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FName ToolAttachBoneName;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FName LaserAimSocketName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVector2D HPGaugeUIOffset;
@@ -311,6 +319,9 @@ public:
     TMap<EPalWaterEffectType, FPalStaticCharacterInfo_WaterEffect> WaterEffectMap;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FPalStaticCharacterInfo_SwimTrail SwimTrail;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalFacialEyeType InWaterFacialEyeType;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -368,7 +379,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetSpawnedCharacterType(EPalSpawnedCharacterType SpawnedType);
     
-    UFUNCTION()
+    UFUNCTION(meta=(EnableBPCallableIfPalUE))
     void LoadWazaActionClass(EPalWazaID WazaID);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -430,6 +441,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UAnimMontage* FindMontange(const EPalActionType ActionType, bool& bExist) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UAnimMontage* FindDisabledElectricActionMontage() const;
     
 };
 

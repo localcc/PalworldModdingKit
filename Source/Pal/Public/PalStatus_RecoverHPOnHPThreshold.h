@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "EPalDeadType.h"
 #include "EPalVisualEffectID.h"
 #include "FixedPoint64.h"
 #include "PalPassiveSkillEffect.h"
@@ -33,6 +34,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     int32 LastPrevHP;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    EPalDeadType LastDeadType;
+    
 public:
     UPalStatus_RecoverHPOnHPThreshold();
 
@@ -43,7 +47,7 @@ protected:
     void OnUpdateHP(FFixedPoint64 nowHP, FFixedPoint64 nowMaxHP);
     
     UFUNCTION(BlueprintCallable)
-    void OnRawDamageHP(int32 RawDamage, int32 PrevHP);
+    void OnRawDamageHP(int32 RawDamage, int32 PrevHP, EPalDeadType DeadType);
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     void BP_OnRecoverHPVfxTrigger();

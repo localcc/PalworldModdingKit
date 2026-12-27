@@ -5,7 +5,6 @@
 #include "Widgets/Input/IVirtualKeyboardEntry.h"
 #include "Types/SlateEnums.h"
 #include "Styling/SlateTypes.h"
-#include "Styling/SlateTypes.h"
 #include "Components/TextWidgetTypes.h"
 #include "Components/Widget.h"
 #include "PalMultiLineEditableTextBox.generated.h"
@@ -35,8 +34,14 @@ public:
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool AllowContextMenu;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bPassDPadToNavigation;
+    
     UPROPERTY(AdvancedDisplay, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVirtualKeyboardOptions VirtualKeyboardOptions;
+    
+    UPROPERTY(AdvancedDisplay, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EVirtualKeyboardTrigger VirtualKeyboardTrigger;
     
     UPROPERTY(AdvancedDisplay, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EVirtualKeyboardDismissAction VirtualKeyboardDismissAction;
@@ -54,6 +59,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetText(FText InText);
+    
+    UFUNCTION(BlueprintCallable)
+    void SetPassDPadToNavigation(bool bInPassDPadToNavigation);
     
     UFUNCTION(BlueprintCallable)
     void SetIsReadOnly(bool bReadOnly);

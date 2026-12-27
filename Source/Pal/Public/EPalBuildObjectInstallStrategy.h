@@ -34,5 +34,7 @@ enum class EPalBuildObjectInstallStrategy : uint8 {
     Undefined,
     SlopedRoofCornerReverse,
     GroundOnly,
+    DiagonalFence,
+    WaterSurface,
 };
 

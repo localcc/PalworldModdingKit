@@ -47,6 +47,9 @@ void UPalActionComponent::OnOwnerEndPlay(AActor* Actor, TEnumAsByte<EEndPlayReas
 void UPalActionComponent::OnCompleteCharacter(APalCharacter* InCharacter) {
 }
 
+void UPalActionComponent::OnChangeActiveCharacter(bool bInIsActive) {
+}
+
 bool UPalActionComponent::IsReservedActionClass(TSubclassOf<UPalActionBase> actionClass) const {
     return false;
 }
@@ -71,6 +74,9 @@ TSubclassOf<AActor> UPalActionComponent::GetActionTool(EPalActionType ActionType
     return NULL;
 }
 
+void UPalActionComponent::EndActionByServer_ToALL_Implementation(FGuid ActionID) {
+}
+
 void UPalActionComponent::CancelQueuedWazaActions_ToServer_Implementation() {
 }
 
@@ -90,6 +96,12 @@ void UPalActionComponent::CancelAllAction() {
 }
 
 void UPalActionComponent::CancelActionByType(EPalActionType Type) {
+}
+
+void UPalActionComponent::CancelActionAfterBegin_ToALL_Implementation(FGuid ActionID) {
+}
+
+void UPalActionComponent::CancelActionAfterBegin(UPalActionBase* action) {
 }
 
 void UPalActionComponent::CancelAction_ToServer_Implementation(int32 ID, FGuid ActionID) {

@@ -42,6 +42,9 @@ public:
     static UPalCutsceneComponent* GetLocalCutsceneComponent(const UObject* WorldContextObject);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    static float GetEndingPlacementRadius(const APalCharacter* Character, FName CharacterID);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static APalCutsceneActor* GetCutsceneActorFromPlayer(ULevelSequencePlayer* Player);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))

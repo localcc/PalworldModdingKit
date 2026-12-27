@@ -1,8 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerInput.h"
-#include "GameFramework/PlayerInput.h"
-#include "GameFramework/PlayerInput.h"
 #include "InputCoreTypes.h"
 #include "EPalKeyConfigAxisFilterType.h"
 #include "EPalKeyConfigCategory.h"
@@ -10,7 +8,7 @@
 #include "PalKeyConfigSettings.h"
 #include "PalPlayerInput.generated.h"
 
-UCLASS(Blueprintable, NonTransient)
+UCLASS(Blueprintable, MinimalAPI, NonTransient)
 class UPalPlayerInput : public UPlayerInput {
     GENERATED_BODY()
 public:

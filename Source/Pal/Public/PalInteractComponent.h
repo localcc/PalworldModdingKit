@@ -51,7 +51,7 @@ public:
     void TerminateInteract();
     
     UFUNCTION(BlueprintCallable)
-    void StartTriggerInteract(EPalInteractiveObjectActionType ActionType, bool IsToggle);
+    void StartTriggerInteract(EPalInteractiveObjectActionType ActionType, bool IsToggle, bool bSkipAnimation);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void SetEnableInteractByFlagName(const FName& flagName, const bool bEnable, const bool bTerminateInteractIfDisable);
@@ -81,6 +81,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void EndTriggerInteract(EPalInteractiveObjectActionType ActionType);
+    
+    UFUNCTION(BlueprintCallable)
+    void CancelCurrentInteract();
     
 };
 

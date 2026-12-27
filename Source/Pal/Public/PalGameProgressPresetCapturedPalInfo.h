@@ -1,6 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "PalDebugOtomoPalInfo.h"
+#include "PalOtomoPalSpawnInfo.h"
 #include "PalGameProgressPresetCapturedPalInfo.generated.h"
 
 USTRUCT(BlueprintType)
@@ -8,7 +8,7 @@ struct FPalGameProgressPresetCapturedPalInfo {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FPalDebugOtomoPalInfo PalInfo;
+    FPalOtomoPalSpawnInfo PalInfo;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 Count;

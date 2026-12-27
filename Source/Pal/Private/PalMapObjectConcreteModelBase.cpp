@@ -42,6 +42,10 @@ UPalMapObjectSwitchModule* UPalMapObjectConcreteModelBase::GetSwitchModule() con
     return NULL;
 }
 
+UPalMapObjectProductionSupplySourceModule* UPalMapObjectConcreteModelBase::GetProductionSupplySourceModule() const {
+    return NULL;
+}
+
 UPalMapObjectPasswordLockModule* UPalMapObjectConcreteModelBase::GetPasswordLockModule() const {
     return NULL;
 }
@@ -91,6 +95,14 @@ FGuid UPalMapObjectConcreteModelBase::GetBaseCampIdBelongTo() const {
 
 APalMapObject* UPalMapObjectConcreteModelBase::GetActor() const {
     return NULL;
+}
+
+bool UPalMapObjectConcreteModelBase::CanOpenChestSettingMenu() const {
+    return false;
+}
+
+bool UPalMapObjectConcreteModelBase::CanEditCustomNameInChestSetting() const {
+    return false;
 }
 
 void UPalMapObjectConcreteModelBase::CallOrRegisterOnReadyModule(const EPalMapObjectConcreteModelModuleType ModuleType, FPalMapObjectModuleDelegate Delegate) {

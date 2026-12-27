@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "EPalWazaID.h"
 #include "NetworkActorSpawnParameters.h"
@@ -65,7 +64,7 @@ private:
     void OmCreateIndividualID_ServerInternal(FPalIndividualCharacterSaveParameter InitParameter, FPalInstanceID ID, FGuid Guid);
     
 public:
-    UFUNCTION(NetMulticast, Reliable)
+    UFUNCTION(NetMulticast, Reliable, meta=(EnableBPCallableIfPalUE))
     void NotifyAddedMasteredWaza_ToAll(const FPalInstanceID& ID, EPalWazaID WazaID);
     
 private:

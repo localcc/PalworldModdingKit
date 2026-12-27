@@ -230,6 +230,9 @@ public:
     FPalPlayerRecordDataRepInfoArrayThreadSafe_BoolVal UnlockedWorldMapFlags;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    FPalPlayerRecordDataRepInfoArrayThreadSafe_BoolVal EverOwnedNonBossVariantCharacterIdFlags;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     FThreadSafeInt32 MutationCount;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))

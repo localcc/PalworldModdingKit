@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "AITypes.h"
-#include "AITypes.h"
 #include "Actions/PawnAction_BlueprintBase.h"
 #include "EPalAIActionCategory.h"
 #include "EPalMovementSpeedType.h"
@@ -18,6 +17,7 @@ class UPalAIActionBase;
 class UPalAIActionComponent;
 class UPalActionComponent;
 class UPalCharacterParameterComponent;
+class UPalDamageReactionComponent;
 class UPawnAction;
 class UPawnActionsComponent;
 
@@ -48,6 +48,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float UnwalkablePathMaxValidationDistance;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bAcceptLocationGoalWithinNavStepHeight;
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnActionDelegate OnStartActionDelegate;
@@ -101,6 +104,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     APalAIController* GetPalAIController() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    UPalDamageReactionComponent* GetOwnerDamageReaction() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UPawnActionsComponent* GetOwnerComponent();

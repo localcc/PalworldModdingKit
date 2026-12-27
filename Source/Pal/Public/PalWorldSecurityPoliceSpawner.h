@@ -78,6 +78,9 @@ private:
     float RespawnCheckTime;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float RespawnCooldownTime;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float RespawnRadius;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -112,6 +115,9 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float DiscoveryCrouchMultiplier;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float PoliceSightLostGraceTime;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float CombatHeliSpawnHeight;
@@ -187,6 +193,9 @@ private:
 public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void OnInitialize();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsSpawnedPolice(UPalIndividualCharacterHandle* PoliceHandle) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsRespawn() const;

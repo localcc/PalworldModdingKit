@@ -1,15 +1,17 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "EPalTribeID.h"
 #include "PalBuildObjectCharacterTeamMissionPerformanceStartCharacterData.generated.h"
 
 USTRUCT(BlueprintType)
 struct FPalBuildObjectCharacterTeamMissionPerformanceStartCharacterData {
     GENERATED_BODY()
 public:
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
-    EPalTribeID TribeId;
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FName CharacterID;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FName SkinName;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FVector SkeletalMeshScale;

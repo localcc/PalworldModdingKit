@@ -8,6 +8,7 @@ UPalArenaInstanceModel::UPalArenaInstanceModel() {
     this->SoloModeRank = EPalArenaRank::Bronze;
     this->SoloNPCSpawner = NULL;
     this->ReservedDataLayerAsset = NULL;
+    this->bSoloRematchPending = false;
     this->InBattleTime = 0;
 }
 

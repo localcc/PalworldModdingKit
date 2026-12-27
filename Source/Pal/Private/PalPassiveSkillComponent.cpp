@@ -2,6 +2,7 @@
 #include "Net/UnrealNetwork.h"
 
 UPalPassiveSkillComponent::UPalPassiveSkillComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->FastRegeneTicker = NULL;
 }
 
 void UPalPassiveSkillComponent::SetupSkillFromSelf(UObject* OwnerObject, const TArray<FName>& skillList) {
@@ -47,6 +48,10 @@ void UPalPassiveSkillComponent::OnClearSkillEffectWithOwner(EPalPassiveSkillEffe
 }
 
 void UPalPassiveSkillComponent::OnChangeSkillEffectValue(EPalPassiveSkillEffectType EffectType, float Value) {
+}
+
+bool UPalPassiveSkillComponent::IsPassiveEffectConditionSatisfied(EPalPassiveSkillEffectType EffectType) const {
+    return false;
 }
 
 bool UPalPassiveSkillComponent::IsDisablePassiveSkill() const {

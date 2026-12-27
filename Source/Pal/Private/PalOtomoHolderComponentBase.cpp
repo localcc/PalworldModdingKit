@@ -10,6 +10,7 @@ UPalOtomoHolderComponentBase::UPalOtomoHolderComponentBase(const FObjectInitiali
     this->DashCryEmoState = TEXT("Normal");
     this->DashCryCT = 2.00f;
     this->DashCryInputThreshold = 1.00f;
+    this->bWaitingReviveOtomo = false;
     this->CharacterContainer = NULL;
     this->bIsDisableDespawnCharacter = false;
     this->bDisableDeadReturnOtomo = false;
@@ -143,6 +144,10 @@ void UPalOtomoHolderComponentBase::LostOtomoByID_ToClient_Implementation(FPalIns
 void UPalOtomoHolderComponentBase::LostOtomoByID(FPalInstanceID ID) const {
 }
 
+bool UPalOtomoHolderComponentBase::IsWaitingReviveOtomo() const {
+    return false;
+}
+
 
 
 
@@ -257,6 +262,10 @@ void UPalOtomoHolderComponentBase::DecrementSelectOtomoID() {
 void UPalOtomoHolderComponentBase::CompleteInactiveCurrentOtomo() {
 }
 
+bool UPalOtomoHolderComponentBase::CanStartCombatByDamage() const {
+    return false;
+}
+
 bool UPalOtomoHolderComponentBase::CanRevivePalByPartnerSkill(const APalCharacter* OtomoCharacter) const {
     return false;
 }
@@ -267,6 +276,9 @@ void UPalOtomoHolderComponentBase::AddSphereRecoveryLog_ToClient_Implementation(
 
 bool UPalOtomoHolderComponentBase::AddOtomoHandleToFreeSlot(UPalIndividualCharacterHandle* Handle) {
     return false;
+}
+
+void UPalOtomoHolderComponentBase::AddLogOtomoTargetDefeat_ToClient_Implementation(AActor* AttackerOtomo, AActor* DefeatedTarget) {
 }
 
 void UPalOtomoHolderComponentBase::AddLogOtomoPartnerSkill_Waza_ToClient_Implementation(AActor* Otomo, EPalLogType PalLogType) {
@@ -292,6 +304,7 @@ void UPalOtomoHolderComponentBase::GetLifetimeReplicatedProps(TArray<FLifetimePr
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
     DOREPLIFETIME(UPalOtomoHolderComponentBase, OtomoOrder);
+    DOREPLIFETIME(UPalOtomoHolderComponentBase, bWaitingReviveOtomo);
     DOREPLIFETIME(UPalOtomoHolderComponentBase, CharacterContainer);
 }
 

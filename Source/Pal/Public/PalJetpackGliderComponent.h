@@ -13,6 +13,8 @@ class PAL_API UPalJetpackGliderComponent : public UActorComponent {
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnStartJetpackGliding);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnJetpackFuelRecoveryCompleted);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnJetpackBoostFuelEmpty);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnJetpackBoostChanged, bool, bIsBoosting);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnEndJetpackGliding);
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -23,6 +25,12 @@ public:
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnJetpackFuelRecoveryCompleted OnJetpackFuelRecoveryCompletedDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnJetpackBoostChanged OnJetpackBoostChangedDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnJetpackBoostFuelEmpty OnJetpackBoostFuelEmptyDelegate;
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -97,6 +105,9 @@ public:
     bool IsJetpackFiring() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsJetpackDeployedWithFuel() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsEquipJetpackGlider() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -104,6 +115,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsBoosting() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool HasAvailableFuel() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetFuelDisplayPercentage() const;

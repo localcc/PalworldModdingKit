@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "CommonInputModeTypes.h"
 #include "UObject/NoExportTypes.h"
 #include "GameFramework/HUD.h"
 #include "GameplayTagContainer.h"
@@ -15,6 +16,7 @@
 #include "Templates/SubclassOf.h"
 #include "PalHUDInGame.generated.h"
 
+class APalGameStateInGame;
 class UAkAudioEvent;
 class UPalHUDDispatchParameterBase;
 class UPalSoundPlayer;
@@ -50,6 +52,9 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
     TArray<UPalUserWidgetStackableUI*> StackableUIWidgets;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UPalUserWidgetStackableUI* CutsceneOverlayWidget;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     UPalUILiftSlotModel* LiftSlotModel;
     
@@ -83,6 +88,12 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EPalItemTypeA, TSoftClassPtr<UPalUserWidgetStackableUI>> UseItemUIClassMap_ItemTypeA;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftClassPtr<UPalUserWidgetStackableUI> UseItemUIClass_TargetSelect;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftClassPtr<UPalUserWidgetStackableUI> UseItemUIClass_TargetSelectInBaseCamp;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     TMap<FPalDataTableRowName_ItemData, TSubclassOf<UPalUserWidgetStackableUI>> LoadedUseItemUIClassMap_Unique;
     
@@ -101,6 +112,21 @@ private:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<FGameplayTag, FFlagContainer> LayerHideFlagMap;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UPalUserWidget> TrialTimerWidgetClass;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<UUserWidget> TrialEndSplashWidgetClass;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UPalUserWidget* TrialTimerWidget;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UUserWidget* TrialEndSplashWidget;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    APalGameStateInGame* BoundTrialGameState;
     
 public:
     APalHUDInGame(const FObjectInitializer& ObjectInitializer);
@@ -125,7 +151,16 @@ public:
     UFUNCTION(BlueprintCallable)
     FGuid PushWidgetStackableUI(TSubclassOf<UPalUserWidgetStackableUI> WidgetClass, UPalHUDDispatchParameterBase* Parameter);
     
+    UFUNCTION(BlueprintCallable)
+    FGuid PushCutsceneOverlayUI(TSubclassOf<UPalUserWidgetStackableUI> WidgetClass, UPalHUDDispatchParameterBase* Parameter);
+    
 private:
+    UFUNCTION(BlueprintCallable)
+    void OnKeyConfigChanged();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnEndTrialGame();
+    
     UFUNCTION(BlueprintCallable)
     void OnApplicationActivationStateChanged(bool bIsFocused);
     
@@ -162,6 +197,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void CloseHUDWidget(UPalUserWidget* Widget);
+    
+    UFUNCTION(BlueprintCallable)
+    void CloseCutsceneOverlayUI();
     
 protected:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)

@@ -17,6 +17,12 @@ protected:
     UAkAudioEvent* CloseAkEvent;
     
 public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bIgnoreOnPreGarbageCollect;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bAllowMultipleInstances;
+    
     UPalUserWidgetStackableUI();
 protected:
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)

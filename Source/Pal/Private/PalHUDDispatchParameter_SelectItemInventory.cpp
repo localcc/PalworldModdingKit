@@ -1,6 +1,7 @@
 #include "PalHUDDispatchParameter_SelectItemInventory.h"
 
 UPalHUDDispatchParameter_SelectItemInventory::UPalHUDDispatchParameter_SelectItemInventory() {
+    this->showInventoryTypes.AddDefaulted(1);
     this->shouldSelectNum = false;
     this->TargetCharacter = NULL;
 }

@@ -58,6 +58,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static int32 GetSaveParameterValue_RankUpExp(const FPalIndividualCharacterSaveParameter& SaveParameter);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static TMap<EPalWorkSuitability, int32> GetSaveParameterValue_RankBasedWorkSuitabilityBonuses(const UObject* WorldContextObject, const FPalIndividualCharacterSaveParameter& SaveParameter, const TMap<EPalWorkSuitability, int32>& BaseWorkSuitabilityRankMap);
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static int32 GetSaveParameterValue_Rank_HP(const FPalIndividualCharacterSaveParameter& SaveParameter);
     
@@ -97,7 +100,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static float GetSaveParameterValue_MaxFullStomach(const FPalIndividualCharacterSaveParameter& SaveParameter);
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     static TArray<EPalWazaID> GetSaveParameterValue_MasteredWaza(const FPalIndividualCharacterSaveParameter& SaveParameter);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -108,6 +111,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool GetSaveParameterValue_IsPlayer(const FPalIndividualCharacterSaveParameter& SaveParameter);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool GetSaveParameterValue_IsPartnerSkillSealed(const FPalIndividualCharacterSaveParameter& SaveParameter);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool GetSaveParameterValue_IsFavoritePal(const FPalIndividualCharacterSaveParameter& SaveParameter);
@@ -130,10 +136,10 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static int32 GetSaveParameterValue_FavoriteIndexl(const FPalIndividualCharacterSaveParameter& SaveParameter);
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     static int64 GetSaveParameterValue_Exp(const FPalIndividualCharacterSaveParameter& SaveParameter);
-    
-    UFUNCTION(BlueprintPure)
+
+    UFUNCTION(BlueprintPure, meta=(EnableBPCallableIfPalUE))
     static TArray<EPalWazaID> GetSaveParameterValue_EquipWaza(const FPalIndividualCharacterSaveParameter& SaveParameter);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

@@ -20,6 +20,10 @@ bool USpreadSheetImpoter::IsExistNewRecord() const {
     return false;
 }
 
+USpreadSheetImpoter* USpreadSheetImpoter::GetRequestOAuth(const FName sheetId, const FName sheetName, bool bAutoAuthenticate) {
+    return NULL;
+}
+
 USpreadSheetImpoter* USpreadSheetImpoter::GetRequest(const FName sheetId, const FName sheetName, const FName Key) {
     return NULL;
 }

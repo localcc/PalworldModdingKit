@@ -1,8 +1,8 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
+#include "Engine/EngineTypes.h"
 #include "Engine/HitResult.h"
 #include "Chaos/ChaosEngineInterface.h"
 #include "EPalAdditionalEffectType.h"
@@ -56,6 +56,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     bool bIsDisableSummonWeapon;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    bool bIsDisableDyingCountdown;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FFixedPoint64 LeanBackPoint;
@@ -137,6 +140,9 @@ public:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool IsStun;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool IsRagdollGetupAomukeOrLeft;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool IsEnableSpeedCollision;
@@ -246,7 +252,7 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FPalCharacterParameter_Work Work;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_WorkAssignId, meta=(AllowPrivateAccess=true))
     FPalWorkAssignHandleId WorkAssignId;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
@@ -319,6 +325,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
     bool IsImmortality;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    bool bIsHPFixed;
+    
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool IsMimicryMode;
     
@@ -368,6 +377,9 @@ private:
     void SetReticleTarget_ToServer(AActor* Actor);
     
 public:
+    UFUNCTION(BlueprintCallable)
+    void SetRagdollGetupAomukeOrLeft(bool IsAomukeOrLeft);
+    
     UFUNCTION(BlueprintCallable)
     void SetPlayerLastPreFTLocation(const FVector& Location);
     
@@ -453,9 +465,19 @@ public:
     UFUNCTION(BlueprintCallable)
     void RemoveTrapLegHold(AActor* TrapActor);
     
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void RecordRescueStarted(const AActor* Rescuer);
+    
 private:
     UFUNCTION(BlueprintCallable)
+    void OnTrapActorEndPlay(AActor* TrapActor, TEnumAsByte<EEndPlayReason::Type> EndPlayReason);
+    
+    UFUNCTION(BlueprintCallable)
     void OnSlipDamage(const FPalDamageResult& DamageResult);
+    
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_WorkAssignId();
     
 protected:
     UFUNCTION(BlueprintCallable)
@@ -493,6 +515,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsStatusHitActive(const FPalStatusHit& StatusHit);
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsRespawnedWaitTeleport() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsPlayersOtomo() const;
@@ -543,6 +568,9 @@ public:
     bool IsDisableSummonWeapon() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsDisableDyingCountdown() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsDead() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -583,6 +611,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     AActor* GetReticleTargetActor();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetRagdollGetupAomukeOrLeft() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetRadius() const;

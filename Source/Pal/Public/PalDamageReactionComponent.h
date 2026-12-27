@@ -7,6 +7,7 @@
 #include "EPalDamageAnimationReactionType.h"
 #include "EPalDeadType.h"
 #include "EPalWazaID.h"
+#include "FlagContainer.h"
 #include "PalDamageInfo.h"
 #include "PalDamageRactionInfo.h"
 #include "PalDamageResult.h"
@@ -92,6 +93,9 @@ private:
     TArray<float> LargeDownAbleHPRate;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<float> UsedLargeDownAbleHPRate;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool DisableLargeDown;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -106,6 +110,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FPalDeadInfo LastDeadInfo;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FFlagContainer AdditiveDamageMotionDisableFlag;
+    
 public:
     UPalDamageReactionComponent(const FObjectInitializer& ObjectInitializer);
 
@@ -113,7 +120,10 @@ public:
     void SlipDamageAndBlowWhenDead(int32 Damage, FVector Velocity);
     
     UFUNCTION(BlueprintCallable)
-    void SlipDamage(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, bool ClearShield);
+    void SlipDamage_ForSelfPlayer(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, AActor* Causer);
+    
+    UFUNCTION(BlueprintCallable)
+    void SlipDamage(int32 Damage, bool ShieldIgnore, EPalDeadType DeadType, bool ClearShield, AActor* Causer);
     
 private:
     UFUNCTION(BlueprintCallable)
@@ -122,6 +132,9 @@ private:
 public:
     UFUNCTION(BlueprintCallable)
     void SetDisableLargeDown();
+    
+    UFUNCTION(BlueprintCallable)
+    void SetAddDamageDisableFlag(FName flagName, bool bIsDisable);
     
 private:
     UFUNCTION(BlueprintCallable)
@@ -157,21 +170,25 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsIgnoreElementStatus(EPalAdditionalEffectType Effect);
     
-private:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool HasRevivePalPartnerSkill(const EPalDeadType DeadType) const;
     
-public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FPalInstanceID GetLastAttackerInstanceID();
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetAddDamageDisableFlag() const;
+    
+    UFUNCTION(BlueprintCallable)
+    void ForceDyingIgnoreProtection(EPalDeadType DeadType);
     
 private:
     UFUNCTION(BlueprintCallable)
     void ForceDamageDelegateForCaptureBall(AActor* Attacker);
     
 public:
-    UFUNCTION(BlueprintCallable)
-    void DeathDamage_ForSelfDestruct(FVector Velocity, EPalWazaID WazaID);
+    UFUNCTION(meta = (EnableBPCallableIfPalUE))
+    bool DeathDamage_ForSelfDestruct(FVector Velocity, EPalWazaID WazaID);
     
 private:
     UFUNCTION(BlueprintCallable, BlueprintPure)

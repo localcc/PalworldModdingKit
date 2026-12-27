@@ -9,7 +9,7 @@ void UPalNetworkBossBattleComponent::UnlockAchievement_ToClient_Implementation(E
 void UPalNetworkBossBattleComponent::RequestBossBattleStart_ToServer_Implementation(EPalBossType BossType) {
 }
 
-void UPalNetworkBossBattleComponent::RequestBossBattleStart_ToClient_Implementation(bool IsSuccess, EPalBossType BossType, const FPalStageInstanceId StageInstanceId, const TArray<APalPlayerCharacter*>& JoinPlayers, bool bShouldSpawnPalBoxForSequence) {
+void UPalNetworkBossBattleComponent::RequestBossBattleStart_ToClient_Implementation(bool IsSuccess, EPalBossType BossType, const FPalStageInstanceId StageInstanceId, const TArray<APalPlayerCharacter*>& JoinPlayers, bool bShouldSpawnPalBoxForSequence, FPalBossBattleCutsceneSkip CutsceneSkip) {
 }
 
 void UPalNetworkBossBattleComponent::RequestBossBattleInstanceRoot_ToServer_Implementation(EPalBossType BossType) {
@@ -25,6 +25,12 @@ void UPalNetworkBossBattleComponent::NotifyWaterGimmickMove_ToClient_Implementat
 }
 
 void UPalNetworkBossBattleComponent::NotifyFailedStartArenaByOverConcurrentStageLimitationToClient_Implementation() {
+}
+
+void UPalNetworkBossBattleComponent::NotifyEndingCombatCleanupReady_ToClient_Implementation(EPalBossType BossType) {
+}
+
+void UPalNetworkBossBattleComponent::NotifyEndingCombatCleanupFailed_ToClient_Implementation(EPalBossType BossType) {
 }
 
 void UPalNetworkBossBattleComponent::NotifyBossBattleInstanceRoot_ToClient_Implementation(EPalBossType BossType, APalBossBattleInstanceRoot* BossBattleInstanceRoot) {

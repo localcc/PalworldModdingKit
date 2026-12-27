@@ -8,12 +8,16 @@ UPalMapObjectRecyclerModel::UPalMapObjectRecyclerModel() {
     this->bCanWork = false;
     this->BoostItemContainer = NULL;
     this->RelicItemContainer = NULL;
+    this->CachedRecycleBoostBuffDuration = 0.00f;
 }
 
 void UPalMapObjectRecyclerModel::SetSwitchState_ServerInternal(const int32 RequestPlayerId, bool bOn) {
 }
 
 void UPalMapObjectRecyclerModel::RequestSortRecyclerContainer_ServerInternal(const int32 RequestPlayerId) {
+}
+
+void UPalMapObjectRecyclerModel::RequestFillRelicInput_ServerInternal(const int32 RequestPlayerId, bool bIncludeBaseCamp) {
 }
 
 void UPalMapObjectRecyclerModel::OnUpdateRelicContainerContent_ServerInternal(UPalItemContainer* Container) {
@@ -41,6 +45,9 @@ void UPalMapObjectRecyclerModel::OnRep_RecycleBoostBuffRemainingTime() {
 }
 
 void UPalMapObjectRecyclerModel::OnRep_CurrentRelicItemId() {
+}
+
+void UPalMapObjectRecyclerModel::OnRep_CachedRecycleBoostBuffDuration() {
 }
 
 void UPalMapObjectRecyclerModel::OnRep_BoostItemContainer() {
@@ -105,6 +112,7 @@ void UPalMapObjectRecyclerModel::GetLifetimeReplicatedProps(TArray<FLifetimeProp
     DOREPLIFETIME(UPalMapObjectRecyclerModel, bCanWork);
     DOREPLIFETIME(UPalMapObjectRecyclerModel, BoostItemContainer);
     DOREPLIFETIME(UPalMapObjectRecyclerModel, RelicItemContainer);
+    DOREPLIFETIME(UPalMapObjectRecyclerModel, CachedRecycleBoostBuffDuration);
 }
 
 

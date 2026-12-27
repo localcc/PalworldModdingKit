@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Engine/EngineTypes.h"
 #include "EPalBattleBGMType.h"
 #include "EPalBossBattleDifficulty.h"
@@ -14,7 +13,6 @@
 #include "PalDamageResult.h"
 #include "PalDeadInfo.h"
 #include "PalDyingEndInfo.h"
-#include "PalInflictDamageNotifyInterface.h"
 #include "PalInstanceID.h"
 #include "PalInteractiveObjectIndicatorInterface.h"
 #include "PalPlayerDataCharacterMakeInfo.h"
@@ -41,8 +39,8 @@ class UPalPlayerGenderChanger;
 class UPalShooterComponent;
 class USkeletalMeshComponent;
 
-UCLASS(Blueprintable)
-class APalPlayerCharacter : public APalCharacter, public IPalInteractiveObjectIndicatorInterface, public IPalInflictDamageNotifyInterface {
+UCLASS(Blueprintable, MinimalAPI)
+class APalPlayerCharacter : public APalCharacter, public IPalInteractiveObjectIndicatorInterface {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnToggleSleepPlayerBedDelegate, bool, IsSleep);
@@ -55,11 +53,10 @@ public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnNoArenaEntryDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnLiftupCampPalDelegate, APalCharacter*, LiftingPal);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnInsufficientPalStaminaDelegate);
-    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInflictDamageDelegate, const FPalDamageResult&, DamageResult);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnForceUpdataWarningLoupeDelegate, APalCharacter*, TargetCharacter, bool, AlwaysDisplay);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnForceUpdataHPGaugeUIDelegate, APalCharacter*, TargetCharacter);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnFlightRestrictionApplied);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnEndLiftCampPalDelegate);
-    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDefeatCharacterDelegate, const FPalDeadInfo&, DeadInfo);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnCombatStartUIActionDelegate);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCombatRankDownDelegate, EPalPlayerBattleFinishType, FinishType);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCharacterMakeInfoUpdateDelegate, FPalPlayerDataCharacterMakeInfo, MakeInfo);
@@ -168,13 +165,10 @@ public:
     FOnForceUpdataWarningLoupeDelegate OnWarningLoupeActWarning;
     
     UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnInflictDamageDelegate OnInflictDamageDelegate;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    FOnDefeatCharacterDelegate OnDefeatCharacterDelegate;
-    
-    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnSwimBuffAppliedToPlayerOtomo OnSwimBuffAppliedToPlayerOtomo;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintCallable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnFlightRestrictionApplied OnFlightRestrictionApplied;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FName LastInsideRegionNameID;
@@ -256,6 +250,9 @@ public:
     
     UFUNCTION(BlueprintCallable)
     void SetCharacterMakeInfo(FPalPlayerDataCharacterMakeInfo& NextInfo, const bool& IgnoreEquip);
+    
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void RequestLiftupThrow_ToServer(AActor* TargetCharacter);
     
     UFUNCTION(BlueprintCallable)
     void PlayIdleAnimation(UAnimMontage* Montage);

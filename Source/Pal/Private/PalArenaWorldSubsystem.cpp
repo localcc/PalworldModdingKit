@@ -4,6 +4,7 @@ UPalArenaWorldSubsystem::UPalArenaWorldSubsystem() {
     this->ArenaSequencerClass = NULL;
     this->ArenaSpectateSequencerClass = NULL;
     this->InBattleTime = 600;
+    this->SoloRematchDialogTimeoutSec = 60.00f;
     this->SoloNPCPresetTable = NULL;
     this->SoloRewadTable = NULL;
     this->SoloNPCSpawnerClass = NULL;
@@ -40,10 +41,17 @@ void UPalArenaWorldSubsystem::RequestCancelEntryArena(APalPlayerCharacter* Cance
 void UPalArenaWorldSubsystem::OnSoloNPCSpawned(APalArenaSoloNPCSpawner* Spawner) {
 }
 
+void UPalArenaWorldSubsystem::OnReturnToFieldFromStage_ClientInternal() {
+}
+
 void UPalArenaWorldSubsystem::OnChangeBattleEndTime_ServerInternal(FDateTime BattleEndTime) {
 }
 
 void UPalArenaWorldSubsystem::OnArenaStartReady(const FPalArenaSequencerInitializeParameter& InitParam) {
+}
+
+float UPalArenaWorldSubsystem::GetSoloRematchDialogTimeoutSec() const {
+    return 0.0f;
 }
 
 TArray<FPalArenaSoloClearItemInfo> UPalArenaWorldSubsystem::GetSoloClearReward(EPalArenaRank Rank, bool bIsFirstClear) {

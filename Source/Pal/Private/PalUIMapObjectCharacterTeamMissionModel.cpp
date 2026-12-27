@@ -43,10 +43,16 @@ void UPalUIMapObjectCharacterTeamMissionModel::OnReplicatedAssignedInfo(UPalMapO
 void UPalUIMapObjectCharacterTeamMissionModel::OnPreReplicatedRemoveAssignedInfo(const FPalMapObjectCharacterTeamMissionIndividualRepInfo& RepInfo) {
 }
 
+void UPalUIMapObjectCharacterTeamMissionModel::OnPostReplicatedReceiveAssignedInfo(UPalMapObjectCharacterTeamMissionAssignedInfo* AssignedInfo) {
+}
+
 void UPalUIMapObjectCharacterTeamMissionModel::OnPostReplicatedChangeAssignedInfo(const FPalMapObjectCharacterTeamMissionIndividualRepInfo& RepInfo) {
 }
 
 void UPalUIMapObjectCharacterTeamMissionModel::OnPostReplicatedAddAssignedInfo(const FPalMapObjectCharacterTeamMissionIndividualRepInfo& RepInfo) {
+}
+
+void UPalUIMapObjectCharacterTeamMissionModel::OnCompletedNickNameFilter(UPalWordFilterWaiter* Waiter, const FString& FilteredString) {
 }
 
 void UPalUIMapObjectCharacterTeamMissionModel::OnChangedTargetMission(UPalMapObjectCharacterTeamMissionModel* OwnerConcreteModel) {

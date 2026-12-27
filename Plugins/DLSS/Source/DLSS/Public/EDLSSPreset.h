@@ -12,5 +12,14 @@ enum class EDLSSPreset : uint8 {
     E,
     F,
     G,
+    H,
+    I,
+    J,
+    K,
+    L,
+    M,
+    N,
+    O,
+    MAX,
 };
 

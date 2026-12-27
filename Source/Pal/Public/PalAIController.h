@@ -3,8 +3,6 @@
 #include "AIController.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "Engine/EngineTypes.h"
 #include "Engine/EngineTypes.h"
 #include "EPalAsyncMoveStatus.h"
 #include "EPalCharacterImportanceType.h"
@@ -104,6 +102,9 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     FTimerHandle InactiveAIEventTimer;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FTimerHandle DelayActivateAITimer;
+    
 public:
     APalAIController(const FObjectInitializer& ObjectInitializer);
 
@@ -134,6 +135,9 @@ public:
     
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void RPCDummy();
+    
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void RequestCombatReevaluationOnRevive();
     
     UFUNCTION(BlueprintCallable)
     TEnumAsByte<EPathFollowingRequestResult::Type> PalMoveToLocation(const FVector& Dest, float AcceptanceRadius, bool bStopOnOverlap, bool bUsePathfinding, bool bProjectDestinationToNavigation, bool bCanStrafe, TSubclassOf<UNavigationQueryFilter> FilterClass, bool bAllowPartialPaths);
@@ -178,7 +182,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsExistPathForLocation_ForBP(const FVector Location, const float AcceptanceRadius) const;
     
-    UFUNCTION(BlueprintPure)
+    UFUNCTION(BlueprintPure, meta = (EnableBPCallableIfPalUE))
     bool IsActiveSkillCooldownFinished(const EPalWazaID WazaID) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
@@ -209,6 +213,9 @@ public:
     UPalHate* GetHateSystem();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool GetCurrentMovePartialPathEnd(FVector& OutEndLocation) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalAIActionComponent* GetAIActionComponent();
     
     UFUNCTION(BlueprintCallable)
@@ -220,6 +227,10 @@ public:
 private:
     UFUNCTION(BlueprintCallable)
     void DeleteSelfDeadBody();
+    
+public:
+    UFUNCTION(BlueprintCallable)
+    void DelayActivateAI(float DelayTime);
     
 protected:
     UFUNCTION(BlueprintCallable)

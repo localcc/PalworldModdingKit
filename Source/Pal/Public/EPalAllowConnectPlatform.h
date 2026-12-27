@@ -8,5 +8,6 @@ enum class EPalAllowConnectPlatform : uint8 {
     Xbox,
     Mac,
     PS5,
+    Epic,
 };
 

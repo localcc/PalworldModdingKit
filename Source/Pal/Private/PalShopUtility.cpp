@@ -30,7 +30,7 @@ float UPalShopUtility::CalcPalSellPriceBuffRate(const UObject* WorldContextObjec
     return 0.0f;
 }
 
-int32 UPalShopUtility::CalcPalSellPrice(const UObject* WorldContextObject, const FPalIndividualCharacterSaveParameter& SaveParameter, float SellRate) {
+int64 UPalShopUtility::CalcPalSellPrice(const UObject* WorldContextObject, const FPalIndividualCharacterSaveParameter& SaveParameter, float SellRate) {
     return 0;
 }
 
@@ -42,7 +42,7 @@ float UPalShopUtility::CalcItemSellPriceBuffRate(const UObject* WorldContextObje
     return 0.0f;
 }
 
-int32 UPalShopUtility::CalcItemSellPrice(const UObject* WorldContextObject, const FPalStaticItemIdAndNum& StaticItemIDAndNum, float SellRate) {
+int64 UPalShopUtility::CalcItemSellPrice(const UObject* WorldContextObject, const FPalStaticItemIdAndNum& StaticItemIDAndNum, float SellRate) {
     return 0;
 }
 

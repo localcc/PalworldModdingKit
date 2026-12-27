@@ -42,6 +42,9 @@ void UPalNetworkBaseCampComponent::RequestModule_Server_FPalNetArchive_Implement
 void UPalNetworkBaseCampComponent::RequestModule_Server_bool_Implementation(const FGuid& BaseCampId, const EPalBaseCampModuleType ModuleType, const FName FunctionName, bool Value) {
 }
 
+void UPalNetworkBaseCampComponent::RequestFixedAssignWorkInBaseCampAtLocation_ToServer_Implementation(const FGuid& BaseCampId, const FGuid& WorkId, const FPalInstanceID& IndividualId, int32 LocationIndex) {
+}
+
 void UPalNetworkBaseCampComponent::RequestFixedAssignWorkInBaseCamp_ToServer_Implementation(const FGuid& BaseCampId, const FGuid& WorkId, const FPalInstanceID& IndividualId) {
 }
 
@@ -49,6 +52,9 @@ void UPalNetworkBaseCampComponent::RequestChangeWorkSuitability_ToServer_Impleme
 }
 
 void UPalNetworkBaseCampComponent::RequestChangeBaseCampBattle_ToServer_Implementation(const FPalInstanceID& TargetIndividualId, const bool bOn) {
+}
+
+void UPalNetworkBaseCampComponent::RequestApplyBaseCampLoadout_ToServer_Implementation(const FGuid& BaseCampId, const FGuid& ByMapObjectInstanceId, const TArray<FPalInstanceID>& SavedSlots, const FString& PresetName) {
 }
 
 void UPalNetworkBaseCampComponent::Request_Server_void_Implementation(const FGuid& BaseCampId, const FName FunctionName) {
@@ -97,6 +103,9 @@ void UPalNetworkBaseCampComponent::NotifyModule_Multicast_FPalNetArchive_Impleme
 }
 
 void UPalNetworkBaseCampComponent::NotifyModule_Multicast_bool_Implementation(const FGuid& BaseCampId, const EPalBaseCampModuleType ModuleType, const FName FunctionName, bool Value) {
+}
+
+void UPalNetworkBaseCampComponent::NotifyBaseCampLoadoutResult_ToClient_Implementation(EPalBaseCampLoadoutResult Result, int32 AppliedCount, int32 RequestedCount, const FString& PresetName) {
 }
 
 void UPalNetworkBaseCampComponent::Notify_RequestClient_void_Implementation(const FGuid& BaseCampId, const FName FunctionName) {

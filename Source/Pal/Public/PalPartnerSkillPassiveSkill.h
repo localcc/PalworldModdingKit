@@ -73,7 +73,12 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnUpdateBaseCampId(const FGuid& BaseCampId);
     
+public:
     UFUNCTION(BlueprintCallable)
+    void OnStartRide(AActor* RideActor);
+    
+private:
+    UFUNCTION()
     void OnStartPassiveSkillEffect(EPalPassiveSkillEffectType EffectType, float Value);
     
 public:
@@ -118,6 +123,11 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnChangeOtomoActive(APalCharacter* Otomo, bool IsActive);
     
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnChangeFlyDash(UPalCharacterMovementComponent* Component, bool IsInFlyDash);
+    
+private:
     UFUNCTION(BlueprintCallable)
     void OnChangeDisablePassiveSkill(bool isDisable, bool IsAllReset);
     
@@ -170,6 +180,9 @@ private:
     
     UFUNCTION(BlueprintCallable)
     int32 GetOtomoRank() const;
+    
+    UFUNCTION(BlueprintCallable)
+    void ExecuteScheduledAllResetPassiveSkill();
     
     UFUNCTION(BlueprintCallable)
     void AllResetPassiveSkill();

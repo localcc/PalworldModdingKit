@@ -73,6 +73,10 @@ APalCharacter* UPalVisualEffectBase::GetCharacter() const {
     return NULL;
 }
 
+float UPalVisualEffectBase::GetBodySizeEffectScale(float Divisor) const {
+    return 0.0f;
+}
+
 void UPalVisualEffectBase::GetAllMesh(TArray<USceneComponent*>& OutComponent) const {
 }
 

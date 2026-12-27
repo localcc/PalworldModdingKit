@@ -1,9 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Components/ActorComponent.h"
 #include "Animation/AnimNotifies/AnimNotify.h"
 #include "Engine/HitResult.h"
@@ -30,7 +27,7 @@ class UPalShooterAnimeAssetBase;
 class UPalWeaponBulletSelector;
 class UPalWeaponCombo;
 
-UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
+UCLASS(Blueprintable, MinimalAPI, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class UPalShooterComponent : public UActorComponent {
     GENERATED_BODY()
 public:
@@ -239,6 +236,9 @@ private:
     bool bBufferedInput;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bPendingMeleeRepullByHold;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bIsShootingHold;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -440,6 +440,12 @@ public:
     UFUNCTION(BlueprintCallable)
     void PullAltTrigger();
     
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void PlayReloadMotion_ForNPC_ToALL();
+    
+    UFUNCTION(BlueprintCallable)
+    float PlayReloadMotion_ForNPC();
+    
 private:
     UFUNCTION(BlueprintCallable)
     void OnWhistleEnd();
@@ -490,7 +496,13 @@ private:
     void OnChangeTargetDirection();
     
     UFUNCTION(BlueprintCallable)
+    void OnChangeSwimming(bool IsInSwimming);
+    
+    UFUNCTION(BlueprintCallable)
     void OnChangedBullet(const APalWeaponBase* WeaponActor, const FName& BulletItemId);
+    
+    UFUNCTION(BlueprintCallable)
+    void OnChangeClimbing(bool IsInClimbing);
     
 public:
     UFUNCTION(BlueprintCallable)
@@ -522,6 +534,9 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsForceUseControllerRotationYaw() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsCurrentWeaponMeleeRule() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsCurrentWeaponMelee() const;
@@ -598,16 +613,19 @@ public:
     UFUNCTION(BlueprintCallable)
     void EndAim(bool bAllEndAim);
     
+    UFUNCTION(BlueprintCallable)
+    void ClearJetpackGliderWeaponChangeShootBlock();
+    
 private:
     UFUNCTION(BlueprintCallable)
     void ChangeWeapon(APalWeaponBase* Weapon, bool bSkipLocalControlCheck);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void ChangeIsShooting_ToServer(int32 ID, bool NewIsShooting, bool bCanShootOnRelease);
+    void ChangeIsShooting_ToServer(int32 ID, bool NewIsShooting, bool bCanShootOnRelease, bool bRequestedThrowObject);
     
 public:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
-    void ChangeIsShooting_ToALL(int32 ID, bool NewIsShooting, bool bCanShootOnRelease);
+    void ChangeIsShooting_ToALL(int32 ID, bool NewIsShooting, bool bCanShootOnRelease, bool bRequestedThrowObject);
     
 private:
     UFUNCTION(BlueprintCallable)
@@ -620,10 +638,10 @@ public:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void ChangeIsJetpackShooting_ToALL(int32 ID, bool NewIsShooting);
     
-private:
     UFUNCTION(BlueprintCallable)
     void ChangeIsJetpackShooting(bool NewIsShooting);
     
+private:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void ChangeIsAltShooting_ToServer(int32 ID, bool NewIsShooting, bool bCanShootOnRelease);
     

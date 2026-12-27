@@ -7,5 +7,7 @@ enum class EFetchResult : uint8 {
     Success,
     HttpFailed,
     JSONParsingFailed,
+    AuthRequired,
+    AuthFailed,
 };
 

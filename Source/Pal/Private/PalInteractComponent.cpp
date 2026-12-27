@@ -6,7 +6,7 @@ UPalInteractComponent::UPalInteractComponent(const FObjectInitializer& ObjectIni
 void UPalInteractComponent::TerminateInteract() {
 }
 
-void UPalInteractComponent::StartTriggerInteract(EPalInteractiveObjectActionType ActionType, bool IsToggle) {
+void UPalInteractComponent::StartTriggerInteract(EPalInteractiveObjectActionType ActionType, bool IsToggle, bool bSkipAnimation) {
 }
 
 void UPalInteractComponent::SetEnableInteractByFlagName_Implementation(const FName& flagName, const bool bEnable, const bool bTerminateInteractIfDisable) {
@@ -39,6 +39,9 @@ EPalInteractiveObjectActionType UPalInteractComponent::GetTriggeringActionType()
 }
 
 void UPalInteractComponent::EndTriggerInteract(EPalInteractiveObjectActionType ActionType) {
+}
+
+void UPalInteractComponent::CancelCurrentInteract() {
 }
 
 

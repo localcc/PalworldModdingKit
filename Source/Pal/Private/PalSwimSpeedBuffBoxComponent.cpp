@@ -8,6 +8,7 @@ UPalSwimSpeedBuffBoxComponent::UPalSwimSpeedBuffBoxComponent(const FObjectInitia
     this->SwimSpeedRate = 1.00f;
     this->bTargetPlayer = false;
     this->bTargetOtomo = true;
+    this->bTargetBaseCampWorker = true;
     this->bTargetWild = false;
 }
 

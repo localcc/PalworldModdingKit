@@ -12,6 +12,7 @@ UPalRideMarkerComponent::UPalRideMarkerComponent(const FObjectInitializer& Objec
     this->bDisableFullBodyIK_UniqueRide = false;
     this->UniqueRidePalWeaponClass = NULL;
     this->RideNetUpdateFrequency = 0.00f;
+    this->AimingOverrideWaza = EPalWazaID::None;
     this->SkillSlot = NULL;
     this->WeaponActor = NULL;
     this->RideMovePlayingId = -1;
@@ -47,6 +48,10 @@ bool UPalRideMarkerComponent::IsNeedLowAngleOpacity() const {
 }
 
 bool UPalRideMarkerComponent::IsDisableRideByMarker() const {
+    return false;
+}
+
+bool UPalRideMarkerComponent::IsAimingWazaOverride() const {
     return false;
 }
 

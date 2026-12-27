@@ -19,6 +19,8 @@ UCLASS(Blueprintable)
 class PAL_API UPalRaidBossManager : public UPalWorldSubsystem {
     GENERATED_BODY()
 public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnRaidBossBattleTimerRestoreUIDelegate, FGuid, campID);
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnRaidBossBattleTimerEndDelegate, FGuid, campID, EPalRaidBossBattleFinishType, FinishType);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnRaidBossBattleStartDelegate, FGuid, CampID);
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnRaidBossBattleFinishDelegate, FGuid, CampID, EPalRaidBossBattleFinishType, FinishType);
     
@@ -27,6 +29,12 @@ public:
     
     UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FOnRaidBossBattleFinishDelegate OnRaidBossBattleFinishDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnRaidBossBattleTimerEndDelegate OnRaidBossBattleTimerEndDelegate;
+    
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FOnRaidBossBattleTimerRestoreUIDelegate OnRaidBossBattleTimerRestoreUIDelegate;
     
 protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))

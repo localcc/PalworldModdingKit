@@ -16,6 +16,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     FPalIndividualCharacterSaveParameter OverwriteSaveParameter;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bImportedWorldTreeDragonOtomo;
+    
     PAL_API FPalGlobalPalStorageImportResultAdditionalData();
 };
 

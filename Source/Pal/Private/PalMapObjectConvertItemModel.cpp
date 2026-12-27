@@ -4,9 +4,13 @@
 UPalMapObjectConvertItemModel::UPalMapObjectConvertItemModel() {
     this->RequestedProductNum = 0;
     this->RemainProductNum = 0;
+    this->ProductionMode = EPalConvertItemProductionMode::Normal;
+    this->ProductionState = EPalConvertItemProductionState::Idle;
+    this->OrderRevision = 0;
+    this->PendingProductNum = 0;
+    this->RecipeFingerprint = 0;
     this->bIsWorkable = false;
     this->WorkSpeedAdditionalRate = 1.00f;
-    this->CurrentRecipeRequestPlayerId = 0;
     this->TargetRankMax = 0;
     this->IsPickUpInteractable = true;
     this->bCanTransportOutProduct = false;
@@ -27,13 +31,31 @@ void UPalMapObjectConvertItemModel::OnUpdateEnergyModuleState(UPalMapObjectEnerg
 void UPalMapObjectConvertItemModel::OnUpdateContainerContentInServer(UPalItemContainer* Container) {
 }
 
+void UPalMapObjectConvertItemModel::OnUpdateBaseCampBelongToInServer(UPalMapObjectModel* MapObjectModel) {
+}
+
 void UPalMapObjectConvertItemModel::OnStartWorkAnyone_ServerInternal(UPalWorkBase* Work, const FPalInstanceID& WorkerIndividualId) {
+}
+
+void UPalMapObjectConvertItemModel::OnRep_ReservationMaterialSnapshot() {
 }
 
 void UPalMapObjectConvertItemModel::OnRep_RequestedProductNum() {
 }
 
 void UPalMapObjectConvertItemModel::OnRep_RemainProductNum() {
+}
+
+void UPalMapObjectConvertItemModel::OnRep_ProductionState() {
+}
+
+void UPalMapObjectConvertItemModel::OnRep_ProductionMode() {
+}
+
+void UPalMapObjectConvertItemModel::OnRep_PendingProductNum() {
+}
+
+void UPalMapObjectConvertItemModel::OnRep_OrderRevision() {
 }
 
 void UPalMapObjectConvertItemModel::OnRep_IsWorkable() {
@@ -46,6 +68,9 @@ void UPalMapObjectConvertItemModel::OnReadyStatusHUDWork(UPalMapObjectWorkeeModu
 }
 
 void UPalMapObjectConvertItemModel::OnReadyStatusHUDModule(UPalMapObjectConcreteModelBase* ConcreteModel, UPalMapObjectConcreteModelModuleBase* Module) {
+}
+
+void UPalMapObjectConvertItemModel::OnReadyItemContainerForPendingProduct(TScriptInterface<IPalMapObjectItemContainerAccessInterface> AccessInterface) {
 }
 
 void UPalMapObjectConvertItemModel::OnFinishWorkInServer(UPalWorkBase* Work) {
@@ -86,12 +111,38 @@ UPalItemSlot* UPalMapObjectConvertItemModel::GetProductSlot() const {
     return NULL;
 }
 
+EPalConvertItemProductionState UPalMapObjectConvertItemModel::GetProductionState() const {
+    return EPalConvertItemProductionState::Idle;
+}
+
+FPalConvertItemProductionSnapshot UPalMapObjectConvertItemModel::GetProductionSnapshot() const {
+    return FPalConvertItemProductionSnapshot{};
+}
+
+void UPalMapObjectConvertItemModel::GetProductionReservationDisplay(bool& bReservation, bool& bWaitingMaterials, TArray<FPalProductionReservationMaterialInfo>& Materials) const {
+}
+
+EPalConvertItemProductionMode UPalMapObjectConvertItemModel::GetProductionMode() const {
+    return EPalConvertItemProductionMode::Normal;
+}
+
+int32 UPalMapObjectConvertItemModel::GetPendingProductNum() const {
+    return 0;
+}
+
+int32 UPalMapObjectConvertItemModel::GetOrderRevision() const {
+    return 0;
+}
+
 FName UPalMapObjectConvertItemModel::GetCurrentRecipeId() const {
     return NAME_None;
 }
 
 FPalItemRecipe UPalMapObjectConvertItemModel::GetCurrentRecipe() const {
     return FPalItemRecipe{};
+}
+
+void UPalMapObjectConvertItemModel::CompleteCurrentLoop_ForDebug_ServerInternal(const int32 RequestPlayerId) {
 }
 
 void UPalMapObjectConvertItemModel::ChangeRecipe_ServerInternal(const int32 RequestPlayerId, const FPalNetArchive& Archive) {
@@ -113,6 +164,11 @@ void UPalMapObjectConvertItemModel::GetLifetimeReplicatedProps(TArray<FLifetimeP
     DOREPLIFETIME(UPalMapObjectConvertItemModel, CurrentRecipeId);
     DOREPLIFETIME(UPalMapObjectConvertItemModel, RequestedProductNum);
     DOREPLIFETIME(UPalMapObjectConvertItemModel, RemainProductNum);
+    DOREPLIFETIME(UPalMapObjectConvertItemModel, ProductionMode);
+    DOREPLIFETIME(UPalMapObjectConvertItemModel, ProductionState);
+    DOREPLIFETIME(UPalMapObjectConvertItemModel, OrderRevision);
+    DOREPLIFETIME(UPalMapObjectConvertItemModel, PendingProductNum);
+    DOREPLIFETIME(UPalMapObjectConvertItemModel, ReservationMaterialSnapshot);
     DOREPLIFETIME(UPalMapObjectConvertItemModel, bIsWorkable);
     DOREPLIFETIME(UPalMapObjectConvertItemModel, TargetTypesA);
     DOREPLIFETIME(UPalMapObjectConvertItemModel, TargetTypesB);

@@ -1,8 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Engine/DataTable.h"
 #include "EPalBaseCampWorkerEventType.h"
 #include "EPalTribeID.h"
@@ -16,6 +14,7 @@
 
 class AController;
 class APalBaseCampInvasionDetector;
+class APalCharacter;
 class UDataTable;
 class UPalAIActionBaseCampDefenseBase;
 class UPalAIActionCompositeBase;
@@ -46,13 +45,13 @@ protected:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<AController> BaseCampAIControllerClass;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, TSubclassOf<AController>> BaseCampAIControllerOverridePerTribe;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, TSubclassOf<UPalAIActionCompositeBase>> BaseCampCompositeOverridePerTribe;
     
-    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true, EnableBPReadWriteIfPalUE))
     TMap<EPalTribeID, int32> BaseCampWorkerLimitPerTribe;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
@@ -107,6 +106,24 @@ private:
     UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
     int32 BaseCampTickInvokeMaxNumInOneTick;
     
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxDirtyContainersPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxDemandWakeupsPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxRetryFacilitiesPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxRetryQueueScansPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxAtomicMovesPerFrame;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 ProductionSupplyMaxImmediateRetriesBeforeNormal;
+    
 public:
     UPalBaseCampManager();
 
@@ -130,6 +147,9 @@ private:
     void OnCreateMapObjectModelInServer(UPalMapObjectModel* CreatedModel, const FVector& Location);
     
 public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsBaseCampSpecialWorker(const APalCharacter* Character) const;
+    
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UPalBaseCampModel* GetNearestBaseCamp(const FVector& Location) const;
     

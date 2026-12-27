@@ -12,5 +12,6 @@ enum class EPalUIRewardDisplayType : uint8 {
     UnlockHardMode,
     NoTitleHint,
     UnlockMapMask,
+    UnlockUltraMode,
 };
 

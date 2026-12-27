@@ -28,7 +28,7 @@ void UPalNetworkCharacterComponent::RequestCircumNpcItemTrade_ToServer_Implement
 void UPalNetworkCharacterComponent::RequestChangeExcludeTeamMissionFlag_Implementation(const FPalInstanceID& InstanceId, bool bNewFlag) {
 }
 
-void UPalNetworkCharacterComponent::RequestApplyPalLoadoutData_ToServer_Implementation(const FGuid PlayerUId, const TArray<FPalInstanceID>& LoadoutPalIds) {
+void UPalNetworkCharacterComponent::RequestApplyPalLoadoutData_ToServer_Implementation(const FGuid PlayerUId, const TArray<FPalInstanceID>& LoadoutPalIds, const FString& PresetName) {
 }
 
 void UPalNetworkCharacterComponent::ReflectAction_ToClient_Implementation(APalCharacter* Character, FActionDynamicParameter Param, TSubclassOf<UPalActionBase> actionClass) {
@@ -43,7 +43,7 @@ void UPalNetworkCharacterComponent::NotifyTalkEnd_ToServer_Implementation(APalPl
 void UPalNetworkCharacterComponent::NotifySurgiResult_ToClient_Implementation(UPalIndividualCharacterParameter* TargetPal, FName GetPassive, FName LostPassive, int32 TalentValue, bool IsPositive) {
 }
 
-void UPalNetworkCharacterComponent::NotifyPalLoadoutApplyResult_ToClient_Implementation(const EPalPalLoadoutApplyResult Result) {
+void UPalNetworkCharacterComponent::NotifyPalLoadoutApplyResult_ToClient_Implementation(const EPalPalLoadoutApplyResult Result, const FString& PresetName) {
 }
 
 void UPalNetworkCharacterComponent::NotifyInvokeNetworkNPCTalkRequest_Implementation(const FPalNetworkNPCTalkResponseData& NPCTalkResponseData) {

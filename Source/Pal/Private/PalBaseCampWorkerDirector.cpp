@@ -43,6 +43,9 @@ void UPalBaseCampWorkerDirector::OnDeadWorkerInServer_Internal(APalCharacter* De
 void UPalBaseCampWorkerDirector::OnDeadWorkerInServer(const FPalDeadInfo Info) {
 }
 
+void UPalBaseCampWorkerDirector::OnCompleteInitializeParameterSpecialWorkerInServer(APalCharacter* InCharacter) {
+}
+
 bool UPalBaseCampWorkerDirector::HasWorkerWithSuitabilityRank(const EPalWorkSuitability WorkSuitability, const int32 RequireRank) const {
     return false;
 }

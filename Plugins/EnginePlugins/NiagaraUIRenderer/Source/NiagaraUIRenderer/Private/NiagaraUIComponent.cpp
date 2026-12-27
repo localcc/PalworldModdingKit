@@ -1,5 +1,5 @@
 #include "NiagaraUIComponent.h"
 
-UNiagaraUIComponent::UNiagaraUIComponent() {
+UNiagaraUIComponent::UNiagaraUIComponent(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
 }
 

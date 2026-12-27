@@ -1,6 +1,7 @@
 #include "PalFishShadow.h"
 
 APalFishShadow::APalFishShadow(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer) {
+    this->PendingRareEffect = NULL;
 }
 
 

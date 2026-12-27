@@ -11,6 +11,10 @@ APalUIDisplayCharacter::APalUIDisplayCharacter(const FObjectInitializer& ObjectI
 void APalUIDisplayCharacter::OverrideEquipMaterial_Implementation(UPalSkeletalMeshComponent* TargetSkeletalMesh) {
 }
 
+bool APalUIDisplayCharacter::IsApplyingMakeInfo() const {
+    return false;
+}
+
 void APalUIDisplayCharacter::GetHairBaseColor(UPalSkeletalMeshComponent* TargetSkeletalMesh, FLinearColor& OutColor) {
 }
 

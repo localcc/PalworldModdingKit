@@ -6,9 +6,11 @@ APalSkillEffectBase::APalSkillEffectBase(const FObjectInitializer& ObjectInitial
     this->MinSize = 0.10f;
     this->MaxSize = 9999.00f;
     this->LifeTime = 15.00f;
+    this->bUseWazaTargetSocket = false;
     this->MaxActiveInstancesByClass = 0;
     this->bUseObjectPool = false;
     this->ObjectPoolSize = 64;
+    this->bKeepNiagaraPausedInObjectPool = false;
     this->bIsInactiveInObjectPool = false;
     this->AttackFilter = NULL;
     this->HitFilterGround = NULL;
@@ -35,6 +37,10 @@ void APalSkillEffectBase::SetActorTransformByOwner(const AActor* SkillOwner, con
 }
 
 void APalSkillEffectBase::SetActionTargetActor(AActor* Target) {
+}
+
+int32 APalSkillEffectBase::PrewarmSkillEffectPool(const UObject* WorldContextObject, TSubclassOf<APalSkillEffectBase> EffectClass, int32 Count, FTransform SpawnTransform, AActor* OwnerActor) {
+    return 0;
 }
 
 void APalSkillEffectBase::PlayAkSound(UAkAudioEvent* AudioEvent) {

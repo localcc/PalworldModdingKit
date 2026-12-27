@@ -6,6 +6,7 @@ UPalCharacterParameterComponent::UPalCharacterParameterComponent(const FObjectIn
     this->bIsEnableSendReticleTarget = false;
     this->bIsEnableMuteki = false;
     this->bIsDisableSummonWeapon = false;
+    this->bIsDisableDyingCountdown = false;
     this->bIsInfinitySP = false;
     this->IsSPOverheat = false;
     this->bIsHyperArmor = false;
@@ -23,6 +24,7 @@ UPalCharacterParameterComponent::UPalCharacterParameterComponent(const FObjectIn
     this->IndividualHandle = NULL;
     this->IndividualParameter = NULL;
     this->IsStun = false;
+    this->IsRagdollGetupAomukeOrLeft = false;
     this->IsEnableSpeedCollision = true;
     this->IsCanSneakAttacked = false;
     this->IsFriendBulletIgnore = false;
@@ -60,6 +62,7 @@ UPalCharacterParameterComponent::UPalCharacterParameterComponent(const FObjectIn
     this->PlayerLastPreFTLocationOverriding = false;
     this->CanDropItem = false;
     this->IsImmortality = false;
+    this->bIsHPFixed = false;
     this->IsMimicryMode = false;
     this->bIsAttackNonCriminal = false;
     this->OtomoAttackStopJudge = NULL;
@@ -84,6 +87,9 @@ void UPalCharacterParameterComponent::SetSP(FFixedPoint64 NewSP) {
 }
 
 void UPalCharacterParameterComponent::SetReticleTarget_ToServer_Implementation(AActor* Actor) {
+}
+
+void UPalCharacterParameterComponent::SetRagdollGetupAomukeOrLeft(bool IsAomukeOrLeft) {
 }
 
 void UPalCharacterParameterComponent::SetPlayerLastPreFTLocation(const FVector& Location) {
@@ -167,7 +173,16 @@ void UPalCharacterParameterComponent::RemoveTrapMovingPanel(AActor* TrapActor) {
 void UPalCharacterParameterComponent::RemoveTrapLegHold(AActor* TrapActor) {
 }
 
+void UPalCharacterParameterComponent::RecordRescueStarted(const AActor* Rescuer) {
+}
+
+void UPalCharacterParameterComponent::OnTrapActorEndPlay(AActor* TrapActor, TEnumAsByte<EEndPlayReason::Type> EndPlayReason) {
+}
+
 void UPalCharacterParameterComponent::OnSlipDamage(const FPalDamageResult& DamageResult) {
+}
+
+void UPalCharacterParameterComponent::OnRep_WorkAssignId() {
 }
 
 void UPalCharacterParameterComponent::OnRep_Trainer() {
@@ -198,6 +213,10 @@ void UPalCharacterParameterComponent::Multicast_DecreaseAllActiveSkillCoolDownBy
 }
 
 bool UPalCharacterParameterComponent::IsStatusHitActive(const FPalStatusHit& StatusHit) {
+    return false;
+}
+
+bool UPalCharacterParameterComponent::IsRespawnedWaitTeleport() const {
     return false;
 }
 
@@ -265,6 +284,10 @@ bool UPalCharacterParameterComponent::IsDisableSummonWeapon() const {
     return false;
 }
 
+bool UPalCharacterParameterComponent::IsDisableDyingCountdown() const {
+    return false;
+}
+
 bool UPalCharacterParameterComponent::IsDead() const {
     return false;
 }
@@ -319,6 +342,10 @@ float UPalCharacterParameterComponent::GetSanity() {
 
 AActor* UPalCharacterParameterComponent::GetReticleTargetActor() {
     return NULL;
+}
+
+bool UPalCharacterParameterComponent::GetRagdollGetupAomukeOrLeft() const {
+    return false;
 }
 
 float UPalCharacterParameterComponent::GetRadius() const {
@@ -482,6 +509,7 @@ void UPalCharacterParameterComponent::GetLifetimeReplicatedProps(TArray<FLifetim
     DOREPLIFETIME(UPalCharacterParameterComponent, bIsEnableSendReticleTarget);
     DOREPLIFETIME(UPalCharacterParameterComponent, bIsEnableMuteki);
     DOREPLIFETIME(UPalCharacterParameterComponent, bIsDisableSummonWeapon);
+    DOREPLIFETIME(UPalCharacterParameterComponent, bIsDisableDyingCountdown);
     DOREPLIFETIME(UPalCharacterParameterComponent, OverrideTargetLocation);
     DOREPLIFETIME(UPalCharacterParameterComponent, OtomoLastActiveLocation);
     DOREPLIFETIME(UPalCharacterParameterComponent, PlayerLastPreFTLocation);
@@ -506,6 +534,7 @@ void UPalCharacterParameterComponent::GetLifetimeReplicatedProps(TArray<FLifetim
     DOREPLIFETIME(UPalCharacterParameterComponent, IsCapturedProcessing);
     DOREPLIFETIME(UPalCharacterParameterComponent, PlayerLastPreFTLocationOverriding);
     DOREPLIFETIME(UPalCharacterParameterComponent, IsImmortality);
+    DOREPLIFETIME(UPalCharacterParameterComponent, bIsHPFixed);
     DOREPLIFETIME(UPalCharacterParameterComponent, UnreachableMapObjectRepInfoArray);
 }
 

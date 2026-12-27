@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "Engine/EngineTypes.h"
 #include "EPalActionMovementBaseType.h"
 #include "EPalActionMovementEndReplicationType.h"
@@ -9,6 +8,7 @@
 #include "PalActionBase.h"
 #include "PalActionMovementModeBase.generated.h"
 
+class UCurveFloat;
 class UPalCharacterMovementComponent;
 
 UCLASS(Abstract, Blueprintable)
@@ -24,6 +24,9 @@ protected:
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool bEndActionOnMovementModeChange;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bKeepMovementModeOnCorrectionBeforeActionStart;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     EPalActionMovementEndReplicationType EndReplicationType;
@@ -96,6 +99,12 @@ public:
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     bool IsApplyFinishVelocityOnEndAction() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetPreviousActionTimer() const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetMoveWindowCurveAverage(const UCurveFloat* Curve, float Duration) const;
     
     UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
     EPalActionMovementBaseType GetMovementType() const;

@@ -2,8 +2,8 @@
 #include "CoreMinimal.h"
 #include "EPalPassiveSkillEffectType.generated.h"
 
-UENUM(BlueprintType)
-enum class EPalPassiveSkillEffectType : uint8 {
+UENUM()
+enum class EPalPassiveSkillEffectType : uint16 {
     no,
     MaxHP,
     MeleeAttack,
@@ -256,5 +256,27 @@ enum class EPalPassiveSkillEffectType : uint8 {
     ShieldDamageCutRate,
     RecoverHPOnHPThreshold,
     FriendshipPoint_Increase,
+    DamageRateToPal,
+    DamageRateToHuman,
+    DamageRateByHighHP,
+    FastRegene_HP_Rate_IfBurn,
+    ElementResist_All,
+    ResistAdditionalEffect_All,
+    MutationRate,
+    OperatingTableCost_Increase,
+    CrimeDisable,
+    MeleeStaminaFree,
+    MeleeAlwaysWeakPoint,
+    Sanity_DecreaseInvalid,
+    MeleeDamageUp,
+    MeleeAttackSpeedUp,
+    GainItemDrop_BountyProof,
+    RideDamageInvalid_ForTrainer,
+    DefeatEnemy_DropMoney,
+    Dance_StackBuff,
+    PartnerSkillStart_AttackDefenseUp,
+    PartnerSkillExecuting_AttackDefenseUp,
+    HealTarget_AttackUp,
+    SurviveFatalDamage_PowerUp,
 };
 

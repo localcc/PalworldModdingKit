@@ -1,13 +1,12 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UObject/NoExportTypes.h"
-#include "UObject/NoExportTypes.h"
 #include "UObject/Object.h"
-#include "UObject/NoExportTypes.h"
 #include "Engine/NetSerialization.h"
 #include "EPalBossBattleDifficulty.h"
 #include "EPalBossBattleState.h"
 #include "EPalBossType.h"
+#include "PalBossBattleCutsceneSkip.h"
 #include "PalBossBattleSuccessItemInfo.h"
 #include "PalDataTableRowName_ItemData.h"
 #include "PalStageInstanceId.h"
@@ -135,14 +134,20 @@ private:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     FGuid BossBattlePalBoxInstanceId;
     
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_BossBattleBaseCampId, meta=(AllowPrivateAccess=true))
     FGuid BossBattleBaseCampId;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
     FName BossPalId;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FPalBossBattleCutsceneSkip CutsceneSkip;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     int32 ReadyPhaseTimeLimit;
+    
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float PalBoxAreaRange;
     
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     int32 CapturePhaseTimeLimit;
@@ -188,6 +193,9 @@ protected:
     
     UFUNCTION(BlueprintCallable)
     void OnRep_BossBattleInstanceRoot();
+    
+    UFUNCTION(BlueprintCallable)
+    void OnRep_BossBattleBaseCampId();
     
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure)

@@ -123,6 +123,7 @@ void UPalBaseCampModel::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
     DOREPLIFETIME(UPalBaseCampModel, OwnerMapObjectInstanceId);
     DOREPLIFETIME(UPalBaseCampModel, BuildingNum);
     DOREPLIFETIME(UPalBaseCampModel, Level_InGuildProperty);
+    DOREPLIFETIME(UPalBaseCampModel, bTemporary);
 }
 
 

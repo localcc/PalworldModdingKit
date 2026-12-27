@@ -86,6 +86,14 @@ TMap<int32, UPalActiveSkill*> UPalActiveSkillSlot::GetSkillMap() const {
     return TMap<int32, UPalActiveSkill*>();
 }
 
+UPalActiveSkill* UPalActiveSkillSlot::GetRideAmingOverrideSkill() const {
+    return NULL;
+}
+
+EPalWazaID UPalActiveSkillSlot::GetRideAimingWazaID() const {
+    return EPalWazaID::None;
+}
+
 float UPalActiveSkillSlot::GetMinRange(int32 SlotId) const {
     return 0.0f;
 }

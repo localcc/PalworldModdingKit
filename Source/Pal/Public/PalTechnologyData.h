@@ -108,6 +108,9 @@ public:
     bool IsUnlockableRecipeTechnology(const FName& technologyName) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsTowerBossUltraRequirementSatisfied(const EPalBossType& BossType) const;
+    
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsTowerBossRequirementSatisfied(const EPalBossType& BossType) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

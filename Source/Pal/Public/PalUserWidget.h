@@ -54,7 +54,7 @@ public:
     void RequestInventorySync(bool bOpen) const;
     
     UFUNCTION(BlueprintCallable)
-    FPalUIActionBindData RegisterActionBindingPersistent(const FName& ActionName, bool IsDisplayActionBar, TEnumAsByte<EInputEvent> InputType, FOnInputAction Callback);
+    FPalUIActionBindData RegisterActionBindingPersistent(const FName& ActionName, bool IsDisplayActionBar, TEnumAsByte<EInputEvent> InputType, FOnInputAction Callback, bool bForceRegisterToPersistent);
     
     UFUNCTION(BlueprintCallable)
     FPalUIActionBindData RegisterActionBinding_NotConcume(const FName& ActionName, bool IsDisplayActionBar, TEnumAsByte<EInputEvent> InputType, FOnInputAction Callback);

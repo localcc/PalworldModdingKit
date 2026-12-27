@@ -76,8 +76,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void RefreshVisualEffectIfExist(EPalVisualEffectID VisualEffectID);
     
-    UFUNCTION(BlueprintCallable)
-    void EndPlay(const TEnumAsByte<EEndPlayReason::Type> EndPlayReason);
+    virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     
     UFUNCTION(BlueprintCallable)
     void BeginPlay();

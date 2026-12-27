@@ -7,6 +7,9 @@ bool UPalItemUtility::TryGetItemVisualBlueprintClass(const UObject* WorldContext
     return false;
 }
 
+void UPalItemUtility::RetainItemFilterPreferenceIds(TArray<FName>& FilterIds, const TArray<FName>& RetainFilterIds) {
+}
+
 FName UPalItemUtility::RelicTypeToItemId(const UObject* WorldContextObject, EPalRelicType RelicType) {
     return NAME_None;
 }
@@ -47,6 +50,10 @@ void UPalItemUtility::GetProductItemRequiredMaterialInfos(const UObject* WorldCo
 }
 
 void UPalItemUtility::GetProductItemRequiredMaterialInfoMap(const UObject* WorldContextObject, const UPalMapObjectConcreteModelBase* OwnerConcreteModel, const FName RecipeID, TMap<FName, int32>& OutRequiredMaterialInfoMap) {
+}
+
+TArray<FName> UPalItemUtility::GetItemFilterPreferenceIdsForStaticItems(const UObject* WorldContextObject, const TArray<FName>& StaticItemIds) {
+    return TArray<FName>();
 }
 
 UPalItemSlot* UPalItemUtility::CreateLocalItemSlot(UObject* WorldContextObject, const FName StaticItemId, const int32 Stack) {
