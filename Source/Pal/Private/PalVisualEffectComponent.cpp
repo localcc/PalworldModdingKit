@@ -33,7 +33,7 @@ void UPalVisualEffectComponent::RemoveConflictVisualEffect(EPalVisualEffectID Vi
 void UPalVisualEffectComponent::RefreshVisualEffectIfExist(EPalVisualEffectID VisualEffectID) {
 }
 
-void UPalVisualEffectComponent::EndPlay(const TEnumAsByte<EEndPlayReason::Type> EndPlayReason) {
+void UPalVisualEffectComponent::EndPlay(const EEndPlayReason::Type EndPlayReason) {
 }
 
 void UPalVisualEffectComponent::BeginPlay() {

@@ -48,7 +48,7 @@ TArray<EPalStatusID> UPalStatusComponent::GetDisableAddStatusIDs() const {
 void UPalStatusComponent::EndStatus_ToAll_Implementation(EPalStatusID StatusID) {
 }
 
-void UPalStatusComponent::EndPlay(const TEnumAsByte<EEndPlayReason::Type> EndPlayReason) {
+void UPalStatusComponent::EndPlay(const EEndPlayReason::Type EndPlayReason) {
 }
 
 void UPalStatusComponent::BeginPlay() {

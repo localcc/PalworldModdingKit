@@ -97,8 +97,7 @@ private:
     void EndStatus_ToAll(EPalStatusID StatusID);
     
 public:
-    UFUNCTION(BlueprintCallable)
-    void EndPlay(const TEnumAsByte<EEndPlayReason::Type> EndPlayReason);
+    virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     
     UFUNCTION(BlueprintCallable)
     void BeginPlay();
